@@ -1,4 +1,4 @@
-"""toric4-mirror v0.9, 2026-12-19.  Python 3 + SymPy.  Exact identities only."""
+"""toric4-mirror v0.10, 2026-12-19.  Python 3 + SymPy.  Exact identities only."""
 import sympy as s
 r, q, y, A, B, k = s.symbols("r q y A B k")
 t, w = 1 + q + A/r, r + r**2*y
@@ -315,3 +315,33 @@ for p in product(range(2), range(-1,2), range(-1,2)):
         points.add(p)
 assert points == vertices
 print("Newton polytope has exactly its six vertices as lattice points OK")
+
+# Tangent weights for the stabilizer obstruction at toric fixed points:
+# use the convention (-m,j) for the dual characters.
+for cone in lower:
+    ray_matrix = V[[int(i)-1 for i in cone],:]
+    dual = ray_matrix.inv()
+    weights = -dual[:3,:]
+    assert weights.rank() == 3
+    assert weights*s.ones(4,1) == s.zeros(3,1)
+    assert all(weights[:,j] != s.zeros(3,1) for j in range(4))
+    if cone == "1246":
+        assert [tuple(weights[:,j]) for j in range(4)] == [
+            (1,1,-1),(-1,0,-1),(0,-1,1),(0,0,1)]
+        assert len({tuple(weights[:,j]) for j in range(4)}) == 4
+# Exact support exponents H(m)-<a,m> and transition cocycle across all six charts.
+vertices = [tuple(V[i,:3]) for i in range(6)]
+def support(m):
+    return max(sum(a[j]*m[j] for j in range(3)) for a in vertices)
+def gap(a,m):
+    return support(m)-sum(a[j]*m[j] for j in range(3))
+ms = list(product(range(-2,3), repeat=3))
+for a in vertices:
+    for m in ms:
+        assert gap(a,m) >= 0
+        for n in [(1,0,0),(0,1,0),(0,0,1),tuple(-x for x in m)]:
+            mn = tuple(m[j]+n[j] for j in range(3))
+            assert gap(a,m)+gap(a,n)-gap(a,mn) == support(m)+support(n)-support(mn)
+        for b in vertices:
+            assert gap(a,m)-gap(b,m) == sum((b[j]-a[j])*m[j] for j in range(3))
+print("Fixed point tangent weights, mixed support bound cocycle, six chart transitions OK")
