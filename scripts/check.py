@@ -1,4 +1,4 @@
-"""toric4-mirror v0.6, 2026-12-19.  Python 3 + SymPy.  Exact identities only."""
+"""toric4-mirror v0.9, 2026-12-19.  Python 3 + SymPy.  Exact identities only."""
 import sympy as s
 r, q, y, A, B, k = s.symbols("r q y A B k")
 t, w = 1 + q + A/r, r + r**2*y
@@ -302,3 +302,16 @@ for k in range(6,12):
     assert not allowed(k,False)
 assert len(allowed(6,True)) == 4
 print("Full and volume-preserving character restrictions on low arity words OK")
+
+# The regular torus point family: the only lattice points of the Newton
+# polytope are the six rays.  Test with exact barycentric coordinates
+# in the five unimodular simplices of the regular subdivision.
+vertices = {tuple(V[i,:3]) for i in range(6)}
+simplices = [V[[int(i)-1 for i in cone],:].T for cone in lower]
+inverses = [D.inv() for D in simplices]
+points = set()
+for p in product(range(2), range(-1,2), range(-1,2)):
+    if any(min(D*s.Matrix([*p,1])) >= 0 for D in inverses):
+        points.add(p)
+assert points == vertices
+print("Newton polytope has exactly its six vertices as lattice points OK")
