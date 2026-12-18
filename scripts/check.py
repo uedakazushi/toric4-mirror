@@ -1,4 +1,4 @@
-"""toric4-mirror v0.2, 2026-12-18.  Python 3 + SymPy.  Exact identities only."""
+"""toric4-mirror v0.3, 2026-12-19.  Python 3 + SymPy.  Exact identities only."""
 import sympy as s
 r, q, y, A, B, k = s.symbols("r q y A B k")
 t, w = 1 + q + A/r, r + r**2*y
@@ -66,6 +66,60 @@ for deg in [(-2,-1,0,1,1,1),(1,1,1,-2,0,-1)]:
     assert V.T*s.Matrix(deg) == s.zeros(4,1)
 assert s.cancel(f.xreplace({r:1/r,q:q/r,y:1/y,A:B,B:A}) - f/y) == 0
 print("Lower hull, face discriminant support, degrees and family involution OK")
+
+# Phase lifts and facet test for the conditional wrapped calculation.
+phase_data = [
+    ((0,0),(0,12,6),(0,0,14,12,14,14)),
+    ((0,1),(0,0,0),(0,0,8,0,8,0)),
+    ((0,2),(2,-12,-6),(0,2,2,-12,2,-12)),
+    ((1,1),(-6,4,-14),(0,-6,-6,4,-6,4)),
+    ((1,2),(0,-4,-18),(0,0,-10,-4,-10,-10))]
+winding = V[:,2]
+assert list(winding)==[0,0,-1,0,1,-1] and max(winding)-min(winding)==2
+for (p0,q0),theta,expected in phase_data:
+    phases = V[:,:3]*s.Matrix(theta)+s.Matrix([0,0,8,0,8,0])
+    phases -= 32*s.Matrix([0,0,p0,0,0,q0-1])
+    assert tuple(phases)==expected and max(phases)-min(phases)<16
+    for (p1,q1),_,_ in phase_data:
+        weights = 3*winding+s.Matrix([0,0,p1-p0,0,0,q1-q0])
+        assert max(weights)==weights[4] and list(weights).count(weights[4])==1
+facets = set()
+for triple in combinations(range(6),3):
+    face_test = V * V[triple,:].nullspace()[0]
+    if min(face_test)>=0 or max(face_test)<=0:
+        facets.add(''.join(str(j+1) for j,x in enumerate(face_test) if not x))
+triangles={'136','156','234','236','245','256'}
+assert facets==triangles|{'1345'}
+edges={ij for tri in triangles for ij in combinations(tri,2)}
+assert len(edges)==11
+for i0,j0 in edges:
+    assert s.gcd_list(list(V[int(i0)-1,:3]-V[int(j0)-1,:3]))==1
+reachable={'136'}
+for _ in triangles:
+    reachable |= {tri for tri in triangles if any(len(set(tri)&set(u))==2 for u in reachable)}
+assert reachable==triangles
+
+# Boundary apex 5. The rational map is used only to choose an inner product.
+ordering = [0,5,3,1,2]
+star = V[ordering,:3]-s.ones(5,1)*V[4,:3]
+metric_rows = s.Matrix([[-2,0,1],[-4,12,6],[2,0,2],[2,12,6],[0,0,3]])
+metric_map = star[:3,:].inv()*metric_rows[:3,:]
+assert metric_map.det() and star*metric_map==metric_rows
+levels = s.Matrix([1,7,1,7,1])
+assert levels==s.ones(5,1)+star*s.Matrix([6,0,0])
+maximal = [(0,1,4),(1,3,4),(2,3,4)]
+assert [abs(star[face,:].det()) for face in maximal]==[1,3,1]
+faces = {face for cone in maximal for size in (1,2,3) for face in combinations(cone,size)}
+assert len(faces)==15
+coeffs,slacks=[],[]
+for face in faces:
+    Aface=metric_rows[face,:]
+    weights=(Aface*Aface.T).inv()*levels[list(face),:]
+    gaps=levels-metric_rows*Aface.T*weights
+    coeffs.extend(weights)
+    slacks.extend(gaps[j] for j in range(5) if j not in face)
+assert min(coeffs)==s.Rational(5,432) and min(slacks)==s.Rational(1,19)
+print("Five phase lifts, primitive edges and 15 face inequalities at boundary apex 5 OK")
 
 # The scalar obstruction for a functional h=(h(alpha),h(beta)) is the
 # sum of the two entries modulo 3. Compute the indices inside (Q*)^3.
