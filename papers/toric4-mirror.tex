@@ -1,0 +1,592 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[top=23mm,bottom=24mm,left=24mm,right=24mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{145276}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{conjecture}[theorem]{予想}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+
+\newcommand{\kk}{\mathbb C}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Oo}{\mathcal O}
+\newcommand{\D}{\mathcal D}
+\newcommand{\dlog}{\mathrm d\log}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\radic}{\operatorname{rad}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Tw}{\operatorname{Tw}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\br}[1]{\left[#1\right]}
+\newcommand{\tpi}{(2\pi\ii)}
+\setlength{\emergencystretch}{2em}
+\title{二つの射影平面を縮約する四次元小解消と\\二系列の消滅球面}
+\author{}
+\date{2026年12月18日\quad v0.2\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+一点で横断する二つの射影平面を例外ファイバーに持つ小解消を考える。
+六本の射線から得られるアフィン円錐曲線束は、四次元の $A_2$ 型平滑化の開部分である。
+三次方程式の根の運動と周期の対数微分から、中間ホモロジーの三つの零方向を整数係数で区別する。
+二つの座標モノドロミーは、閉ファイバーに台を持つ圏の $K_0$ 上で、各平面の次数を独立に一つ増やす直線束の作用と一致する。
+全モノドロミー像を一つの合同条件で決定する。
+解消側では大域コホモロジーの消える圏を四対象で生成し、三項積と五項積の非消滅を示す。
+他方、完全 Lagrange 四球面の二系列を構成し、異なる系列の間の Floer 群を決定する。
+同じ系列では対数被覆上の交叉数を指標ごとに計算し、次数差 $n$ の二直線束の
+全 Ext 次元 $2n^2+2$ が Floer 群の全次元の下界になることを示す。
+上界と積については必要な追加入力を分けて述べる。
+\end{abstract}
+
+\section{問題と結果}
+\label{sec:intro}
+複素次元三で Xie--Li \cite[第1,4,5節]{XL} は、レンズ空間の plumbing と
+$cA_n$ 型の解消とのミラー対称性を、開多様体、完備化、局所化の各段階で調べている。
+本稿では複素次元四の例で次の問題を考える。局所的な二つの消滅球面から始め、
+係数のまわりに運んで得る球面はどの直線束の類を表すか。
+二つの球面だけからは、同じ平面上の異なる直線束を区別できない。
+
+$\C$ 上で考える。$A,B\in\C^*$ とし、
+\begin{align}
+ W_{A,B}&=\{uv=f(r,q,y)\}\subset \C^2\times(\C^*)^3, \nonumber\\
+ f&=1+Br+q/r+y(1+q+A/r),\qquad h(r)=A+r-r^2-Br^3 .
+ \label{eq:f}
+\end{align}
+係数空間を
+\[
+ \mathcal U=\{(A,B)\in(\C^*)^2: AB\ne1,\ 
+ \Delta=1+4A+4B+18AB-27A^2B^2\ne0\}
+\]
+とする。基点は $A=B=-\epsilon$、$0<\epsilon\ll1$ とする。
+$T_A,T_B$ は小さい双円板の中でそれぞれの座標を反時計回りに一周する
+$H=H_4(W_{A,B},\Z)$ のモノドロミーである。$\alpha,\beta$ は負の実対角線から
+$(-1/3,-1/3)$ に近づけると消える二つの類で、向きは第\ref{sec:middle}節で定める。
+\begin{theorem}\label{thm:main}
+$d=(T_A-1)\alpha$, $e=(T_B-1)\beta$ とおくと
+\[
+ c=(T_A-1)d=(T_B-1)e,\qquad
+ H=\Z\alpha\oplus\Z\beta\oplus\Z d\oplus\Z e\oplus\Z c .
+\]
+交叉形式の行列は $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)\oplus0_3$ である。
+$T_A$ は $\alpha\mapsto\alpha+d,\ d\mapsto d+c$ と作用し、残る基底を固定する。
+$T_B$ は $\beta\mapsto\beta+e,\ e\mapsto e+c$ と作用し、残る基底を固定する。
+$c$ はトーラスの基本類である。
+\end{theorem}
+\begin{theorem}\label{thm:groups}
+$S_v(x)=x-(v,x)v$ とする。
+$\alpha,\beta,T_A\alpha,T_B\beta$ の四反射が生成する群と、
+$\Delta=0$ の滑らかな一般点の周りのメリディアンを基点への全ての経路で戻した
+モノドロミーが生成する群は、それぞれ
+\[
+ (A_2\oplus A_2)\rtimes\mathfrak S_3,\qquad
+ (A_2\oplus A_2\oplus A_2)\rtimes\mathfrak S_3
+\]
+と同型である。各 $A_2$ は加法群としての根格子で、作用は対角的である。
+\end{theorem}
+第\ref{sec:comparison}節で、前者に対応する四対象が閉ファイバー上の
+$\ker R\pi_*$ を生成すること、後者が二平面上の全直線束による反射群に対応することを示す。
+いずれも\emph{整数格子上の像}である。自己同値群やシンプレクティック写像類群の表示とは区別する。
+
+全基本群の像を得るにはさらに $AB=1$ の周回が必要になる。
+定理\ref{thm:allmon}では、主判別式の全共役反射と二つの座標ループだけでは
+指数九の部分群にとどまることを示す。
+
+\paragraph{四対象で初めて現れる問い}
+二つの平面から一対象ずつ取ると、その極小模型は次数から形式的である。
+四対象では合成により交点での評価が生じ、さらに一次微分を測る三重 Massey 積と、
+その核の方向に対する非退化な交代五項積が現れる
+（命題\ref{prop:massey}、定理\ref{thm:five-ary}）。
+トーラス同変な極小模型で考えると、積の項数は $2,3,5$ に限られる。
+
+深谷圏側では係数空間全体の平行移送を制御し、
+二系列 $L_i,M_j$ に対し $HF^*(L_i,M_j)=\C[-2]$ を得る（定理\ref{thm:transport}）。
+同じ系列の比較には、係数を一つ零にし有限被覆で局所反射を適用する。
+定理\ref{thm:deck}の母関数は、通常の交叉数 $2$ では見えない
+次数差の二次式を与える。命題\ref{prop:deck-characters}は、両系列について
+同時にこの精密化を体積を保つトーラスの同変 Euler 形式と照合する。
+Kerr の交点代表を用いる上界（定理\ref{thm:bounds}）と
+円板の切断を用いる積の非消滅（命題\ref{prop:cap-evaluation}）はそれぞれ条件付きである。
+最後に四対象の同値に必要な未解決点を整理する。
+
+\paragraph{先行研究との関係}
+円錐曲線束の SYZ ミラーは Abouzaid--Auroux--Katzarkov \cite[定理1.7]{AAK} が扱い、
+四次元の消滅球面と triality は Franco ほか \cite{brick} が提案している。
+Fang--Sun--Zhou \cite[定理1.2]{FSZ} の定理はコンパクトなトーリック Fano 軌道体の標準束に対する
+Weinstein 近傍上のマイクロ局所層の定理である。ここでの小解消にはコンパクトな例外因子がない。
+Han \cite[定理1.5]{Han} はトーラス内超曲面の補集合とトーリック側の
+$K$ 群に由来する整数構造を超幾何系で比較した。
+本稿が直接計算するのは開四次元多様体のコンパクトサイクルと
+閉ファイバーに台を持つ $K$ 群の具体的な基底と作用である。
+一般論との正確な規格化の比較と初出性の調査は残る。HMS は以下の計算に仮定しない。
+
+\section{六本の射線と三次方程式}
+四次元トーリック解消 $\pi:Y\to X$ を次のように定める。
+高さ一の格子点を、最後の座標を省いて順に
+\[
+ (0,0,0),\ (1,0,0),\ (0,1,-1),\ (0,1,0),\ (0,0,1),\ (1,-1,-1)
+\]
+とする。対応する射線を $v_i$ とし、極大錐は
+$1245,1246,1256,1346,2346$ とする。
+$X$ は六射線が張る錐のアフィントーリック多様体である。
+この細分は六点に順に高さ $0,0,1,0,1,0$ を与えた下側凸包から得られる。
+実際、四点を通るアフィン関数より残りの高さがともに大きい組を求めると
+上の五組となる。差は残る番号の順に $(2,1),(1,1),(3,1),(1,2),(1,3)$ である。
+各組の行列式は絶対値一で、各射線は既存の端射線であるから、射影的な小解消である。
+基本単体 $1246$ に対応する単項式
+$1,X',Y',X'/(Y'r)$ の係数を全体の定数とトーラスの変換で規格化する。
+残る二つは $AY'/r$ と $Br$ である。
+ここで $Y'=y$, $X'=qy$ とおけば \eqref{eq:f} が得られる。
+この係数の選択では $A$ は第3射線、$B$ は第5射線に属する。
+
+\begin{proposition}\label{prop:open}
+$t=1+q+A/r,\ w=r+r^2y,\ U=r^2u,\ V=v$ により
+\[
+ W_{A,B}\simeq M_{A,B}\setminus\{r(rt-r-A)(w-r)=0\},\qquad
+ M_{A,B}=\{UV=tw-h(r)\}\subset\C^5 .
+\]
+この式で除く条件は順に $r=0$, $t=1+A/r$ ($r\ne0$), $w=r$ と読む。
+$A=B=-1/3$ で $h(r)=(r-1)^3/3$ となり、$A_2$ 型特異点が開部分に残る。
+\end{proposition}
+\begin{proof}
+$r^2 f=tw-h$ と、$q=t-1-A/r,\ y=(w-r)/r^2$ を代入すればよい。
+三重根の上の特異点は $U=V=t=w=0,\ r=1$ にあり、
+$q=-2/3,\ y=-1$ である。$\partial_A h=1,\partial_B h=-r^3$ の像は
+$\C[r]/(r-1)^2$ の基底で、この二変数変形は局所的にミニバーサルである。
+\end{proof}
+この同型が与えるのは開集合の代数的記述である。自然な Liouville 形式を保つことは仮定しない。
+実際、除く三つの因子が中間ホモロジーの階数を変える。
+
+
+\section{二段階の相対ホモロジー}\label{sec:middle}
+以下、ホモロジーは整数係数の通常の特異ホモロジーとする。
+$P=(\C^*)^2_{r,q},\ T=P\times\C_y^*,\ Z=\{f=0\}\subset T$ とおく。
+$f=f_0+yf_1$ の二つの係数の零曲線を $C_0,C_1\subset P$ とすると
+\[
+ C_0:\ q=q_0=-r(1+Br),\qquad C_1:\ q=q_1=-1-A/r .
+\]
+$J=C_0\cap C_1$ は $h$ の根により添字付けられる三点集合である。
+実際 $q_0-q_1=h/r$ であり、共通の値が零になる条件は $AB=1$ である。
+$C_1$ の座標 $s=-A/r$ では $q=s-1$、従って $C_1=\C\setminus\{0,1\}$ である。
+
+\paragraph{非固有族における移送}
+後で使う局所自明性を確認する。$P$ を、両曲線の Newton 多角形の法扇の
+共通細分から得る滑らかな完備トーリック曲面に埋め込む。
+各曲線のパラメーター $r$ の欠ける三点での $(r,q)$ の位数は順に
+\[
+ C_0:(1,1),(-1,-2),(0,1),\qquad C_1:(1,-1),(-1,0),(0,1).
+\]
+これらを扇の射線に取ると、各曲線は対応する一次元軌道で境界と横断する。
+実際、位数は原始的であり、横断座標の消滅は単純である。
+共有する境界では $r=-1/B,-A$ が異なる。内部でも $\Delta\ne0$ により横断する。
+
+従って係数の滑らかな道の速度を、境界と両曲線の動きに接するベクトル場に持ち上げられる。
+局所的には交わる因子の複素定義座標を一定に保ち、分割の一で貼り合わせる。
+この構成では各 $f_i$ が局所的に単元と定義座標の冪積で書けるため、
+対数微分 $V(f_i)/f_i$ は零点・極を越えて滑らかである。
+完備曲面上の有限時間の流れを $\phi$ とすると
+$f_i^\mathrm{new}\circ\phi=b_i f_i^\mathrm{old}$ となる滑らかな非零関数 $b_i$ がある。
+$y\mapsto b_0 y/b_1,\ u\mapsto b_0u,\ v\mapsto v$ と延長すれば、
+以下の対と円錐曲線束を同時に移送できる。ここでは滑らかな移送だけを使う。
+
+\begin{lemma}\label{lem:relative}
+自然な完全列
+\[
+ 0\longrightarrow\Z c_0\longrightarrow H_4(W_{A,B})
+ \xrightarrow{p}H_1(C_1,J)\longrightarrow0
+\]
+がある。$c_0$ は $(r,q,y)$ の絶対値一定の三トーラスに $u$ の位相円を加えたもので、
+向きは後で選ぶ。特に $H_4$ は自由で階数五である。
+\end{lemma}
+\begin{proof}
+$uv=f$ は $|u|=|v|$ へ変形収縮する。例えば、
+大きい方の絶対値を $\sqrt{|f|}$ まで線形に下げ、小さい方を積から決めて位相を保つ。
+積が零の軸上は線形収縮であり、原点でも連続になる。
+収縮先は $T\times S^1$ の $Z$ 上で円を各点に潰した空間である。
+位相一の切断をさらに潰すと $(T/Z)\wedge S^1$ を得る。切断は射影で分裂し、
+$H_4(T)=0$ なので $H_4(W)=H_3(T,Z)$ となる。
+この記述は位相円の向きを保つ上記移送と両立する。
+
+$\bar T=P\times\C_y,\ \bar Z=\{f=0\}\subset\bar T$ とする。
+$\bar T$ から $C_1\times\C$ を除けば、$\bar Z$ は $y=-f_0/f_1$ のグラフであり、
+包含はホモトピー同値となる。除いた因子との交わりは $J\times\C$ で横断的である。
+対の切除と複素法線の Thom 同型により
+\[
+ H_j(\bar T,\bar Z)\simeq H_{j-2}(C_1,J).
+\]
+同じ論法を $y=0$ に適用すると、
+対 $(T,Z)$ から $(\bar T,\bar Z)$ への包含の相対群は $H_{j-2}(P,C_0)$ となる。
+$C_0$ 上の $r=0,-1/B$ の小円は $P$ の $H_1$ で $(1,1),(0,1)$ を与える。
+よって $H_1(P,C_0)=0,\ H_2(P,C_0)=H_2(P)=\Z$。
+$H_2(C_1,J)=0$ も使うと長完全列は主張の短完全列となる。
+左端は $P$ の二トーラスに小さい $y$ の法円を付ける写像である。
+$|q|$ を十分大きくした後 $|y|$ を十分小さくすれば $Z$ を避けられる。
+最後に $H_1(C_1)=\Z^2,\ \widetilde H_0(J)=\Z^2$ より階数を得る。
+\end{proof}
+
+\begin{lemma}\label{lem:pairing}
+$H_4(W)\to H_4(M)$ は $p$ と境界写像
+$H_1(C_1,J)\to\widetilde H_0(J)$ の合成である。
+交叉形式は $\widetilde H_0(J)=\{(a_i)\in\Z^3:\sum a_i=0\}$ 上の通常の内積の引き戻しである。
+\end{lemma}
+\begin{proof}
+$M$ に対して同じ円収縮を行い、次に $t=0$ を除く。$tw=h$ は $t\ne0$ でグラフだから
+\[
+ H_4(M)=H_3(\C^3_{r,t,w},\{tw=h\})=H_1(\C_r,J)=\widetilde H_0(J).
+\]
+座標変換は $C_1$ を $t=0$ に送り、法線の複素向きを保つ。$U=r^2u$ は
+位相円の回転を伴うが、基底の $H_4$ は両側で零であり、円の向きを変えない。
+より直接には相対鎖に円全体を載せる写像で計算すれば回転は消える。
+従って Thom 写像の自然性から上記合成を得る。
+
+$M$ の実根を結ぶ隣接区間では、$\sigma=\operatorname{sign}(-h)$ として
+$V=\sigma\bar U,\ w=-\sigma\bar t,\ |U|^2+|t|^2=|h|$ と取ると
+両端で三球面の潰れる四球面が得られる。これは標準形式に関して Lagrangian で、
+自己交叉は $(-1)^{4\cdot3/2}\chi(S^4)=2$、対応する相対類は区間である。
+二つの隣接根の交換がいずれも局所変形で実現するので、
+三つの異なる二点の差の平方は全て $2$ である。これが通常の内積を決める。
+コンパクトな鎖の交叉数は開包含で変わらない。
+\end{proof}
+
+$A=B=-\epsilon$, $0<\epsilon<1/3$ では
+\[
+ h=(r-1)\{\epsilon r^2+(\epsilon-1)r+\epsilon\}.
+\]
+根を $r_1<r_2=1<r_3$ と記す。$\epsilon$ を $1/3$ の直前まで増やすと
+二球面は命題\ref{prop:open}の開部分の中にある。
+$r_2$ から $r_1$ および $r_3$ へ向かう区間に対応する向きを選び、
+実対角線に沿って基点に戻した類を $\alpha,\beta$ とする。
+$p$ による像は $C_1$ 内の対応する弧である。これは $t=0$ の Thom 写像を
+上の球面に適用しても、第\ref{sec:period}節の円板を使っても分かる。
+根格子での二類の内積は $1$ である。
+
+
+\section{周期と原始的な零方向}\label{sec:period}
+$W$ 上の正則体積形式を符号を除き
+\[
+ \Omega=\dlog u\wedge\dlog r\wedge\dlog q\wedge\dlog y
+\]
+とする。$u=0$ での延長は留数表示から従う。
+$\Pi_\gamma=\int_\gamma\Omega$ は局所定数の鎖の類 $\gamma$ に関する周期である。
+基底方向に正則であることは局所的な正則留数表示と Stokes の定理からも分かる。
+実際、一変数の小円板上で $\Omega$ と基底の正則一形式との積を取ると
+全空間上の閉形式になり、移送した鎖を用いて Morera の定理を適用できる。
+$c_0$ は向きを選ぶと $\Pi_{c_0}=\tpi^4$ である。
+
+\begin{lemma}\label{lem:period}
+三重根の近くで、$r_i$ から $r_j$ への短い弧に対応する局所消滅類に対し
+\begin{align}
+ \Pi_{ij}
+ &=\tpi^2\int_{r_i}^{r_j}
+ \log\!\left(\frac{r^2(1+Br)}{r+A}\right)\dlog r, \label{eq:period}\\
+ \tpi^{-2}(\partial_{\log A},\partial_{\log B})\Pi_{ij}
+ &=\br{\big(\log(1+A/r),\,\log(1+Br)\big)}_{r_i}^{r_j}.
+ \label{eq:gradient}
+\end{align}
+全ての弧に共通な符号を $\Omega$ に吸収した。最初の対数は両端で零とする。
+\end{lemma}
+\begin{proof}
+$r$ を固定し、$n=q-q_1$, $l=y+1/r$, $D=(q_0-q_1)/r$ とすると
+$f=nl-D$ である。$D\ne0$ で
+\[
+ l=(D/|D|)\bar n,\qquad |n|\le\sqrt{|D|}
+\]
+とおく。境界は $f=0$ 上にあり、円板は $n=0$ と一度横断的に交わる。
+三重根の近くでは $q,y$ は零から離れている。この円板に $u$ の円を載せ、
+区間の両端では全体を潰す。実区間上でこれは二次形式の消滅球面を与える。
+実際、$v=-\operatorname{sign}(D)\bar u$ とすれば
+$|u|^2+|n|^2=|D|$ である。複素パラメーターでは局所移送した同じ類を用いる。
+
+円板上で $\log q$ の枝を取り、Stokes の定理を使う。
+境界上で $y=-(q-q_0)/(r(q-q_1))$ であり、
+$|q_0-q_1|<\sqrt{|D|}$ だから、
+\[
+ \int_{\text{円板}}\dlog q\wedge\dlog y
+ =\oint \log q\,\big(\dlog(q-q_0)-\dlog(q-q_1)\big)
+ =2\pi\ii\log(q_0/q_1).
+\]
+$u$ の位相円の積分と合わせて \eqref{eq:period} を得る。
+端点項が消えるため、積分内の二つの対数微分
+$-A/(r+A),Br/(1+Br)$ を $\dlog r$ で積分すると
+\eqref{eq:gradient} になる。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:main}の証明]
+\emph{根と巻き数。}
+小さい双円板で根を
+\[
+ r_1=-A\cdot(\text{単元}),\quad r_2=\text{単元},\quad
+ r_3=-B^{-1}\cdot(\text{単元})
+\]
+と書ける。単元は全て原点で一である。これは $h$ と相反多項式の単純根に
+陰関数定理を適用すればよい。
+$s_i=-A/r_i$ とおく。根上では $1-s_i=r_i(1+Br_i)$ である。
+従って零点を持たない正則単元を省いた表示は次の通りである。
+\[
+\begin{array}{c|ccc}
+ &i=1&i=2&i=3\\\hline
+ s_i&1&A&AB\\
+ 1-s_i&A&1&1\\
+ 1+Br_i&1&1&B
+\end{array}
+\]
+係数が負の実対角線上を動くとき、各根は正で $r_i>\epsilon$,
+$1-\epsilon r_i>0$ である。従って \eqref{eq:gradient} を三重根近傍から
+基点へ移すとき、二つの対数を実対数に取れる。
+
+\emph{一次差分。}
+弧の相対ホモロジー類を純運動に沿って移した差は、終点の軌跡と始点の軌跡の差である。
+これは弧が掃く帯の境界を取れば分かる。
+$s=0,1$ の正向き小円を $\ell_0,\ell_1$ と書く。
+$A$ の一周で終点 $s_1$ は $1$ を、始点 $s_2$ は $0$ を一周する。
+$B$ の一周では $s_3$ が $0$ を回り、$s_2$ は巻かない。よって
+\[
+ p(d)=\ell_1-\ell_0,\qquad p(e)=\ell_0 .
+\]
+この二つも絶対一次ホモロジーの整数基底をなす。
+従って $\alpha,\beta,d,e,c_0$ は整数基底である。
+$T_B\alpha-\alpha$ と $T_A\beta-\beta$ は共に $\Z c_0$ に入る。
+
+\emph{交差する二つの差分。}
+$\partial_{\log B}\Pi_\alpha$ は $B=0$ まで一価に延びてそこで零である。
+実際、\eqref{eq:gradient} の $i=2,j=1$ の第二成分は
+$\log(1+Br_1)-\log(1+Br_2)$ で、二項とも通常の零近傍の枝を使える。
+よって $\partial_{\log B}\Pi_\alpha\,\mathrm dB/B$ の留数は零で
+$\Pi_{T_B\alpha-\alpha}=0$ である。
+同様に $r_2,r_3$ に対して $1/r_i$ が $A=0$ で正則なので
+$\partial_{\log A}\Pi_\beta$ が $A=0$ で消える。
+$c_0$ の周期は非零だから $T_B\alpha=\alpha,\ T_A\beta=\beta$ を得る。
+
+\emph{二次差分。}
+表の下二行と \eqref{eq:gradient} から
+\[
+ \mathrm d\Pi_d=\tpi^3\,\dlog A,\qquad
+ \mathrm d\Pi_e=\tpi^3\,\dlog B .
+\]
+$C_1=\C\setminus\{0,1\}$ は $s$ によって一斉に自明化されているので、
+$d,e$ の移送差は $\Z c_0$ に入る。
+従って $(T_A-1)d=(T_B-1)e=c_0$ であり、混合差分は零である。
+$c_0$ は一定なトーラス類である。これを $c$ と書けば、
+補題\ref{lem:pairing}と合わせて全ての主張が従う。
+\end{proof}
+
+\begin{corollary}\label{cor:quadratic}
+任意の $k,l\in\Z$ に対して
+\[
+ T_A^k\alpha=\alpha+kd+\binom{k}{2}c,\qquad
+ T_B^l\beta=\beta+le+\binom{l}{2}c .
+\]
+特に、それぞれの軌道の二次差分は、同じ原始的トーラス類である。
+\end{corollary}
+
+\section{反射群の像}
+\begin{proof}[定理\ref{thm:groups}の証明]
+$\Delta=0$ の一般点では二根が合流する。二重根を $r$ とすると
+\[
+ B=(1-2r)/(3r^2),\qquad A=(r^2-2r)/3
+\]
+である。従って該当する滑らかな部分は連結であり、全メリディアンは
+三重根の近くの標準メリディアンの共役となる。
+局所変形の二つの隣接交換は、局所 Milnor 格子では根の交換である。
+これらは $H$ 上で $S_\alpha,S_\beta$ になる。
+実際、二つの局所類は Milnor 球内で移送でき、根格子への射影が同型である。
+$d,e,c$ 上での作用は恒等である。これは $p$ の下で絶対一次ホモロジーを固定し、
+周期の移送差が $\mathrm d\Pi_d,\mathrm d\Pi_e$ の式と
+メリディアンの $A,B$ 座標の巻き数零から消えるためである。
+この議論は無限遠の寄与を無視して局所反射を全空間に拡張する手続きを避ける。
+
+$Q=\Z\alpha\oplus\Z\beta$, $R_0=\Z d\oplus\Z e\oplus\Z c$ とおく。
+$\lambda\in Q,\ \eta\in R_0$ に対して
+$U_{\eta,\lambda}(x)=x+(\lambda,x)\eta$ と書く。
+長さの二乗が二の $a\in Q$ について
+\[
+ S_{a+\eta} S_a=U_{\eta,a}.
+\]
+これらの変換は互いに可換で、
+$Q\otimes R_0\to\operatorname{Aut}(H),\ \lambda\otimes\eta\mapsto U_{\eta,\lambda}$
+は単射である。単射性は $Q$ 上の形式の非退化性による。
+$S_\alpha,S_\beta$ は $\mathfrak S_3$ を生成し、任意の根の軌道が $Q$ を張る。
+従って四反射では $d,e$ の二方向をちょうど得る。
+全共役を許すと $S_{T_A^2\alpha}=S_{\alpha+2d+c}$ も入り、
+$c$ の全方向が得られる。逆に任意の共役反射のベクトルは
+二乗長二で、$Q$ への射影は必ず根であるから、この群に含まれる。
+\end{proof}
+ここで得た第二の群は、主判別式のメリディアンの正規閉包の像である。
+次にこれと全基本群の像との差を決める。
+
+\input{sections/integral-group}
+
+
+\section{閉ファイバーとの比較}\label{sec:comparison}
+ここからは解消の側を扱う。$F=\pi^{-1}(0)_{\mathrm{red}}$ とし、
+$\D_F=D^b_F(\operatorname{coh}Y)$ はコホモロジー層の台が $F$ に含まれる対象の圏とする。
+$E=V(12),\ E'=V(46)$ と書く。
+$12,46$ は境界に含まれない極小錐であり、各 star をその錐で割ると
+三射線の滑らかな完備扇を得る。従って $F=E\cup E'$ は二つの $\Pp^2$ の和である。
+交点 $o=V(1246)$ のチャートで二平面は相補的座標平面である。
+$D_i$ をトーリック素因子、$L_{p,q}=\Oo_Y(-pD_3-qD_6)$ とすると
+\begin{gather}
+ N_{E/Y}\cong N_{E'/Y}\cong \Oo(-2)\oplus\Oo(-1),\qquad
+ L_{p,q}|_E=\Oo(-q),\quad L_{p,q}|_{E'}=\Oo(q-p).
+ \label{eq:restrict}
+\end{gather}
+実際、$D_i$ の制限次数は順に $(-2,-1,0,1,1,1)$ と $(1,1,1,-2,0,-1)$ となる。
+これは各平面で交わる三つの境界直線の次数を一とし、
+四つの主因子関係 $\sum_i\langle m,v_i\rangle D_i=0$ を解けば得られる。
+以下、平面上の層は $Y$ への押し出しで表す。
+
+\begin{proposition}\label{prop:K}
+$P_k=\Oo_E(k-2),\ Q_l=\Oo_{E'}(l-2)$ とおく。
+次の対応は交叉形式と Euler 形式を保つ整数格子の同型である。
+\[
+\begin{array}{c|ccccc}
+H&\alpha&\beta&d&e&c\\\hline
+K_0(\D_F)&[P_0]&[Q_0]&[P_1]-[P_0]&[Q_1]-[Q_0]&[\Oo_o]
+\end{array}
+\]
+$T_A,T_B$ はそれぞれ $L_{-1,-1},L_{-1,0}$ によるテンソル作用になる。
+従って系\ref{cor:quadratic}の二つの軌道は $[P_k],[Q_l]$ になる。
+\end{proposition}
+\begin{proof}
+$F$ のイデアルの冪でフィルターを取り、さらに一方の平面のイデアルで
+分けると、両平面上の層の類が $K_0(\D_F)$ を生成する。
+$\Pp^2$ の $K_0$ と二直線の Koszul 分解より
+\[
+ [P_{k+2}]-2[P_{k+1}]+[P_k]=[\Oo_o]=
+ [Q_{l+2}]-2[Q_{l+1}]+[Q_l].
+\]
+よって表の五類で十分である。独立性は、両平面の次数が $(a,b)$ の直線束を
+テンソルして Euler 標数を取れば分かる。式\eqref{eq:restrict}より任意の
+$(a,b)\in\Z^2$ が取れ、値は順に $\binom a2,\binom b2,a,b,1$ となる。
+
+同じ平面内での Euler 形式は、$m$ を次数差として
+\[
+ \chi(\Oo(m))-\chi(\Oo(m-1))-\chi(\Oo(m-2))+\chi(\Oo(m-3))=2
+\]
+である。これは法束の外冪を使う Koszul 計算である。
+異なる平面間では局所の正則列が相手の平面上でも正則列なので、
+$\Ext^2$ だけが一次元となる。これで形式の一致が分かる。
+テンソル作用は制限次数と上の二次差分から得られる。
+\end{proof}
+
+\begin{proposition}\label{prop:four}
+どの $P_k,Q_l$ も $4$-spherical である。
+異なる平面の二対象の twist は組紐関係を満たす。
+同じ平面の隣接二対象に対しては
+\[
+ \dim\Ext^j(P_k,P_{k+1})=
+ \begin{cases}3&j=0,\\1&j=1,\\0&\text{その他}\end{cases}
+\]
+となる。$Q_l,Q_{l+1}$ も同様で、この二つの twist は自由群を生成する。
+\end{proposition}
+\begin{proof}
+局所から大域へのスペクトル系列は
+$H^p(\Pp^2,\Oo(m)\otimes\bigwedge^q N)\Rightarrow\Ext^{p+q}$ である。
+$m=0$ では $(p,q)=(0,0),(2,2)$ に一次元ずつ、
+$m=1$ では $(0,0),(0,1)$ にそれぞれ三次元、一次元だけが残る。
+いずれも微分は零である。$K_Y=\Oo_Y$ で台が固有なので Serre 双対が使える。
+異なる平面間は命題\ref{prop:K}の計算を使う。
+球面捻りの主張は \cite{ST} および \cite[定理2.7]{Volkov} の
+長さ一、球面次元四の場合である。隣接二対象はシフトを除いても異なる。
+\end{proof}
+
+\input{sections/plane-products}
+\input{sections/transport}
+\input{sections/deck}
+\input{sections/circuit}
+\input{sections/evaluation}
+
+\section{四球面と核の圏の比較}\label{sec:next}
+任意の $L_i,M_j$ の二対象について、各自己 Floer 群は $H^*(S^4)$ であり、
+互いの射は次数二に一本ずつある。両方向の積は双対性で非零であり、
+最上次数の基底で規格化できる。局所的な $A_2$ 模型については \cite{KS} も参照されたい。
+完全単位的な極小模型で、単位以外の入力の次数は少なくとも二なので、
+$k\ge3$ の $\mu^k$ の出力次数は $k+2>4$ 以上となる。
+命題\ref{prop:K}, \ref{prop:four} より $P_i,Q_j$ についても同じである。
+従って二対象だけの極小模型は一致する。
+
+\begin{conjecture}\label{conj:four}
+$W$ のコンパクトな完全 Lagrange 部分多様体の深谷圏の中の
+$L_0,L_1,M_0,M_1$ の充満部分圏と、
+$P_0,P_1,Q_0,Q_1$ の導来射の dg 圏は、この順に対象を対応させる
+$A_\infty$ 準同値を持つ。従って四球面が生成する分裂閉包付き導来圏は
+$\mathcal N_F$ と同値になる。
+\end{conjecture}
+
+\paragraph{残る比較}
+まず仮定\ref{ass:circuit}を $n=1$ で確かめれば隣接対の次数別次元が分かる。
+この場合、定理\ref{thm:deck}の下界が達成され、負の係数の指数に次数一、
+三つの正の係数の指数に次数零の生成元が一つずつ現れる。
+命題\ref{prop:cap-evaluation}の仮定を両側で検証すれば、評価の方向も定まる。
+さらに二項積の全ての係数を同時に整合させる必要がある。
+特に四つの交差射に作用する評価の規格化を一つの基底変換で行えるかが問題になる。
+
+高次積については系\ref{cor:finite-comparison}が一つの十分条件を与える。
+ただし、被覆から直接得るのは $\Z^3$ 次数であり、四つの座標の指標を独立に持つ
+$\Z^4$ 次数とは差がある。三項積と五項積の検出に加え、この差を埋めるか、
+余分な項を準同型で除去する議論が必要である。
+また $\mathcal N_F$ と構造層が生成する厚い部分圏による Verdier 商は別の構成である。
+全 wrapped 圏の同値とその幾何学的局所化も予想\ref{conj:four}の外の問題である。
+
+\begin{thebibliography}{99}
+\bibitem{AAK} M.~Abouzaid, D.~Auroux, L.~Katzarkov,
+\emph{Lagrangian fibrations on blowups of toric varieties and mirror symmetry for hypersurfaces},
+\href{https://arxiv.org/abs/1205.0053}{arXiv:1205.0053}.
+\bibitem{FSZ} B.~Fang, Y.~Sun, P.~Zhou,
+\emph{Homological Mirror Symmetry for Conic Bundle},
+\href{https://arxiv.org/abs/2605.16040}{arXiv:2605.16040}.
+\bibitem{brick} S.~Franco, S.~Lee, R.-K.~Seong, C.~Vafa,
+\emph{Brane Brick Models in the Mirror},
+\href{https://arxiv.org/abs/1609.01723}{arXiv:1609.01723}.
+\bibitem{Han} Z.~Han, \emph{Central charges in local mirror symmetry via hypergeometric duality},
+\href{https://arxiv.org/abs/2404.16258}{arXiv:2404.16258}.
+\bibitem{KS} M.~Khovanov, P.~Seidel, \emph{Quivers, Floer cohomology, and braid group actions},
+\href{https://arxiv.org/abs/math/0006056}{arXiv:math/0006056}.
+\bibitem{ST} P.~Seidel, R.~P.~Thomas, \emph{Braid group actions on derived categories of coherent sheaves},
+\href{https://arxiv.org/abs/math/0001043}{arXiv:math/0001043}.
+\bibitem{AS} M.~Abouzaid, P.~Seidel,
+\emph{An open string analogue of Viterbo functoriality},
+\href{https://arxiv.org/abs/0712.3177}{arXiv:0712.3177}.
+\bibitem{MT} Y.~Matsui, K.~Takeuchi,
+\emph{Monodromy zeta functions at infinity, Newton polyhedra and constructible sheaves},
+\href{https://arxiv.org/abs/0809.3149}{arXiv:0809.3149}.
+\bibitem{KellerTw} B.~Keller, \emph{Introduction to $A_\infty$ algebras and modules},
+\href{https://arxiv.org/abs/math/9910179}{arXiv:math/9910179}.
+\bibitem{Kerr} G.~Kerr, \emph{Homological mirror symmetry of elementary birational cobordisms},
+\href{https://arxiv.org/abs/1603.08074v2}{arXiv:1603.08074v2}.
+\bibitem{SeidelLES} P.~Seidel, \emph{A long exact sequence for symplectic Floer cohomology},
+\href{https://arxiv.org/abs/math/0105186}{arXiv:math/0105186}.
+\bibitem{Hanlon} A.~Hanlon, \emph{Monodromy of monomially admissible Fukaya-Seidel categories mirror to toric varieties},
+\href{https://arxiv.org/abs/1809.06001}{arXiv:1809.06001}.
+\bibitem{Volkov} Y.~Volkov, \emph{Groups generated by two twists along spherical sequences},
+\href{https://arxiv.org/abs/1901.10904}{arXiv:1901.10904}.
+\bibitem{XL} B.~Xie, Y.~Li,
+\emph{Plumbings of lens spaces and crepant resolutions of compound $A_n$ singularities},
+\href{https://arxiv.org/abs/2511.22837v2}{arXiv:2511.22837v2}.
+\end{thebibliography}
+\end{document}

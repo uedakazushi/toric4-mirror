@@ -1,0 +1,68 @@
+% !TeX root = ../toric4-mirror.tex
+\subsection{全モノドロミーの合同条件}\label{subsec:allmon}
+主判別式以外のループも含めると、根格子と重み格子の差が現れる。
+$Q=\{x\in\Z^3:\sum x_i=0\}$ とし、
+$\alpha=(1,-1,0),\ \beta=(0,-1,1)$ と書く。
+$Q^\vee=\Hom(Q,\Z)=\Z^3/\Z(1,1,1)$ から $\Z/3$ への成分和を $\sigma$ とする。
+内積による $Q\hookrightarrow Q^\vee$ の像は $\ker\sigma$ である。
+
+\begin{theorem}\label{thm:allmon}
+$\pi_1(\mathcal U)$ の $H=Q\oplus R_0$ 上の像 $G$ は、次の変換の全体である。
+\begin{gather*}
+ (x,r)\longmapsto
+ \big(\tau x,\ U_{a,b}r+\phi_d(x)d+\phi_e(x)e+\phi_c(x)c\big),\\
+ U_{a,b}d=d+ac,\quad U_{a,b}e=e+bc,\quad U_{a,b}c=c,\\
+ \tau\in\mathfrak S_3,\quad (a,b)\in\Z^2,\quad
+ \phi_d,\phi_e,\phi_c\in Q^\vee,\qquad
+ \sigma(\phi_e-\phi_d)=2a+b\pmod3 .
+\end{gather*}
+主判別式の全共役反射と $T_A,T_B$ が生成する部分群は $G$ で指数九を持つ。
+\end{theorem}
+
+\begin{proof}
+$a,b$ をループの $A,B$ の巻き数とする。
+$C_1$ の絶対一次ホモロジーが固定されることと周期微分の式から、根基上の作用は
+$U_{a,b}$ となる。根の置換は第\ref{sec:middle}節の格子上に作用する。
+第\ref{sec:period}節に続いて求めた局所交換は $R_0$ へのずれを持たないので、
+それらを合成し根を固定する場合を扱えばよい。$s_i=-A/r_i$ の $0,1$ の周りの巻き数を
+$m_i,n_i$ とする。$p(d)=\ell_1-\ell_0,\ p(e)=\ell_0$ より
+\[
+ \phi_d(x)=\sum_i n_i x_i,\qquad
+ \phi_e(x)=\sum_i(m_i+n_i)x_i .
+\]
+三根は $s^3-s^2-As+A^2B=0$ を満たすので、$\prod s_i=-A^2 B$ であり
+$\sum m_i=2a+b$ である。これで合同条件を得る。成分和は置換で変わらない。
+
+逆に $a=b=0,\ \tau=1$ のとき実現すべき加法群は
+\[
+ K=Q^\vee\otimes\Z(d+e)\ \oplus\ Q\otimes\Z e\
+ \oplus\ Q^\vee\otimes\Z c .
+\]
+定理\ref{thm:groups}により $Q\otimes R_0$ がすでに得られている。
+$AB=1$ の一般点で $s=1$ は単純根である。
+実際、三次式の $1$ での値は $A(AB-1)$、微分は $1-A$ である。
+他の二根が $0,1$ を避けて相異なる点を選ぶと、正の小円上で
+一根だけが $1$ を一周する。基点に戻す道とその逆の巻き数への寄与は相殺する。
+従ってこの元は $x_i(d+e)+\lambda(x)c$ を加える。ただし
+$\lambda\in Q^\vee$ であり、$x_i$ は該当する座標汎関数である。
+この元を $T_A$ で共役し元の逆を掛けると、$x_i c$ だけを加える変換になる。
+置換共役により $Q^\vee\otimes\Z c$ が全て得られ、
+$\lambda$ を除くと同様に $Q^\vee\otimes\Z(d+e)$ が得られる。
+残る置換と $(a,b)$ は局所交換と二座標のループで自由に指定できる。
+
+最後に主判別式からの正規部分群を $N$ とする。$N=(Q\otimes R_0)\rtimes\mathfrak S_3$
+である。$T_A,T_B$ は可換で、その積の根基上の作用から指数対が読めるので、
+$\langle N,T_A,T_B\rangle\cap K=Q\otimes R_0$ である。
+両群から $\mathfrak S_3\times\Z^2$ への射は全射だから、指数は
+$[K:Q\otimes R_0]=3^2$ となる。
+\end{proof}
+
+\begin{corollary}
+$G\to\mathfrak S_3\times\Z^2$ は分裂しない。
+\end{corollary}
+\begin{proof}
+分裂するならば $(1,(1,0))$ の持ち上げは全ての置換の持ち上げと可換になる。
+$c$ を法とすると $U_{a,b}$ は恒等だから、この元の $\phi_d,\phi_e$ は
+$\mathfrak S_3$ 不変になり、両者とも零である。これは合同条件に反する。
+\end{proof}
+

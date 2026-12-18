@@ -1,0 +1,130 @@
+"""toric4-mirror v0.2, 2026-12-18.  Python 3 + SymPy.  Exact identities only."""
+import sympy as s
+r, q, y, A, B, k = s.symbols("r q y A B k")
+t, w = 1 + q + A/r, r + r**2*y
+f = 1 + B*r + q/r + y*t
+h = A + r - r**2 - B*r**3
+assert s.cancel(r**2*f - t*w + h) == 0
+assert s.expand(3*h.subs({A:-s.S.One/3, B:-s.S.One/3})-(r-1)**3)==0
+assert s.discriminant(h,r) == 1+4*A+4*B+18*A*B-27*A**2*B**2
+assert s.cancel(h.subs({A:(r*r-2*r)/3, B:(1-2*r)/(3*r*r)}))==0
+ratio = r**2*(1+B*r)/(r+A)
+for z, primitive in [(A,1+A/r), (B,1+B*r)]:
+    assert s.cancel(z*s.diff(ratio,z)/ratio-r*s.diff(primitive,r)/primitive)==0
+print("Cubic, cusp, discriminant, double roots and two logarithmic derivatives OK")
+
+I=s.eye(5)
+a,b,d,e,c=I.columnspace()
+G=s.diag(s.Matrix([[2,1],[1,2]]),s.zeros(3))
+ta=I+d*a.T+c*d.T
+tb=I+e*b.T+c*e.T
+assert ta*tb==tb*ta
+def reflection(v):
+    assert (v.T*G*v)[0]==2
+    return I-v*v.T*G
+def orbit(v,z,j):
+    return v+j*z+j*(j-1)*c/2
+for T,v,z,other in [(ta,a,d,b),(tb,b,e,a)]:
+    assert T.T*G*T==G and T*other==other
+    assert (T*orbit(v,z,k)-orbit(v,z,k+1)).applyfunc(s.expand)==s.zeros(5,1)
+    assert reflection(T*v)*reflection(v)==I+z*v.T*G
+    assert reflection(T**2*v)*reflection(v)==I+(2*z+c)*v.T*G
+    assert (T-I)**2*v==c
+assert (reflection(a)*reflection(b))**3==I
+assert abs(s.Matrix.hstack(a,b,ta*a,tb*b,ta**2*a).det())==1
+print("Integral torus class, intersection form, shifts and reflection products OK")
+
+# Test the additional braid relation against a representation of the three old relations.
+M=s.Matrix([[2,-1,-1,-2],[-1,2,-2,-1],[-1,-2,2,-2],[-2,-1,-2,2]])
+g1,g2,g3,g4=[s.eye(4)-v*v.T*M for v in s.eye(4).columnspace()]
+for x,z in [(g1,g2),(g1,g3),(g2,g4)]:
+    assert x*z*x==z*x*z
+x,z=g1*g3*g1,g2*g4*g2
+assert x*z*x!=z*x*z and (x*z).trace()==49
+print("Independence of the extra braid relation from the original three OK")
+
+
+# Regular unimodular subdivision, nonsimplicial face and the two circuits.
+from itertools import combinations
+from collections import Counter
+V = s.Matrix([[*v,1] for v in [(0,0,0),(1,0,0),(0,1,-1),(0,1,0),(0,0,1),(1,-1,-1)]])
+heights = s.Matrix([0,0,1,0,1,0])
+lower, dependent = {}, []
+for indices in combinations(range(6),4):
+    D = V[indices,:]
+    key = ''.join(str(i+1) for i in indices)
+    if not D.det():
+        dependent.append(key)
+        continue
+    dif = heights-V*D.inv()*heights[indices,:]
+    if min(dif) >= 0:
+        assert abs(D.det()) == 1
+        lower[key] = tuple(u for u in dif if u)
+assert dependent == ['1345']
+assert lower == {'1245':(2,1),'1246':(1,1),'1256':(3,1),'1346':(1,2),'2346':(1,3)}
+for deg in [(-2,-1,0,1,1,1),(1,1,1,-2,0,-1)]:
+    assert V.T*s.Matrix(deg) == s.zeros(4,1)
+assert s.cancel(f.xreplace({r:1/r,q:q/r,y:1/y,A:B,B:A}) - f/y) == 0
+print("Lower hull, face discriminant support, degrees and family involution OK")
+
+# The scalar obstruction for a functional h=(h(alpha),h(beta)) is the
+# sum of the two entries modulo 3. Compute the indices inside (Q*)^3.
+C = G[:2,:2]
+assert abs(C.det()) == 3
+assert (s.Matrix([[1,1]])*C) == s.Matrix([[3,3]])
+K = s.BlockMatrix([[s.eye(2),s.zeros(2),s.zeros(2)],
+                   [s.eye(2),C,s.zeros(2)],[s.zeros(2),s.zeros(2),s.eye(2)]]).as_explicit()
+N = s.diag(C,C,C)
+assert abs(K.det()) == 3 and abs((K.inv()*N).det()) == 9
+assert all(x.is_integer for x in K.inv()*N)
+assert s.Matrix([[-1,1],[1,0]]).det() == -1
+face = I+(d+e)*a.T
+assert ta*face*ta.inv()*face.inv() == I+c*a.T
+for T,wa,wb in [(ta,1,0),(tb,0,1),(face,0,0)]:
+    assert (sum(T[3,:2])-sum(T[2,:2])-2*wa-wb) % 3 == 0
+print("Relative small loops, face commutator and full lattice indices OK")
+
+# Coefficients of the rational functions in both coordinate charts.
+u0,u3,v1,v2 = (1,0,-1),(1,1,0),(1,0,0),(1,1,-1)
+def add(*args):
+    return tuple(map(sum,zip(*args)))
+def scale(k,x):
+    return tuple(k*i for i in x)
+def swap(x):
+    i,j,l = x
+    return -i,j-i,-l
+assert add(u0,u3) == add(v1,v2)
+assert abs(s.Matrix([u0,u3,v1]).det()) == 1
+assert [swap(x) for x in [u0,u3]] == [scale(-1,v2),scale(-1,v1)]
+def deck(n,p1,p2,o1,o2):
+    D = Counter()
+    for i,j in [(0,0),(1,0),(0,1),(1,1)]:
+        degree = n-i-2*j
+        for x in range(degree+1):
+            for z in range(degree-x+1):
+                g = add(scale(x,p1),scale(z,p2),scale(i,o1),scale(j,o2))
+                D[g] += (-1)**(i+j)
+    return D
+for n in range(1,26):
+    D = deck(n,u0,u3,v1,v2)
+    E = deck(n,*map(swap,[u0,u3,v1,v2]))
+    assert {swap(g):j for g,j in D.items()} == E
+    assert sum(D.values()) == 2
+    assert sum(map(abs,D.values())) == 2*n*n+2
+    assert all((i-j+l==0) == (m>0) for (i,j,l),m in D.items())
+    assert all((j+l==0) == (m>0) for (i,j,l),m in E.items())
+    if n == 1:
+        assert D == {(0,0,0):1,u0:1,u3:1,v1:-1}
+print("Both deck character expansions, parity and l1 norms for n=1,...,25 OK")
+
+u,v = s.symbols("u v")
+for m in [2,4,6,8]:
+    t0 = 1+u
+    V0 = v+A*y*sum(t0**j for j in range(m))/r
+    Z = [1,q*y,A*y*t0**m/r,V0,q/r,y,-t0*V0]
+    assert s.cancel(sum(Z)-f.subs(B,0)+u*v) == 0
+    assert s.cancel(Z[1]*Z[2]/(Z[4]*Z[5]**2) * s.cancel(Z[3]/Z[6])**m - A) == 0
+    J = s.Matrix([[0,1,1,0,0,0],[-1,0,1,1,m,0],[0,0,0,0,0,1],
+                  [-1,1,0,0,0,0],[0,0,1,0,0,0],[0,0,0,0,1,1]])
+    assert abs(J.det()) == 1
+print("Open chart, total potential and logarithmic Jacobian for m=2,4,6,8 OK")
