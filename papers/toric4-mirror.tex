@@ -46,13 +46,17 @@
 \newcommand{\br}[1]{\left[#1\right]}
 \newcommand{\tpi}{(2\pi\ii)}
 \setlength{\emergencystretch}{2em}
-\title{二つの射影平面を縮約する四次元小解消と\\二系列の消滅球面}
+\title{トーリック四次元小解消の wrapped ミラー対称性と\\二系列の消滅球面}
 \author{}
-\date{2026年12月18日\quad v0.2\quad 研究草稿}
+\date{2026年12月19日\quad v0.4\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
 一点で横断する二つの射影平面を例外ファイバーに持つ小解消を考える。
+主問題は、六項の円錐曲線束の wrapped 深谷圏と小解消の主開集合との同値である。
+五直線束の tilting 性を示し、Newton 多面体の格子 Minkowski 分解不能性から
+五切断の混合積を復元する。非消滅のために、正の端の球内に三角形を閉じ込め、
+線形方程式で一つの係数を求める。全圏の同値には Floer データの比較に関する仮定が残る。
 六本の射線から得られるアフィン円錐曲線束は、四次元の $A_2$ 型平滑化の開部分である。
 三次方程式の根の運動と周期の対数微分から、中間ホモロジーの三つの零方向を整数係数で区別する。
 二つの座標モノドロミーは、閉ファイバーに台を持つ圏の $K_0$ 上で、各平面の次数を独立に一つ増やす直線束の作用と一致する。
@@ -68,6 +72,29 @@
 
 \section{問題と結果}
 \label{sec:intro}
+Chan--Pomerleano--Ueda \cite[定理1.2--1.6、第5--6節]{CPU} はトーリック
+Calabi--Yau 三次元多様体のミラーの Lagrange 切断を調べた。
+本稿の主問題は、二つの射影平面を縮約する四次元小解消 $Y$ に対し、
+高さの指標を $w$ として
+\[
+ \operatorname{Perf}\mathcal W(W_{\ii,\ii})\simeq
+ \operatorname{Perf}\big(Y\setminus V(w-1)\big)
+\]
+を構成することである。左辺は通常の完全な wrapped 深谷圏の分裂閉包付き導来圏である。
+切断一つの環を求めるだけでは、解消上の直線束間の射とその合成は指定されない。
+そこで五切断を同時に扱う。第2節から直接、第\ref{sec:wrapped}--\ref{sec:wrap-cap}節へ進める。
+
+命題\ref{prop:wrap-tilt}で五直線束を構成し、補題\ref{lem:wrap-rigid}で
+積の次数上界と非消滅から全係数を決定する。
+生成には Pomerleano \cite[命題5.18、補題5.28]{Pom} を二段階で使う。
+Floer 側では \cite[注意5.42、補題6.7、6.12]{CPU} の比較と三角形の計算を踏まえ、
+二因子への交点数と非消滅を別の接触型境界で調べる。
+補題\ref{lem:wrap-confine}と命題\ref{prop:wrap-one}が非消滅の局所計算である。
+定理\ref{thm:wrap-reduce}は全圏の問題を仮定\ref{ass:wrap-analysis}の
+継続・積と変形の比較へ帰着する。これを未解決の解析的入力とする。
+一般のトーリック四次元多様体への拡張も、本例の無条件の同値も主張しない。
+
+\paragraph{コンパクトな対象の指定}
 複素次元三で Xie--Li \cite[第1,4,5節]{XL} は、レンズ空間の plumbing と
 $cA_n$ 型の解消とのミラー対称性を、開多様体、完備化、局所化の各段階で調べている。
 本稿では複素次元四の例で次の問題を考える。局所的な二つの消滅球面から始め、
@@ -141,7 +168,7 @@ $\ker R\pi_*$ を生成すること、後者が二平面上の全直線束によ
 この計算には後の二つの仮定を使わない。
 一般の $n>0$ で Kerr の交点代表を用いる上界（定理\ref{thm:bounds}）と
 円板の切断を用いる積の非消滅（命題\ref{prop:cap-evaluation}）はそれぞれ条件付きである。
-最後に四対象の同値に必要な未解決点を整理する。
+第\ref{sec:next}節で四対象の同値に必要な未解決点を整理する。
 
 \paragraph{先行研究との関係}
 円錐曲線束の SYZ ミラーは Abouzaid--Auroux--Katzarkov \cite[定理1.7]{AAK} が扱い、
@@ -150,7 +177,7 @@ Fang--Sun--Zhou \cite[定理1.2]{FSZ} の定理はコンパクトなトーリッ
 Weinstein 近傍上のマイクロ局所層の定理である。ここでの小解消にはコンパクトな例外因子がない。
 Han \cite[定理1.5]{Han} はトーラス内超曲面の補集合とトーリック側の
 $K$ 群に由来する整数構造を超幾何系で比較した。
-本稿が直接計算するのは開四次元多様体のコンパクトサイクルと
+コンパクトな対象について本稿が直接計算するのは開四次元多様体のコンパクトサイクルと
 閉ファイバーに台を持つ $K$ 群の具体的な基底と作用である。
 一般論との正確な規格化の比較と初出性の調査は残る。HMS は以下の計算に仮定しない。
 
@@ -564,7 +591,18 @@ $\Z^4$ 次数とは差がある。三項積と五項積の検出に加え、こ�
 また $\mathcal N_F$ と構造層が生成する厚い部分圏による Verdier 商は別の構成である。
 全 wrapped 圏の同値とその幾何学的局所化も予想\ref{conj:four}の外の問題である。
 
+\input{sections/wrapped}
+\input{sections/wrapped-geometry}
+\input{sections/wrapped-floer}
+\input{sections/wrapped-cap}
+
 \begin{thebibliography}{99}
+\bibitem{CPU} K.~Chan, D.~Pomerleano, K.~Ueda,
+\emph{Lagrangian sections on mirrors of toric Calabi--Yau 3-folds},
+\href{https://arxiv.org/abs/1602.07075}{arXiv:1602.07075}.
+\bibitem{Pom} D.~Pomerleano,
+\emph{Intrinsic mirror symmetry and categorical crepant resolutions},
+\href{https://arxiv.org/abs/2103.01200}{arXiv:2103.01200}.
 \bibitem{AAK} M.~Abouzaid, D.~Auroux, L.~Katzarkov,
 \emph{Lagrangian fibrations on blowups of toric varieties and mirror symmetry for hypersurfaces},
 \href{https://arxiv.org/abs/1205.0053}{arXiv:1205.0053}.

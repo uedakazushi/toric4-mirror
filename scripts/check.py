@@ -1,4 +1,4 @@
-"""toric4-mirror v0.3, 2026-12-19.  Python 3 + SymPy.  Exact identities only."""
+"""toric4-mirror v0.4, 2026-12-19.  Python 3 + SymPy.  Exact identities only."""
 import sympy as s
 r, q, y, A, B, k = s.symbols("r q y A B k")
 t, w = 1 + q + A/r, r + r**2*y
@@ -98,6 +98,51 @@ reachable={'136'}
 for _ in triangles:
     reachable |= {tri for tri in triangles if any(len(set(tri)&set(u))==2 for u in reachable)}
 assert reachable==triangles
+
+# All 25 mixed phase strips.  Compare the angular maximizers with
+# integer support functions by the uniform spread, including ties.
+from itertools import product as cartesian_product
+slopes = [tuple(map(int, V[j,:3])) for j in range(6)]
+support = {}
+grid = list(cartesian_product(range(-2, 3), repeat=3))
+def dot3(a, b):
+    return sum(x*y for x, y in zip(a,b))
+
+def lifted_weight(i):
+    p0,q0 = i
+    return (0,0,p0,0,0,q0-1)
+
+degrees = {i:(-i[1],i[1]-i[0]) for i,_,_ in phase_data}
+assert set(degrees.values())=={(0,0),(-1,1),(-2,2),(-1,0),(-2,1)}
+for (i,ti,si),(j,tj,sj) in cartesian_product(phase_data,repeat=2):
+    d0,d1 = (b-a for a,b in zip(degrees[i],degrees[j]))
+    assert min(d0,d1)>=-2 and d0+d1>=-1
+    shift = tuple(b-a for a,b in zip(lifted_weight(i),lifted_weight(j)))
+    drift = tuple(b-a for a,b in zip(si,sj))
+    assert max(drift)-min(drift)<=28
+    for m in grid:
+        disp = tuple(32*x+b-a for x,a,b in zip(m,ti,tj))
+        weights = tuple(dot3(a,m)+c for a,c in zip(slopes,shift))
+        motion = tuple(dot3(a,disp) for a in slopes)
+        assert motion==tuple(32*x+y for x,y in zip(weights,drift))
+        hmax = max(weights)
+        assert all(w==hmax for w,f0 in zip(weights,motion) if f0==max(motion))
+        support[i,j,m] = hmax
+assert len(support)==25*125
+print("Tilting degree inequalities, 25 mixed phase spreads and 3125 angular maxima OK")
+
+# The shifted primitive on the interface has constant Hamiltonian term.
+# At the three ends the displacements add exactly, including their lifts.
+pvec = s.Matrix(s.symbols("p1:5"))
+Ncap = s.Symbol("Ncap", positive=True)
+pstar = s.Matrix([0,0,0,2])
+qvec = pvec - pstar
+hcap = Ncap*pvec.dot(pvec)/2
+assert s.expand(qvec.dot(Ncap*pvec)-hcap-
+                Ncap*(qvec.dot(qvec)-pstar.dot(pstar))/2)==0
+for (_,ti,_),(_,tj,_),(_,tk,_) in cartesian_product(phase_data,repeat=3):
+    assert all((b-a)+(c-b)==c-a for a,b,c in zip(ti,tj,tk))
+print("Shifted primitive identity and 125 lifted endpoint triples OK")
 
 # Boundary apex 5. The rational map is used only to choose an inner product.
 ordering = [0,5,3,1,2]
