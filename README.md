@@ -1,6 +1,6 @@
 # トーリック四次元小解消の wrapped ミラー対称性と二系列の消滅球面
 
-2026年12月19日 / v0.6
+2026年12月19日 / v0.7
 
 [研究方針](00_research_plan.md) から再開する。[日本語の主稿](papers/toric4-mirror.tex) と [節ごとの原稿](papers/sections/) を参照。正本はこのリポジトリの main である。
 
@@ -19,6 +19,10 @@ $$
 - [第14節](papers/sections/wrapped.tex) は tilting 束、混合積の決定、Pomerleano の生成判定。[第15節](papers/sections/wrapped-geometry.tex) は五位相、面に沿う回転、二因子の同時円錐化。
 - [命題16.1](papers/sections/wrapped-analysis.tex) は有限段階の正則化・コンパクト性・符号付き貼り合わせと通常の積との照合。[式 (16.3)](papers/sections/wrapped-floer.tex) は垂直回転の積との両立、[命題16.6](papers/sections/wrapped-radii.tex) は異なる放射座標での継続と積。
 - [第17節](papers/sections/wrapped-cap.tex) では正の端の一つの三角形を数えて混合積の非消滅と対角環の可換性を導く。[研究ノート](notes/wrapped.md) に文献の適用範囲と点検箇所、代替の非消滅判定、CCC に使える扇の計算がある。
+
+## 対象の認識と変異
+
+[第18節](papers/sections/yoneda-tests.tex) は四つの平面上の球面層を五切断との次数付き Hom の次元だけから認識する判定、および 1246 チャートと二平面交点の点層を指定する判定を証明する。A 側の幾何対象の同定は未完成。非 splitting NCCR と束実現の代数的証明は別研究 NCCR repo 第7節に置き、応用時に引用する。これらは主結果の証明に不要。
 
 ## 四球面と null category
 
@@ -42,3 +46,5 @@ python3 scripts/check.py
 VS Code ではルートフォルダーを開き、LaTeX Workshop の既定レシピを使う。PDF と SyncTeX の出力先は `build/` である。PDF は追跡しない。
 
 [検算](scripts/check.py) の対象は五直線束の次数、五切断の25組の位相差、底の格子点を各座標 −2 から 2 まで動かした計3,125例の最大項、中心を移した原始形式の恒等式、125組の端の変位の加法性、放射座標の比較に使う調和関数と閉一次形式の恒等式、辺の原始性・境界頂点の15面の不等式、三次式、対数微分、反射と合同条件、扇、被覆交叉数の母関数の展開（第25項まで）、回路模型の座標変換（偶数 2, 4, 6, 8）、分岐射影と位相の因子、低次の積の重み制限である。これらは位相幾何、解析、圏論の証明を検証するものではない。
+
+現行 v0.7 の主稿は LuaLaTeX 二回で59頁を生成し、未解決参照・引用なしを確認した。既存の scripts/check.py も今回再実行し通過した。追加の対象認識は代数的な論証であって、Floer 計算の独立検証ではない。
