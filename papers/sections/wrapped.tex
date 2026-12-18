@@ -1,6 +1,6 @@
 % !TeX root = ../toric4-mirror.tex
 \section{五つの切断と全 wrapped 圏}\label{sec:wrapped}
-本節以降では $A=B=\ii$ とする。$\Delta=-44+8\ii$ である。
+係数の変形を扱う系\ref{cor:wrap-family}までは $A=B=\ii$ とする。$\Delta=-44+8\ii$ である。
 $x=(qy,y,r)$ とし、第2節の格子点を $a_s$ と書く。$P$ をその凸包とする。
 本節での $w$ は高さの指標 $\chi^{(0,1)}$ であり、命題\ref{prop:open}の座標とは異なる。
 \[
@@ -122,7 +122,7 @@ $B_0\times\Pp^1_u$ を $\bar Z\times\{0\}$ で吹き上げたものを $\bar W$�
 引き戻し、例外因子を一度引く。垂直方向の全次数のうち一だけを $u=0$ に、
 残りを $\infty$ に置けば狭義変換だけが残り、$D$ は豊富因子を支える。
 
-\begin{theorem}[条件付き wrapped HMS]\label{thm:wrap}
+\begin{theorem}[生成と積の判定]\label{thm:wrap}
 上の対から得る完全構造に関して仮定\ref{ass:wrap}が成り立つならば
 \[
  \operatorname{Perf}\mathcal W(W)\simeq\operatorname{Perf}(Y^\circ),
@@ -130,7 +130,9 @@ $B_0\times\Pp^1_u$ を $\bar Z\times\{0\}$ で吹き上げたものを $\bar W$�
 \]
 \end{theorem}
 \begin{proof}
-次数零への集中により各極小模型の高次積は消える。
+各極小模型で $k$ 項積は次数 $2-k$ を持つから、次数零への集中により
+$k\ge3$ の積は消える。以下の生成部分圏は有限の捻り複体と直和因子を含めて取り、
+各自己準同型代数との比較にはこの $A_\infty$ 極小模型を使う。
 もし $o$ の環が四変数 Laurent 環なら、滑らかな連結四次元トーラスの perfect 圏が
 完全充満に入る。Pomerleano \cite[命題5.18]{Pom} によってこれが全圏を生成する。
 同論文の補題5.28と命題5.30の議論に従い、周期巡回ホモロジーの $\C((\beta))$ 上の偶奇の次元差（次数移動は四）を取る。

@@ -1,4 +1,4 @@
-"""toric4-mirror v0.5, 2026-12-19.  Python 3 + SymPy.  Exact identities only."""
+"""toric4-mirror v0.6, 2026-12-19.  Python 3 + SymPy.  Exact identities only."""
 import sympy as s
 r, q, y, A, B, k = s.symbols("r q y A B k")
 t, w = 1 + q + A/r, r + r**2*y
@@ -143,6 +143,23 @@ assert s.expand(qvec.dot(Ncap*pvec)-hcap-
 for (_,ti,_),(_,tj,_),(_,tk,_) in cartesian_product(phase_data,repeat=3):
     assert all((b-a)+(c-b)==c-a for a,b,c in zip(ti,tj,tk))
 print("Shifted primitive identity and 125 lifted endpoint triples OK")
+
+# Holomorphic strip coordinates for varying the radial function.
+# Work in real variables X,Y on the upper half-plane.  Divide out
+# the common factor 1/pi in both tau and beta.
+Xh,Yh = s.symbols("Xh Yh", real=True)
+D0,D1 = Xh**2+Yh**2,(Xh-1)**2+Yh**2
+tau = -s.log(D0*D1)/2
+beta_x,beta_y = Yh/D0+Yh/D1,-Xh/D0-(Xh-1)/D1
+assert s.cancel(s.diff(tau,Xh)-beta_y)==0
+assert s.cancel(s.diff(tau,Yh)+beta_x)==0
+assert s.cancel(s.diff(beta_y,Xh)-s.diff(beta_x,Yh))==0
+assert beta_x.subs(Yh,0)==0
+assert s.cancel(beta_x**2+beta_y**2-((2*Xh-1)**2+4*Yh**2)/(D0*D1))==0
+# Check the nondegenerate base point and the rectangular face discriminant.
+assert s.discriminant(h,r).subs({A:s.I,B:s.I})==-44+8*s.I
+assert s.cancel((1+B*r).subs(r,-A)-(1-A*B))==0
+print("Harmonic time, closed boundary form, curvature factor, parameter base point OK")
 
 # Boundary apex 5. The rational map is used only to choose an inner product.
 ordering = [0,5,3,1,2]

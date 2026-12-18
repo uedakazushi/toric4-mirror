@@ -48,15 +48,17 @@
 \setlength{\emergencystretch}{2em}
 \title{トーリック四次元小解消の wrapped ミラー対称性と\\二系列の消滅球面}
 \author{}
-\date{2026年12月19日\quad v0.5\quad 研究草稿}
+\date{2026年12月19日\quad v0.6\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
 一点で横断する二つの射影平面を例外ファイバーに持つ小解消を考える。
-主問題は、六項の円錐曲線束の wrapped 深谷圏と小解消の主開集合との同値である。
+六項の円錐曲線束 $W_{\ii,\ii}$ の wrapped 深谷圏の分裂閉包付き導来圏を、
+小解消の主開集合の perfect 圏と同定する。
 五直線束の tilting 性を示し、Newton 多面体の格子 Minkowski 分解不能性から
 五切断の混合積を復元する。非消滅のために、正の端の球内に三角形を閉じ込め、
-線形方程式で一つの係数を求める。全圏の同値には Floer データの比較に関する仮定が残る。
+線形方程式で一つの係数を求める。円周作用による垂直移動と二種類の接触型境界での積を、固定長の帯の貼り合わせにより比較する。
+さらに対数コンパクト化を変形して非退化な係数の全域へ同値を移す。
 六本の射線から得られるアフィン円錐曲線束は、四次元の $A_2$ 型平滑化の開部分である。
 三次方程式の根の運動と周期の対数微分から、中間ホモロジーの三つの零方向を整数係数で区別する。
 二つの座標モノドロミーは、閉ファイバーに台を持つ圏の $K_0$ 上で、各平面の次数を独立に一つ増やす直線束の作用と一致する。
@@ -74,13 +76,15 @@
 \label{sec:intro}
 Chan--Pomerleano--Ueda \cite[定理1.2--1.6、第5--6節]{CPU} はトーリック
 Calabi--Yau 三次元多様体のミラーの Lagrange 切断を調べた。
-本稿の主問題は、二つの射影平面を縮約する四次元小解消 $Y$ に対し、
+本稿では、二つの射影平面を縮約する四次元小解消 $Y$ に対し、
 高さの指標を $w$ として
 \[
  \operatorname{Perf}\mathcal W(W_{\ii,\ii})\simeq
  \operatorname{Perf}\big(Y\setminus V(w-1)\big)
 \]
-を構成することである。左辺は通常の完全な wrapped 深谷圏の分裂閉包付き導来圏である。
+を構成する（定理\ref{thm:wrap-reduce}）。左辺は通常の完全な wrapped 深谷圏の分裂閉包付き導来圏である。
+係数体は $\C$ とし、$W_{\ii,\ii}$ には第\ref{sec:wrapped}節の対数コンパクト化からの
+完全構造と対数体積形式の次数を使う。
 切断一つの環を求めるだけでは、解消上の直線束間の射とその合成は指定されない。
 そこで五切断を同時に扱う。第2節から直接、第\ref{sec:wrapped}--\ref{sec:wrap-cap}節へ進める。
 
@@ -90,9 +94,14 @@ Calabi--Yau 三次元多様体のミラーの Lagrange 切断を調べた。
 Floer 側では \cite[注意5.42、補題6.7、6.12]{CPU} の比較と三角形の計算を踏まえ、
 二因子への交点数と非消滅を別の接触型境界で調べる。
 補題\ref{lem:wrap-confine}と命題\ref{prop:wrap-one}が非消滅の局所計算である。
-定理\ref{thm:wrap-reduce}は全圏の問題を仮定\ref{ass:wrap-analysis}の
-正則摂動・継続・積の比較へ帰着する。これを未解決の解析的入力とする。
-一般のトーリック四次元多様体への拡張も、本例の無条件の同値も主張しない。
+命題\ref{prop:wrap-analysis}では次数零に集中する有限段階に対して、
+固定端での正則化と固定長での貼り合わせを扱う。
+式 \eqref{eq:wrap-square} は円周回転が通常の wrapped 積をどう運ぶかを与える。
+さらに二つの放射座標の比が角度に依存する場合にも、
+命題\ref{prop:wrap-radii}で共終列の比較が積を保つことを確認する。
+この比較で必要なのは底の次数である。垂直巻き数は $W$ 上の経路類ではない。
+対象は第2節の六射線の例に限る。系\ref{cor:wrap-family}では
+係数空間 $\mathcal U$ での経路に沿ってこの同値を運ぶ。
 
 \paragraph{コンパクトな対象の指定}
 複素次元三で Xie--Li \cite[第1,4,5節]{XL} は、レンズ空間の plumbing と
@@ -600,6 +609,20 @@ $\Z^4$ 次数とは差がある。三項積と五項積の検出に加え、こ�
 \bibitem{CPU} K.~Chan, D.~Pomerleano, K.~Ueda,
 \emph{Lagrangian sections on mirrors of toric Calabi--Yau 3-folds},
 \href{https://arxiv.org/abs/1602.07075}{arXiv:1602.07075}.
+\bibitem{Ritter} A.~F.~Ritter,
+\emph{Topological quantum field theory structure on symplectic cohomology},
+\href{https://arxiv.org/abs/1003.1781}{arXiv:1003.1781}.
+\bibitem{RSstrip} J.~W.~Robbin, D.~A.~Salamon,
+\emph{Asymptotic behaviour of holomorphic strips},
+\href{https://www.numdam.org/item/AIHPC_2001__18_5_573_0/}{Ann. Inst. H. Poincar\'e C 18 (2001), 573--612}.
+\bibitem{SeidelBook} P.~Seidel, \emph{Fukaya categories and Picard--Lefschetz theory},
+\href{https://ems.press/books/zlam/2}{European Mathematical Society, 2008}.
+\bibitem{Simcevic} T.~Sim\v cevi\'c, \emph{A Hardy Space Approach to Lagrangian Floer gluing},
+\href{https://arxiv.org/abs/1410.5998}{arXiv:1410.5998}.
+\bibitem{WWquilt} K.~Wehrheim, C.~Woodward, \emph{Pseudoholomorphic quilts},
+\href{https://arxiv.org/abs/0905.1369}{arXiv:0905.1369}.
+\bibitem{WWor} K.~Wehrheim, C.~Woodward, \emph{Orientations for pseudoholomorphic quilts},
+\href{https://arxiv.org/abs/1503.07803}{arXiv:1503.07803}.
 \bibitem{Pom} D.~Pomerleano,
 \emph{Intrinsic mirror symmetry and categorical crepant resolutions},
 \href{https://arxiv.org/abs/2103.01200}{arXiv:2103.01200}.
