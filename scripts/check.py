@@ -128,3 +128,61 @@ for m in [2,4,6,8]:
                   [-1,1,0,0,0,0],[0,0,1,0,0,0],[0,0,0,0,1,1]])
     assert abs(J.det()) == 1
 print("Open chart, total potential and logarithmic Jacobian for m=2,4,6,8 OK")
+
+# The two branched maps of Section 10, including the factors in the phase.
+T,x,Y,z = s.symbols("T x Y z")
+p4 = 27*z/(4*(1+z)**3)
+p3 = -4/(27*z*(1+z)**2)
+def f4(t,w,x,y):
+    return 1+w+x+y-t*w/(4*x*y)
+def f3(t,x,y):
+    return 1+x+y-t/(27*x*y)
+def f2(t,y):
+    return 1+y+t/(4*y)
+assert s.cancel(f4(-4*A,q/(r*y),1/y,q)-f.subs(B,0)/y) == 0
+assert s.cancel(f4(T,z,x,Y)/(1+z)-f3(T*p4,x/(1+z),Y/(1+z))) == 0
+assert s.cancel(f3(T,z,Y)/(1+z)-f2(T*p3,Y/(1+z))) == 0
+for p,center,R in [(p4,s.Rational(1,2),(1+z)/(1-2*z)),
+                   (p3,s.Rational(-1,3),-(1+z)/(1+3*z))]:
+    assert p.subs(z,center) == 1 and s.diff(p,z).subs(z,center) == 0
+    assert s.diff(p,z,2).subs(z,center) != 0
+    assert s.cancel(p/(z*s.diff(p,z))-R) == 0
+    eq = s.together(T*p-1).as_numer_denom()[0]
+    discr = s.discriminant(eq,z)
+    assert set(s.solve(discr,T)) == {0,1}
+assert s.discriminant(s.cancel(Y*f2(T,Y)),Y) == 1-T
+print("Matching projections, simple ramification and phase factors OK")
+
+# Enumeration of allowed words of degree-one inputs on shifted vertices.
+# Full torus weights, then quotient by the volume character.
+from itertools import product
+X1,X2,Y1,Y2 = [tuple(v) for v in s.eye(4).columnspace()]
+zero=(0,)*4
+minus=lambda x:scale(-1,x)
+arrows=[{'x0':zero,'x1':X1,'x2':X2},{'xi':minus(add(Y1,Y2))},
+        {'y0':zero,'y1':Y1,'y2':Y2},{'eta':minus(add(X1,X2))}]
+neg_vol=(-1,)*4
+out={(0,1):minus(Y2),(2,3):minus(X2),(1,0):add(neg_vol,Y2),(3,2):add(neg_vol,X2)}
+for i in range(4):
+    out[i,(i+2)%4]=arrows[1]['xi'] if i<2 else arrows[3]['eta']
+def allowed(k,reduced):
+    words=set()
+    for i in range(4):
+        end=(i+k)%4
+        if (i,end) not in out:
+            continue
+        inputs=[arrows[(i+j)%4] for j in range(k)]
+        for word in product(*inputs):
+            delta=add(minus(out[i,end]),*(a[l] for a,l in zip(inputs,word)))
+            if delta==zero or (reduced and len(set(delta))==1):
+                words.add(" ".join(word))
+    return words
+for reduced in [False, True]:
+    assert allowed(3,reduced)=={"xi y2 eta","eta x2 xi"}
+    assert not allowed(4,reduced)
+    assert allowed(5,reduced)=={"x1 xi y1 eta x2","x2 xi y1 eta x1",
+                                "y1 eta x1 xi y2","y2 eta x1 xi y1"}
+for k in range(6,12):
+    assert not allowed(k,False)
+assert len(allowed(6,True)) == 4
+print("Full and volume-preserving character restrictions on low arity words OK")

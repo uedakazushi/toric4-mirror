@@ -61,7 +61,9 @@
 他方、完全 Lagrange 四球面の二系列を構成し、異なる系列の間の Floer 群を決定する。
 同じ系列では対数被覆上の交叉数を指標ごとに計算し、次数差 $n$ の二直線束の
 全 Ext 次元 $2n^2+2$ が Floer 群の全次元の下界になることを示す。
-上界と積については必要な追加入力を分けて述べる。
+隣接対では二段階の分岐引き戻しで次数 $0,0,0,1$ の四交点を構成し、
+下界が達成されることを示す。四対象の全ての次数付き射空間が両側で一致する。
+任意の差に対する上界と二項積の同定は追加仮定の下で述べる。
 \end{abstract}
 
 \section{問題と結果}
@@ -130,7 +132,14 @@ $\ker R\pi_*$ を生成すること、後者が二平面上の全直線束によ
 定理\ref{thm:deck}の母関数は、通常の交叉数 $2$ では見えない
 次数差の二次式を与える。命題\ref{prop:deck-characters}は、両系列について
 同時にこの精密化を体積を保つトーラスの同変 Euler 形式と照合する。
-Kerr の交点代表を用いる上界（定理\ref{thm:bounds}）と
+特に $n=1$ では分岐被覆の弧に一つ低い次元の消滅球面を載せて
+\[
+ HF^*(L_i,L_{i+1})\cong HF^*(M_i,M_{i+1})\cong \C^3\oplus\C[-1]
+\]
+を得る（定理\ref{thm:matching}）。系\ref{cor:all-morphisms}で
+四対象の射空間を整数次数と指標の両方を保って同定する。
+この計算には後の二つの仮定を使わない。
+一般の $n>0$ で Kerr の交点代表を用いる上界（定理\ref{thm:bounds}）と
 円板の切断を用いる積の非消滅（命題\ref{prop:cap-evaluation}）はそれぞれ条件付きである。
 最後に四対象の同値に必要な未解決点を整理する。
 
@@ -518,6 +527,7 @@ $m=1$ では $(0,0),(0,1)$ にそれぞれ三次元、一次元だけが残る�
 \input{sections/plane-products}
 \input{sections/transport}
 \input{sections/deck}
+\input{sections/matching}
 \input{sections/circuit}
 \input{sections/evaluation}
 
@@ -526,7 +536,7 @@ $m=1$ では $(0,0),(0,1)$ にそれぞれ三次元、一次元だけが残る�
 互いの射は次数二に一本ずつある。両方向の積は双対性で非零であり、
 最上次数の基底で規格化できる。局所的な $A_2$ 模型については \cite{KS} も参照されたい。
 完全単位的な極小模型で、単位以外の入力の次数は少なくとも二なので、
-$k\ge3$ の $\mu^k$ の出力次数は $k+2>4$ 以上となる。
+$k\ge3$ の $\mu^k$ の出力次数は少なくとも $k+2$ で四を超える。
 命題\ref{prop:K}, \ref{prop:four} より $P_i,Q_j$ についても同じである。
 従って二対象だけの極小模型は一致する。
 
@@ -539,12 +549,13 @@ $\mathcal N_F$ と同値になる。
 \end{conjecture}
 
 \paragraph{残る比較}
-まず仮定\ref{ass:circuit}を $n=1$ で確かめれば隣接対の次数別次元が分かる。
-この場合、定理\ref{thm:deck}の下界が達成され、負の係数の指数に次数一、
+系\ref{cor:all-morphisms}から四対象の
+全ての次数付き射空間は一致する。隣接対で定理\ref{thm:deck}の
+下界が達成されるので、負の係数の指数に次数一、
 三つの正の係数の指数に次数零の生成元が一つずつ現れる。
-命題\ref{prop:cap-evaluation}の仮定を両側で検証すれば、評価の方向も定まる。
-さらに二項積の全ての係数を同時に整合させる必要がある。
-特に四つの交差射に作用する評価の規格化を一つの基底変換で行えるかが問題になる。
+さらに仮定\ref{ass:cap}を両側で検証すれば、
+系\ref{cor:binary}から二項積を同時に同定できる。
+四対象の比較に、一般の $n$ について仮定\ref{ass:circuit}を検証する必要はない。
 
 高次積については系\ref{cor:finite-comparison}が一つの十分条件を与える。
 ただし、被覆から直接得るのは $\Z^3$ 次数であり、四つの座標の指標を独立に持つ
@@ -579,6 +590,8 @@ $\Z^4$ 次数とは差がある。三項積と五項積の検出に加え、こ�
 \href{https://arxiv.org/abs/math/9910179}{arXiv:math/9910179}.
 \bibitem{Kerr} G.~Kerr, \emph{Homological mirror symmetry of elementary birational cobordisms},
 \href{https://arxiv.org/abs/1603.08074v2}{arXiv:1603.08074v2}.
+\bibitem{SeidelGraded} P.~Seidel, \emph{Graded Lagrangian submanifolds},
+\href{https://arxiv.org/abs/math/9903049}{arXiv:math/9903049}.
 \bibitem{SeidelLES} P.~Seidel, \emph{A long exact sequence for symplectic Floer cohomology},
 \href{https://arxiv.org/abs/math/0105186}{arXiv:math/0105186}.
 \bibitem{Hanlon} A.~Hanlon, \emph{Monodromy of monomially admissible Fukaya-Seidel categories mirror to toric varieties},
