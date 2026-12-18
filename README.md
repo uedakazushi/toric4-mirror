@@ -1,16 +1,16 @@
 # トーリック四次元小解消の wrapped ミラー対称性と二系列の消滅球面
 
-2026年12月19日 / v0.4
+2026年12月19日 / v0.5
 
 [研究方針](00_research_plan.md) から再開する。[日本語の主稿](papers/toric4-mirror.tex) と [節ごとの原稿](papers/sections/) を参照。正本はこのリポジトリの main である。
 
 ## 主問題　六射線の toric CY4 の wrapped HMS
 
-二平面を縮約する小解消 $Y$ の主開集合 $Y^\circ=Y\setminus V(w-1)$ と、六項の円錐曲線束 $W_{\mathrm i,\mathrm i}$ を比較する。**全圏の同値は仮定16.1の下での定理17.3である。** 通常の wrapped 理論における継続・積・変形の比較は検証中である。主稿は序論と第2節から第14節へ直接進める。
+二平面を縮約する小解消 $Y$ の主開集合 $Y^\circ=Y\setminus V(w-1)$ と、六項の円錐曲線束 $W_{\mathrm i,\mathrm i}$ を比較する。**全圏の同値は仮定16.1の下での定理17.4である。** 通常の wrapped 理論での正則摂動・コンパクト性・符号付き貼り合わせの適用は検証中である。主稿は序論と第2節から第14節へ直接進める。
 
 - [第14節](papers/sections/wrapped.tex) で五直線束の tilting 性、混合積の決定、Pomerleano による生成への帰着を示す。
-- [第15節](papers/sections/wrapped-geometry.tex) で五つの位相、境界の面に沿う回転、二因子の同時円錐化を扱う。[第16節](papers/sections/wrapped-floer.tex) に有限段階の弦と作用、二因子への交点数、垂直回転の最大値原理がある。
-- [第17節](papers/sections/wrapped-cap.tex) で三角形を正の端の球内に閉じ込めて一つの係数を求め、非消滅と対角環の可換性に適用する。[研究ノート](notes/wrapped.md) に解析上の課題、代替の判定と CCC 用の非完備扇の計算がある。
+- [第15節](papers/sections/wrapped-geometry.tex) で五つの位相、境界の面に沿う回転、二因子の同時円錐化を扱う。[第16節](papers/sections/wrapped-floer.tex) に有限段階の弦と作用、二因子への交点数、垂直回転の最大値原理、有限段階で必要な積と継続の等式 (16.3) がある。
+- [第17節](papers/sections/wrapped-cap.tex) で二つの完備化を共通の外面まで延ばし、正の端の球内に閉じ込めた三角形の一つの係数を求める。壊れた曲線への拡張を通じて、非消滅と対角環の可換性を導く。[研究ノート](notes/wrapped.md) に解析上の課題、代替の判定と CCC 用の非完備扇の計算がある。
 
 ## 四球面と null category
 
