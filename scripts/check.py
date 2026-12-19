@@ -396,3 +396,16 @@ for alpha in product(range(5),repeat=4):
             assert len(set(delta))==1 and delta[0]>=0
             assert sum(alpha)==2+4*delta[0]
 print("Stabilizer exterior-weight dimensions, seven double points, and MC monomials OK")
+
+# The local-restriction valuation argument: the five simplices admit no
+# nontrivial integral translation into P (the lattice-point test above
+# proves that it suffices to check its six vertices).
+for cone in lower:
+    tau = [vertices[int(i)-1] for i in cone]
+    possible = []
+    for v in vertices:
+        d = tuple(v[j]-tau[0][j] for j in range(3))
+        if all(tuple(a[j]+d[j] for j in range(3)) in vertices for a in tau):
+            possible.append(d)
+    assert possible == [(0,0,0)], (cone,possible)
+print("Unique integral translates of all five simplices into P OK")
