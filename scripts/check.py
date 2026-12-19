@@ -1,4 +1,4 @@
-"""toric4-mirror v0.10, 2026-12-19.  Python 3 + SymPy.  Exact identities only."""
+"""toric4-mirror v0.11, 2026-12-19.  Python 3 + SymPy.  Exact identities only."""
 import sympy as s
 r, q, y, A, B, k = s.symbols("r q y A B k")
 t, w = 1 + q + A/r, r + r**2*y
@@ -345,3 +345,54 @@ for a in vertices:
         for b in vertices:
             assert gap(a,m)-gap(b,m) == sum((b[j]-a[j])*m[j] for j in range(3))
 print("Fixed point tangent weights, mixed support bound cocycle, six chart transitions OK")
+
+
+# Simplex scaling and complete weight counts for point-like immersed branes.
+# The positive gaps are the powers of epsilon of the two extra monomials.
+for cone, gaps in lower.items():
+    idx = [int(i)-1 for i in cone]
+    affine = V[idx,:].inv()*heights[idx,:]
+    assert all(z.is_Integer for z in affine)
+    delta = heights - V*affine
+    assert tuple(x for x in delta if x) == gaps
+    assert all(delta[j]==0 for j in idx)
+    assert all(delta[j]>0 for j in range(6) if j not in idx)
+    # Ratios to the first chosen monomial are unimodular.
+    ref = V[idx[0],:3]
+    diffs = s.Matrix.vstack(*[V[j,:3]-ref for j in idx[1:]])
+    assert abs(diffs.det()) == 1
+    if cone == "1246":
+        assert tuple(affine)==(0,0,0,0)
+        # x2/x3 and x3 as Laurent monomials in the three ratio coordinates.
+        for j, e0 in [(2,(-1,2,1)), (4,(1,-1,-1))]:
+            assert diffs.T*s.Matrix(e0)==V[j,:3].T-ref.T
+eps=s.symbols('eps', positive=True, real=True)
+assert s.im((1+4*A+4*B+18*A*B-27*A**2*B**2).subs({A:s.I*eps,B:s.I*eps}))==8*eps
+print("All five tropical simplex rescalings and coefficient path OK")
+
+for k0, dmin in [(2,4),(3,6),(4,7)]:
+    # Restrict the k normal weights to the product-one torus.
+    normal = [tuple(int(i==j) for i in range(k0-1)) for j in range(k0-1)]
+    normal.append((-1,)*(k0-1))
+    weights0 = normal + [(0,)*(k0-1)]*(4-k0)
+    weighted = Counter()
+    for mask in product([0,1], repeat=4):
+        weight = tuple(sum(mask[i]*weights0[i][j] for i in range(4)) for j in range(k0-1))
+        weighted[sum(mask),weight] += 1
+    assert sum(v for (_,w0),v in weighted.items() if any(w0))==2*dmin
+    assert sum(v for (_,w0),v in weighted.items() if not any(w0))==2**(5-k0)
+    if k0==4:
+        assert sum(v for (deg,w0),v in weighted.items() if deg==2 and any(w0))==6
+        assert all(v==1 for v in weighted.values())
+        middle = [w0 for deg,w0 in weighted if deg==2]
+        assert len({min(w0,tuple(-x for x in w0)) for w0 in middle})==3
+# The only possible MC exponents for each pair output: alpha=beta+q*(1,1,1,1).
+for alpha in product(range(5),repeat=4):
+    for pair in combinations(range(4),2):
+        beta = tuple(int(j in pair) for j in range(4))
+        delta = tuple(a-b for a,b in zip(alpha,beta))
+        weight = tuple(delta[j]-delta[3] for j in range(3))
+        if not any(weight):
+            assert len(set(delta))==1 and delta[0]>=0
+            assert sum(alpha)==2+4*delta[0]
+print("Stabilizer exterior-weight dimensions, seven double points, and MC monomials OK")
