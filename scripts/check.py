@@ -447,3 +447,18 @@ Wrel=z2*(C2*z6+C3)+Q1*(z2*z6*Krel+Jrel)
 for Z in [z1,z2,z5,z6]:
     assert s.cancel(s.diff(Wrel,Z).subs({z2:0,z5:0,z6:-C3/C2}))==0
 print("Relative filling: Jacobian, boundary orders, toric weights and critical locus OK")
+
+
+# The two compactifying base rays of the degree-two filling span a smooth cone.
+assert tuple(i+1 for i,a in enumerate(vals_rel(nu2)) if a==0)==(1,3,4,5)
+assert tuple(i+1 for i,a in enumerate(vals_rel(nu3)) if a==0)==(1,5,6)
+assert set(i+1 for i,a in enumerate(vals_rel(nu2)) if a==0)&set(i+1 for i,a in enumerate(vals_rel(nu3)) if a==0)=={1,5}
+assert s.Matrix(nu2).cross(s.Matrix(nu3))==s.Matrix([0,0,1])
+print("Relative filling: compatible smooth cone in the normal fan OK")
+
+# The degree-zero filling is an affine modification in the r-chart.
+p0, s0=s.symbols("p0 s0")
+F0=s0*(p0+A)+r*(p0+s0)+r**3+B*r**4
+assert s.expand(F0-(s0+r)*(p0+A)-r*(s0-A)-r**3-B*r**4)==0
+assert s.expand(F0.subs(p0,r*(T-1)-A)-r*(T*(s0+r)-h))==0
+print("Relative filling: affine modification identity OK")
