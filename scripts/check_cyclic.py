@@ -1,4 +1,4 @@
-"""cyclic-filling v0.5, 2026-12-20. Finite checks only. Run with Python 3 + SymPy."""
+"""cyclic-filling v0.6, 2026-12-20. Finite checks only. Run with Python 3 + SymPy."""
 from itertools import product
 import sympy as s
 
@@ -283,5 +283,37 @@ def check_reconstruction():
     print("Bidegrees and cone homotopies (n=2..10, m=3..10), transfer trees (r,q<=12) OK")
 
 
+def check_outward():
+    """Compare the two-term resolution degrees with iterated Serre shifts."""
+    for m, n in product(range(3, 11), range(2, 11)):
+        d = [0]*(m-1) + [2]
+        shift = [2-n-u for u in d]
+        period = (n-2)*m+2
+        assert sum(shift) == -period and sum(v+n-1 for v in shift) == m-2
+        for i in range(m):
+            # A frame at vertex i+eps maps to Y^b on the target.
+            for b, eps in product(range(3*m), range(2)):
+                ell = b+eps
+                j = (i+ell) % m
+                degree = sum(shift[(i+eps+h) % m] for h in range(b)) + eps*(1-d[i])
+                assert degree == sum(shift[(i+h) % m] for h in range(b)) + eps*(1-d[(i+b) % m])
+                assert (n-1)*b*m == 2*(j-i-ell) + m*(ell-degree)
+                if i == j:
+                    assert degree == -(b//m)*period - eps*(1+(m-1)*(n-2))
+        # Enumerate all possible bidegrees of comparison maps in this range.
+        for r, q, out in product(range(1, 41), range(7), range(2)):
+            p, rem = divmod(r-1+period*q, n-1)
+            p += out
+            if rem or p > r:
+                continue
+            delta = p-out-m*q
+            assert delta*(n-1) == r-1-(m-2)*q
+            assert delta >= 0 and (delta == 0) == (r == 1 and q == 0)
+            if q:
+                assert n > 2 and r >= m*q+1
+    print("Outward thimbles: Serre shifts, periods, filtration (m=3..10, n=2..10, r<=40, q<=6) OK")
+
+
 if __name__ == "__main__":
     check_reconstruction()
+    check_outward()

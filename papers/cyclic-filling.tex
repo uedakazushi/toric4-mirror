@@ -39,22 +39,23 @@
 \newcommand{\Tw}{\operatorname{Tw}}
 \newcommand{\thick}{\operatorname{thick}}
 \setlength{\emergencystretch}{2em}
-\title{\texorpdfstring{$A$}{A} 型 Milnor ファイバーの部分充填と\\相対 wrapped 深谷圏の形式的懸垂}
+\title{\texorpdfstring{$A$}{A} 型 Milnor ファイバーの部分充填と\\相対 wrapped 深谷圏の懸垂}
 \author{}
-\date{2026年12月20日\quad v0.5\quad 研究草稿}
+\date{2026年12月20日\quad v0.6\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
-複素次元 $n$ の $A_{m-1}$ Milnor ファイバーから正則な一ファイバーを除く。
-$m\ge3,\ n\ge3$ のとき、除いた因子を囲む $m$ 個の matching sphere 上の
-交点数付き演算は、穿孔側の全 wrapped 深谷圏の周回次数を保つ曲率付き形式変形を
-同型を除いて一意に定める。鍵は、球面への Hochschild 余鎖の制限が
-周回次数ごとに擬同型になることである。
-その曲率零の捻りの圏を同変行列因子化で記述し、余芯代数の随伴次数環から
-次元を上げる懸垂を与える。余芯と球面を同時に保つ次元間の完全関手には障害がある。
-複素二次元では穿孔側に中心局所化が必要で、二重中心化に完備化が現れる。そこで球面の一次変形類の正則性による延長判定を与える。
-別に、球面上の相対積と代数側の全因子化圏は $n\ge2$ で多項式環上で求める。
-非コンパクトな境界を持つ相対円板の直接計数と形式変形との一致は未解決である。
+$A_{m-1}$ 型 Milnor ファイバーの正則な一ファイバーを因子とし、
+これを避ける共通の完全 brane の相対 wrapped 深谷圏を計算する。
+標準の対で $m\ge3$、複素次元 $n\ge2$ とする。
+外向きの $m$ 個の thimble は、因子との交点数を記録する多項式環上で分裂生成する。
+零ファイバーでは穿孔側の一つの中心元が冪零に作用する部分を、
+非零ファイバーでは充填側の全 wrapped 圏を得る。
+thimble の射から一変数の圏を復元し、その相対 Serre 関手のシフトの
+非負冪を用いて任意の次元の相対圏を表示する。この表示で一回の懸垂は
+関手の $[-1]$ シフトとなる。同変 Landau--Ginzburg 模型も与える。
+さらに、因子に向かう余芯も含めると曲率が必要となり、
+$n\ge3$ では球面の相対演算から曲率付き形式変形を復元できる。
 \end{abstract}
 \tableofcontents
 
@@ -69,7 +70,51 @@ $z_{n+1}^2$ を加える操作はこの対の懸垂である。
 穿孔側の wrapped 深谷圏が懸垂でどう変わるかを求めることである。
 留数形式の次数を用い、交点数を記録する変数 $t$ の次数は零とする。
 
-\paragraph{主結果}
+\paragraph{相対 wrapped 深谷圏の懸垂定理}
+主結果では $h=1-r^m$、$n\ge2$ とする。
+$B=\C[t]$ と置き、$M_n$ 内で固有で $D_n$ を避け、充填側と穿孔側の
+両方で完全かつ円錐的な次数付き spin brane を取る。
+完全構造、対象の範囲、交点数付き多角形と継続射の局所化による
+$\mathcal W_{\mathrm{rel}}(M_n,D_n)$ の定義は
+補題\ref{lem:ring-common-rays}、定義\ref{def:ring-common-objects}、\ref{def:ring-geometric}にある。
+最初から冪等完備な導来圏の記号を使うが、射の計算はその増強で行う。
+
+各根から外へ出る thimble $B_i$ はこの圏を分裂生成する。
+この生成系の射の次数と周回次数から、次元によらない圏 $\mathcal J$ が
+商を取って得られる。その生成系は有向閉路の $m$ 頂点であり、
+単位を除いた唯一の非零の積は、一周する $m$ 本の矢を
+$-t$ 倍の単位に送るものである。$\mathbb S$ を $\mathcal J$ の
+$B$ 線形相対 Serre 関手とすれば、任意の $N\ge2$ に対して
+\[
+ \mathcal W_{\mathrm{rel}}(M_N,D_N)
+ \simeq H^0\operatorname{Perf}(\mathcal O_N),\qquad
+ \mathcal O_N(P,Q)=\bigoplus_{b\ge0}
+ \Hom_{\mathcal J}\big((\mathbb S[1-N])^b P,Q\big).
+\]
+合成では後の射の指数だけ前の射に自己関手を施す。
+従って次元 $n$ のラベル付き相対圏から $n+1$ への懸垂は、
+この商を取り、$\mathbb S[1-n]$ を $\mathbb S[-n]$ に替え、
+上式で射とその合成を再構成する操作である
+（定理\ref{thm:ring-geometric-generation}、\ref{thm:ring-orbit}、\ref{thm:ring-geometric-suspension}）。
+特に、単なる三角圏の同値類だけから商を決めるとは主張しない。
+
+同じ圏は定理\ref{thm:ring-geometric-lg}により
+\[
+ t x^m+\sum_{j=1}^n Z_j^2+xy Z_1\cdots Z_n
+\]
+の同変行列因子化圏である。指標群の捩れまで取る。
+$t=1$ では充填側の全 wrapped 圏を、$t=0$ では穿孔側で
+$X^m$ が冪零に作用する部分を得る。ここでの特殊化とは生成対象の
+射の導来係数変更の後に完全包を取ることをいう。
+零のポテンシャル係数を先に代入して作る全因子化圏にはさらに対象がある。
+
+証明は二つに分かれる。幾何では二つの空間に共通の正の巻きを選び、
+非コンパクトな対象の周回次数の下界から、零点でどこまで生成するかを決定する。
+代数ではこの下界を再び用い、球面への制限から得られる形式同型を
+多項式に戻す。穿孔側の全体ではこの下界がなく、特に曲面では
+二重中心化で失われる情報がある。この差が、次の形式的問題との境界である。
+
+\paragraph{穿孔側の全余芯を含む形式的問題}
 根を結んで穿孔を一周する $m$ 個の球面を取る。
 定理\ref{thm:ring-extension}は、$n\ge3$ ではこの球面上の相対演算だけから
 全 wrapped 圏の曲率付き形式変形を構成する。$t=0$ での球面は
@@ -98,13 +143,12 @@ $\C[[XY]]$ の一つの元が $\C[XY,(1+XY)^{-1}]$ に入るかどうかに帰�
 （命題\ref{prop:ring-surface-test}）。幾何的な球面変形と抽象的に同型でも、
 零次の貼り方によっては延長できない。実際の零次比較での判定は残る。
 
-本稿の相対 wrapped 圏は定義\ref{def:ring-extension}と
-式\eqref{eq:ring-relative-full}の意味で形式的である。
-因子と交わる円板を直接数えるのは球面部分である。
-非コンパクトな境界条件でも同様の計数ができれば、定義の条件を確かめるだけで
-比較が得られる。内部の閉弦入力を使う別の実現には命題\ref{prop:ring-bulk}の
-十分条件を与える。これらを $t=1$ への代入とは区別する。
-代数側では定理\ref{thm:ring-whole}が多項式環上の全因子化圏を扱う。
+この全余芯の問題では定義\ref{def:ring-extension}と
+式\eqref{eq:ring-relative-full}の意味で形式変形を用いる。
+内端が因子に向かう余芯は定義\ref{def:ring-common-objects}に入らない。
+これらを含む曲率付き構造を閉弦入力で実現するために
+命題\ref{prop:ring-bulk}の十分条件を与える。この実現は未解決である。
+幾何的相対圏については同命題を使わず、多項式環上で比較する。
 
 \paragraph{四次元での幾何的入力と応用}
 まず $n=4$ で
@@ -234,6 +278,12 @@ Seidel \cite[定理6.4、系6.5]{Susp} は Lefschetz ファイブレーション
 一周の積を持つ $\mathcal D_t$ は有向圏ではない。
 これを部分圏に指定して同論文の代数的な補題2.3を使うと、
 相対変数を残したまま双対部分のシフトを理解できる。
+wrapped 側でも Li \cite[定理1.2]{LiSusp} は懸垂から来る三次元の例で
+Legendrian の代数を $3$ 次 Calabi--Yau completion と同定した。
+自己関手の非負冪で射を作る操作は Fan--Keller--Qiu
+\cite[定義3.5]{FKQ} の左 lax 商である。本稿の内容は、この操作の
+入力となる圏を幾何的な相対圏の二つの次数から抽出し、使う自己関手と
+特殊化の範囲を決めることにある。
 複素二次元の穿孔側の環状球面には Ishii--Ueda--Uehara
 \cite[定理28とその証明]{IUU} がある。同論文の両方向の矢は次数一であり、
 ここでは留数形式を用い順矢の次数和を $m-2$ とする。
@@ -250,6 +300,13 @@ $t x^m$ を含む候補はその形からも得られる。
 ただし同論文の命題4.3直前の指数条件は全て $2$ より大きいというものであり、
 二次項を含む本稿の球面のラベル付き同定には用いない。
 本稿では特に交点を一因子だけで数え、指定した対象の比較とその特殊化を直接証明する。
+
+Gammage \cite[定理1.8、例1.10]{Gammage} は Berglund--H\"ubsch 型で
+全座標が非零の部分から Milnor ファイバーの wrapped 圏への変形を扱う。
+一般の定理には予想4.21があるが、純冪の和については同予想を要しない。
+ここでの $1-r^m$ も純冪の和の例である。ただし出発点で除くのは $r=0$ だけで、
+他の座標の零点も許したまま、整数次数と交点変数、thimble のラベルを追跡する。
+特に絶対圏の同定だけでは、零での特殊化像は定まらない。
 
 穿孔側では Karaba\c{s}--Lee \cite[系6.9、6.15]{KL} の任意の次数構造に関する
 plumbing の計算を使う。Jeong--Karaba\c{s}--Lee \cite[定理1.4、1.5]{JKL} は
@@ -277,6 +334,22 @@ Lekili--Segal \cite[第1.5節]{LS} の相対 wrapped 圏は
 閉じた単調な周囲空間という仮定が本稿と異なる。
 第\ref{sub:ring-bulk}項では逆に球面上の変形を出発点にし、
 指定した模型での closed--open 写像に関する仮定の下で閉弦入力を持ち上げる。
+
+Lekili--Segal \cite[予想E]{LS} の設定と共通するのは、
+端を因子から離しておく点である。Evans--Lekili \cite[第6.3項、付録A.1]{EL}
+では点を指定した曲面上で相対変数を使い、零への特殊化での弧による生成を扱う。
+Xie--Li \cite[命題9、定理10]{XL} では底の点に関する相対圏と三次元の
+plumbing の比較が現れ、同定理は同論文の式(1.2)等を仮定する。
+Barmeier--Schroll--Wang \cite[定理5.20、6.1]{BSW} は境界に停止集合を持つ
+実二次元の orbifold の変形を弱双対と局所化によって調べている。
+本稿の $n=2$ は実四次元である。また van de Kreeke
+\cite[第2.7節、定理4.15]{Kreeke} は水平 Hilbert スキームで
+二つの次数を使って形式変形を同定する。ここでも二つの次数が重要であるが、
+周回次数の下界を用いて、非零への特殊化を含む多項式環上の同型を得る。
+局所化の構成と絶対圏の生成には
+Ganatra--Pardon--Shende \cite{GPSCov,GPS} を用いる。
+二つの空間での共終性と、穿孔側の余芯とは異なる外向き thimble の
+同定を第\ref{sec:ring-relative-wrap}節で証明する。
 
 整数次数を忘れたアフィン型の前射影代数の McKay 表示は
 Etingof--Ginzburg \cite[命題6.3.1]{EG} にも現れる。
@@ -320,6 +393,8 @@ $m=3$ の非零係数では式\eqref{eq:ring-koszul-triangle}により
 \input{sections/cyclic-curved}
 \input{sections/cyclic-whole}
 \input{sections/cyclic-reconstruction}
+\input{sections/cyclic-relative-wrap}
+\input{sections/cyclic-geometric-suspension}
 
 \begin{thebibliography}{99}
 \bibitem{AS} M.~Abouzaid, I.~Smith, \emph{Exact Lagrangians in plumbings},
@@ -330,6 +405,25 @@ $m=3$ の非零係数では式\eqref{eq:ring-koszul-triangle}により
 \bibitem{BCL} C.~Braun, J.~Chuang, A.~Lazarev,
 \emph{Derived localisation of algebras and modules},
 \href{https://arxiv.org/abs/1505.01146}{arXiv:1505.01146}.
+\bibitem{BSW} S.~Barmeier, S.~Schroll, Z.~Wang,
+\emph{Deformations of partially wrapped Fukaya categories of surfaces},
+\href{https://arxiv.org/abs/2512.16354}{arXiv:2512.16354}.
+\bibitem{CDRGG} B.~Chantraine, G.~Dimitroglou Rizell, P.~Ghiggini, R.~Golovko,
+\emph{Geometric generation of the wrapped Fukaya category of Weinstein manifolds and sectors},
+\href{https://arxiv.org/abs/1712.09126v4}{arXiv:1712.09126v4}.
+\bibitem{EL} J.~D.~Evans, Y.~Lekili,
+\emph{Noncommutative crepant resolutions of $cA_n$ singularities via Fukaya categories},
+\href{https://arxiv.org/abs/2307.06592}{arXiv:2307.06592}.
+\bibitem{FKQ} L.~Fan, B.~Keller, Y.~Qiu, \emph{Dg enhanced orbit categories and applications},
+\href{https://arxiv.org/abs/2405.00093}{arXiv:2405.00093}.
+\bibitem{Gammage} B.~Gammage, \emph{Mirror symmetry for Berglund--H\"ubsch Milnor fibers},
+\href{https://arxiv.org/abs/2010.15570}{arXiv:2010.15570}.
+\bibitem{GPSCov} S.~Ganatra, J.~Pardon, V.~Shende,
+\emph{Covariantly functorial wrapped Floer theory on Liouville sectors},
+\href{https://arxiv.org/abs/1706.03152v3}{arXiv:1706.03152v3}.
+\bibitem{GPS} S.~Ganatra, J.~Pardon, V.~Shende,
+\emph{Sectorial descent for wrapped Fukaya categories},
+\href{https://arxiv.org/abs/1809.03427}{arXiv:1809.03427}.
 \bibitem{Dyck} T.~Dyckerhoff, \emph{Compact generators in categories of matrix factorizations},
 \href{https://arxiv.org/abs/0904.4713}{arXiv:0904.4713}.
 \bibitem{EG} P.~Etingof, V.~Ginzburg, \emph{Noncommutative complete intersections and matrix integrals},
@@ -352,6 +446,10 @@ $m=3$ の非零係数では式\eqref{eq:ring-koszul-triangle}により
 \href{https://arxiv.org/abs/2405.10783}{arXiv:2405.10783}.
 \bibitem{KS} M.~Khovanov, P.~Seidel, \emph{Quivers, Floer cohomology, and braid group actions},
 \href{https://arxiv.org/abs/math/0006056}{arXiv:math/0006056}.
+\bibitem{Kreeke} J.~van de Kreeke, \emph{Fukaya categories of Coulomb branches as unique deformations},
+\href{https://arxiv.org/abs/2607.00146}{arXiv:2607.00146}.
+\bibitem{LiSusp} Y.~Li, \emph{Koszul duality via suspending Lefschetz fibrations},
+\href{https://arxiv.org/abs/1710.09186}{arXiv:1710.09186}.
 \bibitem{Lek} Y.~Lekili, \emph{Kodaira fibres and wrapped Floer cohomology},
 \href{https://arxiv.org/abs/2609.23884}{arXiv:2609.23884}.
 \bibitem{LS} Y.~Lekili, E.~Segal, \emph{Equivariant Fukaya categories at singular values},
