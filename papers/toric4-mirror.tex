@@ -48,7 +48,7 @@
 \setlength{\emergencystretch}{2em}
 \title{トーリック四次元小解消の wrapped ミラー対称性と\\二系列の消滅球面}
 \author{}
-\date{2026年12月20日\quad v0.15\quad 研究草稿}
+\date{2026年12月20日\quad v0.16\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -95,6 +95,9 @@ $A_2$ 箙の $4$-Calabi--Yau completion の perfect 圏に同値で、
 二つの交点数不等式を保つ積に対しては、除く超曲面もパラメーターに応じて動かすことで
 代数化が得られる。第二射線のトーラスの曲率付き自己射代数は、その模型の点族に沿う
 Koszul 模型と比較できる。切断の端での境界接触を含む相対 wrapped 圏の構成は未完成である。
+局所系付きの完全忠実性と積の比較の下では、一次コホモロジーの四重積が非零の
+コンパクト完全埋め込みから得る点族は六チャートに尽きる。
+極でない因子だけを戻す代数模型では、標識した単元の可約ファイバーが六成分から五成分に変わる。
 \end{abstract}
 
 \section{問題と結果}
@@ -251,6 +254,21 @@ Viterbo 制限を念頭に、局所的な五切断の End 環への制限を調�
 一対象の多項式模型で示す。
 混合帯の境界接触に対する演算と貼り合わせを定めることが残る。
 この充填に関する議論は第14--17節の証明には使わない。
+
+\paragraph{点の族と充填で動く開集合}
+定理\ref{thm:tori-exhaust}では、局所系の変形の四重積とそのトレースを使い、
+第\ref{sec:holonomy}節の六つの点チャートの網羅性を示す。ここでは局所系について
+第\ref{sec:torus-family}節で明記する圏論的な入力を要する。
+定理\ref{thm:spectral-open}と命題\ref{prop:spectral-unit}では、
+極でない因子だけを戻す多項式模型で、開集合は形式的に自明でも単元の変形は
+一次で非自明であり、非零値では圏も変わることを示す。
+定理\ref{thm:spectral-core}は局所模型の二つの核を同時に実現する。
+二つの極を先に戻した場合に残る最後の充填については、別稿\cite{CyclicFilling}で
+コンパクトな matching sphere の相対積を計算する。
+定理\ref{thm:fill-polynomial-line}では二極の係数を固定し、残る係数を変数として
+トーリック模型を平面上の模型に帰着する。系\ref{cor:fill-punctured}で別稿の
+三つの四球面との比較と穿孔側の全圏との比較を得る。
+三因子を数える幾何的な相対 wrapped 圏の特殊化と別稿の圏との比較は未解決である。
 
 \paragraph{先行研究との関係}
 円錐曲線束の SYZ ミラーは Abouzaid--Auroux--Katzarkov \cite[定理1.7]{AAK} が扱い、
@@ -685,8 +703,12 @@ $\Z^4$ 次数とは差がある。三項積と五項積の検出に加え、こ�
 \input{sections/graded-filling}
 \input{sections/relative-algebra}
 \input{sections/compact-filling}
+\input{sections/torus-family}
+\input{sections/spectral-open}
 
 \begin{thebibliography}{99}
+\bibitem{CyclicFilling} \emph{四次元 $A$ 型 Milnor ファイバーの部分充填と環状に並ぶ球面の高次積}、
+\href{https://github.com/uedakazushi/toric4-mirror/blob/main/papers/cyclic-filling.tex}{別稿、研究草稿}。
 \bibitem{HiranoTilt} Y.~Hirano,
 \emph{Equivariant tilting modules, Pfaffian varieties and noncommutative matrix factorizations},
 \href{https://arxiv.org/abs/2009.12785}{arXiv:2009.12785}.

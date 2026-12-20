@@ -1,4 +1,4 @@
-"""toric4-mirror v0.15, 2026-12-20.  Python 3 + SymPy.  Exact identities only."""
+"""toric4-mirror v0.16, 2026-12-20.  Python 3 + SymPy.  Exact identities only."""
 import sympy as s
 r, q, y, A, B, k = s.symbols("r q y A B k")
 t, w = 1 + q + A/r, r + r**2*y
@@ -639,3 +639,18 @@ assert gradient[1]==Q3*X3*(1+SS) and gradient[2]==-Q1*Q2*X2*K0
 assert gradient[3]==SS*(Q2*X2+Q3*X3)
 assert all(s.expand(v.subs({SS:-1,Q1:0,Q3:-Q2*X2/X3}))==0 for v in gradient)
 print("Global Koszul graph, moving potential and torus differential coefficients OK")
+
+# Section 27. Elimination and the local charts, with the base coordinates independent.
+r27, t27, s27, A27, B27, b27, c27, d27, f27, eta27 = s.symbols("r t s A B b c d f eta")
+h27 = A27 + r27 - r27**2 - B27*r27**3
+p27 = r27*(t27-1)-A27
+uv27 = t27*(s27+r27)-h27
+C27 = s27*(A27+r27)+r27**3*(1+B27*r27)
+assert s.expand(p27*(s27+r27) - r27*uv27 + C27) == 0
+assert s.expand(uv27 - (p27+t27*s27+r27**2+B27*r27**3)) == 0
+K27 = d27*f27
+Z27 = K27*(b27*c27+eta27)-1
+assert s.expand(b27*c27*K27 - 1 - Z27 + eta27*K27) == 0
+assert s.cancel(K27.subs(f27,1/(d27*(b27*c27+eta27))).subs(
+    {b27:r27, c27:t27-1, eta27:-A27}) - 1/p27) == 0
+print("Polar complement and two local charts OK")

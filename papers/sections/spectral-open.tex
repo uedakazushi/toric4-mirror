@@ -1,0 +1,317 @@
+% !TeX root = ../toric4-mirror.tex
+\section{垂直単元のファイバーと極でない因子の局所模型}\label{sec:spectral-open}
+$Q_2=Q_3=0$ とし、極でない因子だけを戻す場合を考える。
+式\eqref{eq:fill-final}から得られる代数的な族で $\eta=Q_1$ と書き、
+\[
+ H_\eta=w+\eta K,\qquad Z_\eta=H_\eta-1,\qquad
+ U_\eta=Y\setminus V(Z_\eta),\qquad
+ G_\eta=g'+\eta J
+\]
+と置く。$U_0=Y^\circ$ である。以下で $U_\eta$ の構造を調べる際に
+相対深谷圏の構成は仮定しない。特に、系\ref{cor:fill-tilted}の非零曲率での
+局所化により見えなくなる差を、曲率零のまま検出する。
+
+\subsection{ファイバーと中心環}
+第\ref{sec:graded-filling}節の Cox 座標で
+\[
+ H_\eta=adef(bc+\eta a^2e^3),\qquad
+ K=a^3de^4 f,\qquad H_\eta=aef\,G_\eta .
+\]
+ここでは文字 $f$ を Cox 座標に用いる。以下の三次元多様体を取る。
+\[
+ B_\eta=\{(b,c,d)\in\mathbb A^2\times\mathbb G_m\mid bc+\eta\ne0\}.
+\]
+\begin{theorem}\label{thm:spectral-open}
+$H_\eta\ne0$ 上では $H_\eta$ は積 $B_\eta\times\mathbb G_m$ の第二射影である。
+$H_\eta=0$ は被約単純正規交叉で、$\eta=0$ で六成分、$\eta\ne0$ で五成分を持つ。
+全ての非零パラメーターで標識付きの組 $(U_\eta,Z_\eta)$ は互いに同型であるが、
+$\eta\ne0$ では
+\[
+ \Gamma(U_\eta,\Oo)\not\simeq\Gamma(U_0,\Oo),\qquad
+ b_2(U_\eta)=4,\quad b_2(U_0)=5 .
+\]
+特に $\operatorname{Perf}(U_\eta)$ と $\operatorname{Perf}(U_0)$ は
+dg Morita 同値ではない。
+\end{theorem}
+\begin{proof}
+$H_\eta\ne0$ では $a,d,e,f$ が非零である。$a,e$ の二指標は基底をなすので
+$a=e=1$ と一意に取れる。$H_\eta=\lambda\ne0$ なら
+$f=\lambda/(d(bc+\eta))$ で、積の記述が得られる。
+$\eta=0$ の零ファイバーはトーリック境界である。
+$\eta\ne0$ では $bc+\eta a^2 e^3$ は $b$ について原始的な一次多項式で既約。
+その零点で $b=c=0$ なら安定開の条件から $ae\ne0$ となり矛盾する。
+従って $b,c$ の少なくとも一方による偏微分が非零で、
+他の四座標因子に対しても横断的である。各因子の他の因子に属さない点は
+安定開に存在し、滑らかなトーラス商でもこれらは相異なる。
+指標基底 $(g,g',K,w)$ のうち $K$ だけを非零定数倍するトーラス作用で
+非零の $\eta$ の間を移れる。
+
+$Y$ 上の単元は稠密トーラスに制限すると定数倍の指標である。
+六射線で付値が零でなければならず、射線は全空間を張るので定数である。
+$V(Z_\eta)$ は滑らかな既約因子であるから、零極の位数を取れば
+\begin{equation}\label{eq:spectral-unit}
+ \Gamma(U_\eta,\Oo)^\times=\C^* Z_\eta^{\Z}
+\end{equation}
+となる。アフィン化は小解消 $\pi:Y\to X$ の同じ主開への制限である。
+任意の $\lambda\ne1$ について、アフィン化上の $H_\eta-\lambda$ の
+極小素イデアルは全て高さ一で、小解消の前後で対応する。
+従ってアフィン化においても $Z_\eta$ の可約ファイバーは $-1$ のものだけである。
+関数環の同型は単元の生成元を定数倍と反転の差でしか動かせないが、
+このファイバーの成分数は異なる。関数環は tilting 代数の中心、
+すなわち次数零の Hochschild コホモロジーなので圏についての主張も従う。
+
+命題\ref{prop:wrap-tilt}の二開被覆と Mayer--Vietoris 完全列より
+$b_2(Y)=2,\ b_3(Y)=0$。$V(Z_\eta)\cong B_\eta$ の Gysin 写像
+$H^0(B_\eta;\C)\to H^2(Y;\C)$ は主因子なので零である。
+よって $b_2(U_\eta)=2+b_1(B_\eta)$。
+$B_0$ は三次元トーラス、$\eta\ne0$ では $\mathbb A^2$ から滑らかで連結な
+双曲線を除いた補集合の第一次 Betti 数が同じ Gysin 完全列により一なので、
+それぞれの値が得られる。
+\end{proof}
+
+\begin{proposition}[標識された変形と単元の一意性]\label{prop:spectral-unit}
+$\eta=0$ に沿って完備化すれば $U_\eta$ の族は自明である。
+しかし、$Z_\eta$ を標識すると基底の単元による定数倍を許しても一次で非自明である。
+一方、$\mathcal U=\{Z_\eta\ne0\}\subset Y\times\mathbb A^1_\eta$ の大域単元で、
+$\eta=0$ において $Z_0$ に制限されるものは $Z_\eta$ に限る。
+\end{proposition}
+\begin{proof}
+完備化すると $w-1$ と $Z_\eta$ の一方の可逆性から他方が従う。
+特殊ファイバーで恒等な一次の自明化が標識を定数倍まで保つなら、
+あるベクトル場 $v$ と $\gamma\in\C$ について
+$K+v(w)=\gamma(w-1)$ となる。$a=e=1,\ b=c=0,\ df\ne0$ の部分で
+$\mathrm dw=0$ かつ $K=df$ は非定数なのでこれは不可能である。
+特殊ファイバーでの自己同型を許す場合も、それを定数族に延長して合成すれば同じである。
+他方、全空間で除く因子は $(b,c,d,\eta)$ の開集合
+$d(bc+\eta)\ne0$ に同型で既約。$Y\times\mathbb A^1$ 上の単元も定数なので、
+式\eqref{eq:spectral-unit}と同じ証明で全空間の単元は $\gamma Z_\eta^n$ に限られる。
+特殊化すれば $\gamma=1,n=1$ である。
+\end{proof}
+
+\subsection{垂直単元による導来ファイバー}
+$T=\bigoplus_i T_i$ は第\ref{sec:wrapped}節の五直線束の和で、
+$\Lambda_\eta=\End_{U_\eta}(T|_{U_\eta})$ とする。
+$R=\C[\zeta^{\pm1}]$ を $\zeta\mapsto Z_\eta$ によって作用させる。
+
+\begin{proposition}\label{prop:spectral-fibres}
+$\lambda\in\C^*$、$k_\lambda=R/(\zeta-\lambda)$ に対して
+\[
+ \operatorname{Perf}(\Lambda_\eta\otimes_R^{\mathbf L} k_\lambda)
+ \simeq
+ \begin{cases}
+ \operatorname{Perf}(B_\eta),&\lambda\ne-1,\\
+ \operatorname{Perf}(V(H_\eta)),&\lambda=-1.
+ \end{cases}
+\]
+$\lambda\ne-1$ では基底変換した代数そのものが $\Gamma(B_\eta,\Oo)$ 上の
+五次行列環である。$\lambda=-1$ では右辺は
+$D^b\operatorname{coh}(V(H_\eta))$ の真部分圏である。
+\end{proposition}
+\begin{proof}
+$\Lambda_\eta$ は $R$ 上 torsion-free、従って平坦である。
+$L=V(Z_\eta-\lambda)$ への制限完全列に $\End(T)$ の層を掛け、
+$U_\eta$ 上の高次自己 Ext の消滅を使うと、通常の商代数が
+$\End_L(T|_L)$ となり、高次自己 Ext は $L$ 上でも消える。
+閉埋め込みの直像は準連接導来圏上で零対象を検出するので、随伴性により
+$T|_L$ は引き続き生成する。一般値では上の $a=e=1$ の枠により
+五直線束は全て自明である。特殊値では $a=d=0,\ b=c=e=f=1$ の点の近傍で
+零ファイバーは $ad=0$ となる（$ce=1$ のゲージ）。
+成分 $a=0$ の構造層は、局所で $a,d$ の乗法が交互に続く
+無限の極小自由分解を持つため完全ではない。
+\end{proof}
+
+全空間の tilting 代数上で、回転による共通中心元が多項式模型の単元に移り、
+特殊化で第\ref{sub:wrap-shift}節の $z_{\mathrm{rot}}$ を $w-1$ に規格化したなら、
+命題\ref{prop:spectral-unit}よりその像は $Z_\eta$ である。
+一つのファイバーだけでも、単元の一般レベルが連結で唯一の可約レベルが
+$-1$ なら、式\eqref{eq:spectral-unit}より $Z_\eta^{\pm1}$ に限る。
+実際、絶対値二以上の指数では一般レベルが分離し、指数零では定数である。
+反転は第二射線のチャートの一つの垂直ループ上の巻き数で区別できる。
+これは Seidel 元の像の判定条件である。回転の相対演算との整合や、
+上の導来ファイバーと円周同変深谷圏の一致、
+\cite[予想A]{LekiliSegalCircle}の特異値の記述はここでは仮定していない。
+
+\subsection{削除因子と円錐曲線束の底}
+$A\ne0$ とし、$M^{(1)}=M\setminus(b_2\cup b_3)$ と書く。
+非零パラメーターの一つを $\eta=-A$ とする。これは座標比較のための選択であり、
+面積パラメーターの解析的な値を決めるものではない。
+\begin{proposition}\label{prop:spectral-base}
+削除因子 $H_{-A}=1$ は
+\[
+ (b,c,d)=(r,t-1,s),\qquad bc-A=p
+\]
+により $M^{(1)}$ の円錐曲線束 $UV=t(s+r)-h(r)$ の底 $B_{-A}$ と同型である。
+$B_0\to B_{-A}$ を $(b,c,d)\mapsto(b,c+A/b,d)$ とすると、
+像は $r\ne0$、この制限が $W$ の底である。
+$Z_*=acde$ と置くと、$M^{(1)}$ は $Y\times\mathbb A^2_{U,\widetilde V}$ の
+次の完全交叉に同型である。
+\[
+ H_{-A}=1,\qquad
+ U\widetilde V=1+K\bigl(J+Z_*+(gG_{-A})^2+B(gG_{-A})^3\bigr).
+\]
+\end{proposition}
+\begin{proof}
+$H_{-A}=1$ 上で $a=e=1$ と取れば
+\[
+ K=1/p,\quad J=s,\quad Z_*=(t-1)s,\quad
+ G_{-A}=ps,\quad g=r/(ps).
+\]
+$h(r)=A+r-r^2-Br^3$ より
+$t(s+r)-h(r)=p+s+(t-1)s+r^2+Br^3$。
+従って $\widetilde V=KV$ とすればよい。逆変換も $K$ の可逆性から従う。
+$B_0$ の座標は $(r,q,s)$ であり、上の開埋め込みは $t=1+q+A/r$ である。
+\end{proof}
+さらに $\Omega_Y$ をトーリックな体積形式とすると、$a=e=1$ のチャートで
+非零定数倍まで $db\wedge dc\wedge dd\wedge df$ である。
+従って同じ規格化の自由度の下で
+\[
+ \operatorname{Res}_{H_{-A}=1}\frac{\Omega_Y}{H_{-A}-1}
+ =\frac{dr\wedge dt\wedge ds}{ps}.
+\]
+これに $\dlog U$ を外積すれば命題\ref{prop:fill-poles}の $\Omega_W$ となる。
+このように底とその体積形式は削除因子から回収できる。
+比較に用いた $\eta$ の値や等式は深谷圏の同値から導いたものではない。
+
+\subsection{極でない因子の近傍と双対な局所方程式}
+\cite[例1.1、定理1.2]{AbouzaidSylvan} の記号に従い
+\[
+ X_{m,n}=\left\{\prod_{i=0}^m x_i=1+\sum_{j=1}^n y_j\right\}
+ \subset\mathbb A^{m+1}\times\mathbb G_m^n
+\]
+と書く。特に $B_{\eta\ne0}$ は $X_{1,1}\times\mathbb G_m$ の形である。
+\begin{proposition}\label{prop:spectral-charts}
+$C(r,s)=s(A+r)+r^3(1+Br)$ とする。$M^{(1)}$ で $(s+r)C\ne0$ は
+新しい因子 $b_1\cap M^{(1)}$ を丸ごと含み、
+\[
+ \mathcal X=\{(r,U,V',s)\mid rUV'\ne1,\ s\ne0\}
+   = X_{2,1}\times\mathbb G_m
+\]
+の同じ開条件の部分と同型である。$r\ne0$ への制限は
+$\mathcal X^\circ=X_{1,1}\times\mathbb G_m^2$ の開部分になる。
+一方 $U_\eta\cap\{K\ne0\}$ は
+\[
+ X_+ X_-=1+Z+\eta T_*,\qquad Z,T_*,S_*\in\mathbb G_m
+\]
+であり、$\eta=0$ で $X_{1,1}\times\mathbb G_m^2$、
+$\eta\ne0$ で $X_{1,2}\times\mathbb G_m$ となる。
+\end{proposition}
+\begin{proof}
+$p(s+r)=rUV-C$ である。$r=0$ なら $C=As$ は非零で、指定した開部分では
+$t=(UV+h(r))/(s+r)$ により $t$ を消去し、$V'=V/C$ とすればよい。
+$y=rUV'-1$ と置けば $p=Cy/(s+r)$、
+$\Omega_W=\pm dr\wedge dU\wedge dV'\wedge\dlog s/y$ である。
+$r\ne0$ では $(U,rV',y)$ を $X_{1,1}$ の三座標に取る。
+B 側では $K\ne0$ なら $a=e=1$ とでき、$d,f$ は非零である。
+$(X_+,X_-,Z,T_*,S_*)=(b,cK,Z_\eta,-K,d)$ と取ると式が出る。
+逆は $c=-X_-/T_*,\ f=-T_*/S_*$。$K=0$ なら $w=0$ でもあるので、
+除く因子はこのチャート内に収まる。
+\end{proof}
+
+\subsection{二つの局所核の同時完全埋め込み}
+前命題の A 側では二つの余分な因子が残った。
+以下では、任意に大きい有限型 Stein 核を選んだ後にその両方を避ける。
+ここでの完全埋め込みは原始形式の引き戻しと始域の原始形式の差が完全であることをいう。
+$R>0$ とし、
+\begin{align*}
+ \psi &= |r|^2+|U|^2+|V'|^2+|y|^2+|y|^{-2}+|s|^2+|s|^{-2},
+   & \psi^\circ &=\psi-R\log|r|^2,\\
+ \Psi &= |r|^2+|t|^2+|U|^2+|V|^2+|s|^2+|s|^{-2}+|p|^2+|p|^{-2},
+   & \Psi^\circ &=\Psi-R\log|r|^2 .
+\end{align*}
+第一行を $(\mathcal X,\mathcal X^\circ)$、第二行を $(M^{(1)},W)$ で使い、
+いずれも $d^c$ を取って原始形式とする。
+\begin{theorem}\label{thm:spectral-core}
+$\psi,\psi^\circ$ の任意の二つのコンパクト正則劣位集合 $L,L^\circ$ に対し、
+$L\cup L^\circ$ の $\mathcal X$ 内の開近傍から $M^{(1)}$ への
+垂直円周同変な完全シンプレクティック埋め込みがある。
+この写像は $r=0$ の逆像が $r=0$ であり、
+$r\ne0$ に制限すると $\psi^\circ,\Psi^\circ$ についても完全である。
+後者の二形式はそれぞれ元の二形式の制限と同じである。
+$A=B=\ii$ のとき標的二空間の完備化は、それぞれ
+補題\ref{lem:fill-stein}の対応する完備化と円周同変に完全同型になる。
+\end{theorem}
+\begin{proof}
+$L\cup L^\circ\subset\{\psi<L_0\}$ とし、$L_1>L_0$ を正則値に取る。
+$\mathcal X$ の自己同型
+\[
+ (r,U,V',s)\longmapsto(\epsilon r,U,V'/\epsilon,s)
+\]
+は $y$ を保ち、垂直円周と可換である。
+$\{\psi\le L_1\}$ では $s$ は零から離れる。従って $\epsilon>0$ が十分小さいと
+像の近傍で
+\[
+ |r_M/s|<1/2,\qquad |C(r_M,s)/(As)-1|<1/2,\qquad r_M=\epsilon r .
+\]
+命題\ref{prop:spectral-charts}の座標変換と合わせた正則埋め込みを $j$ と書く。
+その像の近傍で局所ポテンシャル $\psi_j=\psi\circ j^{-1}$ を考える。
+
+$\psi_j$ は $j(\{\psi\le L_1\})$ 上で、大域正則関数の絶対値の二乗の有限和
+$F$ により任意の精度で一様近似できる。実際、逆写像に現れる
+$r_M/\epsilon,U,\epsilon V/C,s,s^{-1},y=p(s+r_M)/C$ および
+$y^{-1}=C/(p(s+r_M))$ について、$1/C,1/(s+r_M)$ を上の二つの不等式で
+幾何級数の有限和に置き換えればよい。$F$ は円周不変であり、
+$M^{(1)}$ の座標と $p^{-1},s^{-1}$ の多項式だけを使う。
+特にある定数 $C_0,N$ に対し $F\le C_0(1+\Psi)^N$。
+
+近似誤差を $(L_1-L_0)/4$ 未満とする。
+$\log(1+F)$ の $j(\{\psi\le L_0\})$ での最大値は
+$j(\{\psi=L_1\})$ での最小値より真に小さい。
+よって $\kappa$ を十分大きく取り、定数 $C_1$ を選ぶと
+\[
+ G=\kappa\log(1+F)+\Psi/2-C_1
+\]
+は前者で $\psi_j-1$ より小さく、後者で $\psi_j+1$ より大きい。
+$G$ は強多重劣調和で、$\Psi-G$ は無限遠で正の無限大に発散する。
+$j(\{\psi<L_1\})$ で $G$ と $\psi_j$ の正則化最大を取り、外側では $G$ を使う。
+差の絶対値が一以上で最大値に等しく、凸で各変数について非減少な平滑化を用いる。
+さらに十分大きな定数 $C_2$ について $\Psi-C_2$ との正則化最大を取る。
+得られた円周不変な強多重劣調和 exhaustion $\widetilde\Psi$ は
+$j(\{\psi\le L_0\})$ の近傍で $\psi_j$ と一致し、
+コンパクト集合の外で $\Psi-C_2$ に一致する。
+
+ここで標的の形式を元に戻す際に、因子も同時に保つ。
+$\lambda_t=d^c((1-t)\widetilde\Psi+t\Psi)$、$\omega_t=d\lambda_t$ と書く。
+$\dot\lambda_t$ は一様にコンパクトな台を持つ。
+$D=V(r_M)$ は複素部分多様体なので全ての $\omega_t$ でシンプレクティックである。
+$D$ 上で零で、$(TD)^{\perp_{\omega_t}}$ 上で $dF_t=\dot\lambda_t$ となる
+コンパクト台の実関数 $F_t$ を取る。
+これは $D$ 上での一階ジェットの指定であり、管状近傍で法線成分に線形な関数を
+切り落とせば、滑らかな族として一様なコンパクト台に取れる。
+円周平均を施しても指定は変わらない。
+\[
+ \iota_{V_t}\omega_t=-\dot\lambda_t+dF_t
+\]
+で定めた場は $D$ に接し、円周不変でコンパクト台を持つ。
+従って流れ $\varphi_t$ は時刻一まで定義され、
+$\frac{d}{dt}\varphi_t^*\lambda_t=d\varphi_t^*(F_t+\lambda_t(V_t))$ である。
+$\varphi_1 j$ が第一の完全埋め込みになる。
+さらに $W$ 上で $\alpha=d^c\log|r_M|^2$ は閉で
+\[
+ \varphi_1^*\alpha-\alpha
+ =d\int_0^1\varphi_t^*(\alpha(V_t))\,dt,\qquad
+ j^*\alpha=d^c\log|r|^2 .
+\]
+従って同じ写像で第二の完全性も得られる。
+
+これら四関数は強多重劣調和な exhaustion であり、
+$\mathbb R_{\exp}$ で定義可能なので、補題\ref{lem:fill-stein}と同様に有限型である。
+同じ多様体上の定義可能な二つの強多重劣調和 exhaustion の凸補間は
+一様に固有かつ一様に有限型になる。実際、臨界点が無限遠に逃げるなら、
+臨界点と補間パラメーターの組に定義可能な曲線選択を用いると、
+その弧に沿って両方の関数が正の無限大に向かう。
+単調性定理で区間を縮めれば、両方の導関数が正になる。
+その点での二つの微分の凸結合が零であることに矛盾する。
+補題\ref{lem:fill-stein}の二つの関数にもこれを適用し、
+命題\ref{prop:shift-polarization}の外面の移動と完備化後の Moser の議論を使う。
+ここで比較する完備化は二つの空間で別々に取る。
+\end{proof}
+
+$\mathcal X^\circ$ 上の構造も、$(U,rV',y)$ と $(r,s)$ の積の
+定義可能な強多重劣調和 exhaustion と同じ方法で比較できる。
+局所方程式の両側で、$r=0$ を戻す操作の候補が
+双対な方程式への一項 $\eta T_*$ の追加になっている。
+\cite[定理1.2]{AbouzaidSylvan}は各 $X_{m,n}$ の圏を計算しているが、
+ここで構成した核に関する制限と各局所ミラー同値の可換性は未証明である。
+特に $\psi^\circ$ の原始形式には対数の周期が入り、
+同一の写像が二対の原始形式で完全であることから
+$\mathcal X^\circ\hookrightarrow\mathcal X$ 自体の完全性は従わない。

@@ -53,7 +53,8 @@
 ポテンシャル $t x^m$ の原点の Koszul 因子化とその指標シフトに対応させる。
 零ファイバーでは $m$ 個の類が独立であり、非零ファイバーでは一つを除く鎖が
 残りの対象を生成する。全空間で $t$ の可逆化により消える部分を記述する。
-対象を指定したコンパクトな部分圏を扱い、穿孔側の全生成や相対 wrapped 圏は仮定しない。
+また、穿孔側の骨格を環状の球面の和として求め、零ポテンシャルの全因子化圏と
+穿孔側の wrapped 圏を同定する。相対族としての比較はコンパクトな球面の上で行う。
 \end{abstract}
 \tableofcontents
 
@@ -114,6 +115,24 @@ $\lambda\ne0$ では一つを除いた鎖が全対象を生成し、これら $m
 有限階数の複素局所系も許す。
 \end{proof}
 
+\begin{theorem}\label{thm:ring-open}
+$M\setminus D$ の完備化は環状に並べた $m$ 個の $T^*S^4$ の plumbing の完備化と
+完全シンプレクティック同型であり、$\Omega$ の次数に対し
+\[
+ H^0\operatorname{Perf}\mathcal W(M\setminus D)
+ \simeq\operatorname{MF}_m(\mathbb A^2,0)
+\]
+となる。ここでも右辺は同じ重みで冪等完備化を取る。
+各球面と双対な cocore は自由加群の指標シフトに、球面は原点の剰余体の
+対応するシフトに移る。コンパクト完全深谷圏の分裂閉包付き導来圏は
+これらの球面で生成され、proper 加群の圏に一致する。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:ring-skeleton}、\ref{prop:ring-neighborhood}で幾何を同定し、
+定理\ref{thm:ring-plumbing}と系\ref{cor:ring-proper}を用いる。
+wrapped 圏の範囲は第\ref{sec:ring-plumbing}節で明記する。
+\end{proof}
+
 \subsection{先行研究と比較の範囲}
 Khovanov--Seidel \cite[第6c節]{KS} と Maydanskiy--Seidel
 \cite[第7節、式(9.5)]{MS} は弧と球面を対応させ、平面での半捻りを
@@ -128,6 +147,13 @@ Lekili--Ueda \cite[定理1.2、式(3.3)]{LU} は単純特異点の
 接触条件と整合する摂動については Perutz--Sheridan \cite[補題5.9]{PS}を参照されたい。
 ここでの因子は非コンパクトである。完全性、固定した弦による巻き数の決定と
 最大値原理を用いて、対象を限った直接の構成を与える。
+
+穿孔側では Karaba\c{s}--Lee \cite[系6.9]{KL} の任意の次数構造に関する
+plumbing の計算を使う。Jeong--Karaba\c{s}--Lee \cite[定理1.4、1.5]{JKL} は
+非正の次数構造に対し proper 加群とコンパクトな対象の生成を扱っている。
+ここでは留数形式の次数で正次数の閉路が残る。平面上の重み付き加群に移すことで
+この場合にも生成を証明する。非正条件を外した一般の plumbing への拡張は主張しない。
+
 高次積がポテンシャルの係数を読む計算は
 Dyckerhoff \cite[定理5.8、5.9]{Dyck}、
 Hochschild 変形によるミラーとの比較は
@@ -155,12 +181,19 @@ $m=3$ の非零係数では式\eqref{eq:ring-koszul-triangle}により
 \input{sections/cyclic-rigidity}
 \input{sections/cyclic-geometry}
 \input{sections/cyclic-koszul}
+\input{sections/cyclic-stein}
+\input{sections/cyclic-plumbing}
 
 \begin{thebibliography}{99}
 \bibitem{AS} M.~Abouzaid, I.~Smith, \emph{Exact Lagrangians in plumbings},
 \href{https://arxiv.org/abs/1107.0129}{arXiv:1107.0129}.
 \bibitem{Dyck} T.~Dyckerhoff, \emph{Compact generators in categories of matrix factorizations},
 \href{https://arxiv.org/abs/0904.4713}{arXiv:0904.4713}.
+\bibitem{JKL} W.~Jeong, D.~Karaba\c{s}, S.~Lee,
+\emph{Proper modules over Ginzburg dg algebras and compact Fukaya categories of plumbings},
+\href{https://arxiv.org/abs/2605.08969}{arXiv:2605.08969}.
+\bibitem{KL} D.~Karaba\c{s}, S.~Lee, \emph{The wrapped Fukaya category of plumbings},
+\href{https://arxiv.org/abs/2405.10783}{arXiv:2405.10783}.
 \bibitem{KS} M.~Khovanov, P.~Seidel, \emph{Quivers, Floer cohomology, and braid group actions},
 \href{https://arxiv.org/abs/math/0006056}{arXiv:math/0006056}.
 \bibitem{LU} Y.~Lekili, K.~Ueda, \emph{Homological mirror symmetry for Milnor fibers of simple singularities},

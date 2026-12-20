@@ -1,0 +1,182 @@
+% !TeX root = ../cyclic-filling.tex
+\section{環状 plumbing の場合の零ファイバー}\label{sec:ring-plumbing}
+
+$\mathcal W$ を $M^\times$ の $\Omega$ による整数次数付き wrapped 深谷圏の
+分裂閉包付き導来圏とする。係数は $\C$、背景類は零とし、
+\cite[系6.9]{KL}の通常の wrapped 圏を用いる。
+$\mathcal F\subset\mathcal W$ はコンパクトな完全 brane で生成する分裂閉三角部分圏とする。
+任意の高階数局所系を加えた別の定義を用いる場合は、それらも以下の
+cocore で分裂生成される範囲で主張する。
+
+命題\ref{prop:ring-neighborhood}で得た plumbing の第 $i$ 球面に双対な
+cocore を $C_i$ とする。交点から離れた余接ファイバーを使える
+（\cite[第2節]{JKL}）。基点を原始形式が余接束のものに一致する領域に取る。
+命題の同型で運ぶと
+\begin{equation}\label{eq:ring-dual-cores}
+ \dim_{\C}HW^*(C_j,L_i)=\delta_{ij}
+\end{equation}
+が全次数の直和について成り立つ。実際、一方がコンパクトなので
+巻きは外で行い、交点一つまたは空集合で計算できる。
+各 $L_i$ の個別の Hamilton 同位でこの群は変わらない。
+各 $C_i$ を $HW^*(C_i,L_i)$ が次数零となるようにシフトする。
+
+\begin{theorem}\label{thm:ring-plumbing}
+第\ref{sec:ring-koszul}節の記法で
+\[
+ \mathcal W\simeq\mathcal M_0,\qquad
+ C_i\longleftrightarrow\Oo(-i),\qquad
+ L_i\longleftrightarrow K_i|_{t=0}
+\]
+となる完全同値がある。ここで $\Oo(-i)$ は偶項のみを持つ微分零の因子化である。
+特に
+\[
+ \mathcal F=\thick(L_0,\ldots,L_{m-1})
+ =\left\{H\in\mathcal W\ \middle|
+ \dim_{\C}\bigoplus_q\Hom(H,H[q])<\infty\right\}.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{cocore の代数。}
+右 Yoneda 加群を用い、積 $ab$ は $b$ の後に $a$ を施す合成とする。
+$e_i$ を $C_i$ の冪等元とし、添字は $\Z/m$ に取る。
+Karaba{\c s}--Lee \cite[系6.9]{KL} を $n=4$、矢を $i+1\to i$ として用いる。
+cocore の直和の自己射代数には、以下の半自由 dg 代数 $\Gamma$ を取れる。
+\[
+\begin{array}{c|ccc}
+ &x_i\in e_i\Gamma e_{i+1}&y_i\in e_{i+1}\Gamma e_i&h_i\in e_i\Gamma e_i\\ \hline
+ \text{次数}&d_i&-2-d_i&-3
+\end{array}
+\]
+\[
+ \partial x_i=\partial y_i=0,\qquad
+ \partial h_i=x_i y_i-\epsilon_i y_{i-1}x_{i-1},
+ \qquad \epsilon_i\in\{1,-1\}.
+\]
+ここでは $h_i$ の符号を調整した。cocore のシフトは頂点ごとの次数変更であり、
+微分の符号が変われば再び $h_i$ の符号に吸収する。
+$\mathcal W$ は $\Gamma$ の完全右 dg 加群の圏と同値になる。
+
+$h_i$ を零に送り、$x_i y_i=\epsilon_i y_{i-1}x_{i-1}$ を関係式とする
+微分零の代数 $R$ への射 $\Gamma\to R$ は擬同型である。
+実際、冪等元により添字を補い、積を左から右へ字として読む。
+$h$ を $xy$ に展開した字の長さを固定し、展開後の字で $x$ が $y$ より
+左にある対の個数で増大フィルトレーションを入れる。随伴次数では
+$\partial h=xy$ だけが残る。各展開後の字で $xy$ の出現箇所は重なり合わず、
+その任意の部分集合を $h$ に戻せるから、対応する複体は出現箇所ごとに
+二項複体 $\C h\xrightarrow{\sim}\C xy$ をテンソルしたものになる。
+従って $xy$ を含まない字 $y^b x^a$ のみが残る。
+これらは元から閉で、固定長でフィルトレーションは有限である。
+$R$ でも $xy$ を $\pm yx$ に直す操作は対の個数を減らし、
+同時に可能な二つの置換は互いに素な位置で可換なので、同じ字が基底をなす。
+これで主張が従う。
+
+\emph{単純加群と次数。}
+$S_i$ を $i$ のみに次数零の $\C$ を置き全ての矢を零とする右 $R$ 加群とする。
+その半自由分解 $P_i$ は、生成元を
+\[
+\begin{array}{c|cccc}
+ &a_i&p_i&q_i&w_i\\ \hline
+ \text{右の頂点}&i&i+1&i-1&i\\
+ \text{次数}&0&d_i-1&-3-d_{i-1}&-4
+\end{array}
+\]
+とし、$a_i$ を $S_i$ の基底に送るものとする。微分は
+\[
+ \partial a_i=0,\quad \partial p_i=a_i x_i,\quad
+ \partial q_i=a_i y_{i-1},\quad
+ \partial w_i=p_i y_i-\epsilon_i q_i x_{i-1}
+\]
+である。実際、標準形 $y^b x^a$ から左乗法 $x_i,y_{i-1}$ は各々の始域で単射で、
+像はそれぞれ $a>0,b>0$ の部分、像の共通部分は $x_i y_i R$ に等しい。
+従って表示した一つの関係が核を自由に生成する。
+
+$L_i$ の像を右 dg 加群 $N_i$ で表す。
+式\eqref{eq:ring-dual-cores}とシフトの選択により $H^*(N_i)$ は
+頂点 $i$ の次数零のみで一次元である。これだけで $N_i\simeq S_i$ が従う。
+実際、$a_i$ の像を非零類の代表とし、$p_i,q_i$ の像は隣の頂点の
+コホモロジーが零なので取れる。最後に $w_i$ の像を取る障害は
+$H^{-3}(N_i e_i)=0$ に入る。得られた射 $P_i\to N_i$ は擬同型である。
+
+$\Hom_R(P_i,S_j)$ の微分は零であるから、補題\ref{lem:ring-degrees}の
+シフトを用いて
+\[
+ 1-d_i=|u_i|,\qquad d_i=2\mathbf 1_{i=m-1}
+\]
+を得る。特に $x$ の一周は正次数、$y$ の一周は負次数である。
+
+\emph{符号。}
+$P_i\to P_{i+1}$ と $P_{i+1}\to P_i$ の間の二つの奇次数の閉射を
+\[
+ f_i(p_i)=a_{i+1},\quad f_i(w_i)=-q_{i+1},\qquad
+ g_i(q_{i+1})=a_i,\quad g_i(w_{i+1})=\epsilon_{i+1}p_i
+\]
+で与え、残りを零とする。上の微分から
+$\partial f_i+f_i\partial=\partial g_i+g_i\partial=0$ であり、
+$w_i\mapsto a_i$ の類を $z_i$ とすれば
+\[
+ [g_i f_i]=-z_i,\qquad [f_i g_i]=\epsilon_{i+1}z_{i+1}.
+\]
+一方、命題\ref{prop:ring-rees}と定理\ref{thm:ring-count}により
+補題\ref{lem:ring-sign}の積の条件が $L_i$ の二項積に成り立つ。
+二つの入力はともに奇次数なので経路順に直す共通符号は比に影響しない。
+よって $\prod_i\epsilon_i=1$ である。
+$\lambda_i\epsilon_i=\lambda_{i-1}$ となる非零定数を取り、
+$y_i$ を $\lambda_i y_i$ に替えると全関係式は $x_i y_i=y_{i-1}x_{i-1}$ となる。
+
+\emph{零ポテンシャルの全圏。}
+$F_i=\Oo(-i)$ と置く。$F_0,\ldots,F_{m-1}$ は $\mathcal M_0$ を分裂生成する。
+実際、曲率零の連接因子化を微分の核とその商に分けると両者は微分零である。
+各項は同次生成元による有限自由加群とその直和因子で有限分解できる。
+これは $\C[x,y]$ の大域次元が二で、最後の射影加群への分裂の重み零成分を
+取れることによる。短完全列は絶対導来圏で三角を与え、$(m)=[2]$ により
+上の $m$ 個の指標で足りる。
+
+自由な始域からの導来射は通常の射複体で計算できる。
+$F_j\to F_i$ の奇次数成分は零で、次数 $2k$ 成分は
+\[
+ \bigoplus_{a-(m+1)b=j-i+mk,\ a,b\ge0} \C x^a y^b
+\]
+であり、微分は零である。従って $x_i:F_{i+1}\to F_i$ を $x$ の乗法、
+$y_i:F_i\to F_{i+1}$ を $y$ の乗法に送ると、
+次数はそれぞれ $d_i,-2-d_i$ となる。
+代数 $R$ の各頂点からの標準形はちょうど上の単項式を一度ずつ与えるので、
+これは次数付き代数の同型である。
+さらに $K_i|_{t=0}$ は剰余体 $\C[x,y]/(x,y)(-i)$ の Koszul 分解である。
+この剰余体への $F_j$ からの射は $j=i$ の次数零だけにあり、
+両変数は零に作用する。従ってその右加群は $S_i$ である。
+
+以上の同値に定理\ref{thm:ring-koszul-support}の $\lambda=0$ の場合を適用すれば、
+全自己射有限次元部分は $L_i$ が分裂生成する三角部分圏である。
+コンパクトな完全 brane 間の全 Floer 群は有限次元であり、
+逆に $L_i$ はいずれもコンパクトなので、これは $\mathcal F$ に一致する。
+\end{proof}
+
+\begin{corollary}\label{cor:ring-proper}
+$\Gamma$ の右 dg 加群の導来圏で、各頂点で全コホモロジーが有限次元のものを
+proper 加群と呼ぶ。proper 加群の圏は $\mathcal F$ と同値である。
+\end{corollary}
+\begin{proof}
+$\Gamma$ は有限個の生成元を持つ半自由 dg 代数なので、対角双加群が完全である。
+実際、$E=\bigoplus_i\C e_i$ として
+$\Gamma\otimes_E\Gamma\to\Gamma$ の核は次数付き双加群として
+各生成矢 $a$ に対する $a\otimes 1-1\otimes a$ を基底に持つ
+（左右の頂点を固定する）。語の切れ目を一つずつ動かした差が、
+その語の全ての切り方から一つの語への写像の核の基底だからである。
+$x,y$ の差を先に、$h$ の差を後に置けば微分に関して半自由である。
+従って proper 加群にこの対角分解を導来テンソルすると完全加群を得る。
+完全加群から proper 加群への全射空間は、始域を各表現可能加群に帰着すれば
+有限次元である。特に proper 加群は全自己射有限次元なので
+定理\ref{thm:ring-plumbing}により $\mathcal F$ に入る。
+逆は式\eqref{eq:ring-dual-cores}と分裂生成から従う。
+\end{proof}
+
+ここで $x$ の一周の次数は $2$ である。頂点シフトによる次数差は一周で相殺し、
+辺の反転も倍化した箙の二矢を交換するだけである。
+従って \cite[定義3.1、注意3.2]{JKL} の非正条件は満たされない。
+上の証明はこの条件や次数零の代数に対する標準的な $t$ 構造を使わず、
+定理\ref{thm:ring-koszul-support}の二つの冪の錐を使っている。
+
+この議論は $t=0$ における生成対象の像を指定する。
+一般の $t$ に対する wrapped 圏の構成や、コンパクトな部分圏上での
+二つの関手の自然同型までは与えない。
