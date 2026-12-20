@@ -20,7 +20,7 @@
 \newcommand{\ord}{\operatorname{ord}}
 \title{\texorpdfstring{$A_k$}{A-k} 型 Milnor ファイバーの log Calabi--Yau 開部分\texorpdfstring{\\}{：}同じ開多様体を何通りに埋め戻せるか}
 \author{}
-\date{2026年12月21日\quad v0.5（研究モノグラフ）}
+\date{2026年12月21日\quad v0.6（研究モノグラフ）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -34,6 +34,8 @@
 摂動も含めて、根基を除いた格子に自明に作用するモノドロミーを比較する。
 さらに両方の三次元 Milnor ファイバーで滑らかな既約因子だけでも無限個の型を実現し、
 除く曲面の全 HMS と二列のモノドロミーの合同条件（指数 $\gcd(a,2)$ または $\gcd(a,5)$）を与える。
+さらに無限遠だけで起こる節点の平滑化を調べ、特殊ファイバーの整数格子が
+モノドロミー固定格子に一致することと、固定電荷が埋め込み球面・トーラスの類を超えることを示す。
 三次元と四次元では、全ての法円の類と相対次数を固定しても、
 一つの因子を戻した空間の Betti 数が非有界になる。
 一方、格子単体型および底が二次元の円錐曲線束では、既知の Floer 理論の計算と中心の復元を組み合わせると、
@@ -63,7 +65,8 @@ $u\cdot v/(1+r)=1-r$ となり、右辺は $2$ という値だけを取らない
 第\ref{subsec:three-contact}節の五つの式を見比べる。必要条件の鍵は
 命題\ref{prop:three-escape}である。どこまで円錐曲線束を仮定せずに進めるかは
 定理\ref{th:intrinsic}で扱う。既約因子では定理\ref{th:three-mono}の三行と定理\ref{th:one-infinite}の無限族を比べる。
-後者は定理\ref{th:one-congruence}の合同条件と命題\ref{prop:one-BC}の代数的実現に至る。
+後者は定理\ref{th:one-congruence}の合同条件と命題\ref{prop:one-BC}の代数的実現に至る。特殊値では定理\ref{th:one-specialization}の
+固定格子と定理\ref{th:one-special-mirror}の三列のミラーを比較する。
 \item 曲面から入るなら、定理\ref{th:surface}の境界グラフと定理\ref{th:surface-period}の周期積分を比べる。
 前者は個数を、後者は複素平面内の位置を制限する。
 \item 相対圏から入るなら、定理\ref{th:surface-shear}、\ref{th:ak-three}と
@@ -87,7 +90,9 @@ $u\cdot v/(1+r)=1-r$ となり、右辺は $2$ という値だけを取らない
 具体的なアファイン曲面族で根基への作用の拡大まで含めた像である。
 第\ref{subsec:one-infinite}節では三次元の境界上で余次元二の曲線をブローアップし、
 一成分の無限族を作る。曲面の二列の既知の HMS と整数電荷の自己同値に関しては
-\cite{var,hkauto} と比較し、全空間の HMS・相対圏とは区別する。
+\cite{var,hkauto} と比較し、全空間の HMS・相対圏とは区別する。第\ref{subsec:one-special}節では境界の節点だけが
+平滑化される明示的な族を構成する。既知の曲面 HMS と \cite[Lemma 6.9]{ghkpositive} は
+アフィン化の比較の入力であり、特殊化の整数像・充填因子の格子の比較は直接計算する。
 三次元の実現定理、鉛筆の群の比較、逆方向の復元、埋め戻しの諸構成、交叉形式の比較の初出性は未確定である。
 三次元の既約因子の全分類、四次元の一般の SNC 因子の構造分類と三因子の相対 HMS は未解決である。
 本書はこれらの問題を含む研究草稿である。
@@ -740,9 +745,12 @@ $n$ & $k$ & 型 & 証明とミラーの範囲\\
 本文の「未確認」は既存の結果がないという主張を含まない。
 三次元では既約因子の場合、四次元では一般の SNC 因子の場合に、次数の上限を仮定せずに網羅できる表示が未解決である。
 三次元の既約因子の場合の一般ファイバーのミラーは命題\ref{prop:one-generic}により知られているが、
-全空間のミラーとは区別する。定理\ref{th:one-congruence}の指数を対象を指定した圏論的なモノドロミーで説明するのが次の課題である。
+全空間のミラーとは区別する。特に第\ref{subsec:one-specialization}節の固定格子と
+固定対象との差を出発点に、境界節点の平滑化に対応する具体的な Weinstein 付着を
+構成し、定理\ref{th:one-congruence}の指数を対象を指定した圏論的なモノドロミーで説明するのが次の課題である。
 
 \begin{thebibliography}{99}
+\bibitem{ghkpositive} M. Gross, P. Hacking, S. Keel, \emph{Mirror symmetry for log Calabi--Yau surfaces I}, \href{https://arxiv.org/abs/1106.4977}{arXiv:1106.4977}, Lemma 6.9 (\href{https://webspace.science.uu.nl/~looij101/GHK23.pdf}{PDF 版}).
 \bibitem{hkt3} B. Hassett, A. Kresch, Y. Tschinkel, \emph{On the moduli of degree 4 Del Pezzo surfaces}, \href{https://math.nyu.edu/~tschinke/papers/yuri/13noheighttwo/noheighttwo8.pdf}{§1, (1.1)--(1.2)}.
 \bibitem{fujino3} O. Fujino, \emph{On quasi-Albanese maps}, \href{https://arxiv.org/abs/2402.04595}{arXiv:2402.04595}, Theorems 1.2, 10.1.
 \bibitem{gross3} M. Gross, \emph{Examples of Special Lagrangian Fibrations}, \href{https://arxiv.org/abs/math/0012002}{arXiv:math/0012002}, §4.
