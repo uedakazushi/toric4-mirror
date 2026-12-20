@@ -41,7 +41,7 @@
 \setlength{\emergencystretch}{2em}
 \title{四次元 \texorpdfstring{$A$}{A} 型 Milnor ファイバーの部分充填と\\環状に並ぶ球面の高次積}
 \author{}
-\date{2026年12月20日\quad v0.2\quad 研究草稿}
+\date{2026年12月20日\quad v0.3\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -57,7 +57,9 @@
 穿孔側の wrapped 圏を同定する。可逆化の核の生成対象は全空間で五次元の球面対象となり、
 その捻りが一つの球面を残りの反復錐に移す。
 余芯と球面の間の射を保つ一次変形には非零曲率が必要であり、
-周回次数を保つ余芯の曲率付き変形の形式正規形を決定する。
+穿孔側で幾何的に決まる周回次数を保つ余芯の曲率付き変形の形式正規形を決定する。
+余芯と球面を含む相対圏が存在すれば、さらに球面をその圏内で
+余芯から作る Koszul 因子化と同定できる。
 \end{abstract}
 \tableofcontents
 
@@ -146,9 +148,12 @@ $5$-球面捻りを計算する。捻りは $t$ の可逆化後には恒等に�
 一方、余芯を含む相対圏には曲率が不可欠である。
 命題\ref{prop:ring-obstruction}では、一つの余芯の球面への射だけでも、
 曲率零の変形に対する一次障害が一周する積から従うことを示す。
-定理\ref{thm:ring-curved}では余芯の間の周回次数を保つ曲率付き変形を仮定し、
+命題\ref{prop:ring-geometric-winding}で穿孔側の余芯の矢の周回次数を幾何から決める。
+定理\ref{thm:ring-curved}ではこの次数を保つ曲率付き変形を仮定し、
 一次項が非零なら、形式的な基底変更と高次の同型により
 元の積と $t x^m$ の曲率に帰着する。多項式性には別の台の条件を与える。
+命題\ref{prop:ring-relative-identification}ではさらに混合射を仮定し、
+球面と Koszul 因子化の同型を $t$ 進で持ち上げる。
 この部分は幾何的な相対 wrapped 圏の存在を示すものではない。
 
 \subsection{先行研究と比較の範囲}

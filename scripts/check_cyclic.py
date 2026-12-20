@@ -1,4 +1,4 @@
-"""cyclic-filling v0.2, 2026-12-20. Finite checks only. Run with Python 3 + SymPy."""
+"""cyclic-filling v0.3, 2026-12-20. Finite checks only. Run with Python 3 + SymPy."""
 from itertools import product
 import sympy as s
 
@@ -116,3 +116,27 @@ def check_twists_and_cocores(m):
 for size in range(3, 11):
     check_twists_and_cocores(size)
 print("Twist pairings, lattice actions and bounded curved terms (m=3..10) OK")
+
+
+def check_winding_comparison(m):
+    # D and winding for u, v, z, plus the unit in the target.
+    for i in range(m):
+        j = (i+1) % m
+        d = 2 * int(i == m-1)
+        assert (1-d)*m + 2*(1+i-j) == m
+        assert (3+d)*m + 2*(-1+j-i) == 3*m
+        for power in range(7):
+            assert 2*(1+(m+1)*power-(m+1)*power+i-j) == d*m
+            assert 2*((m+1)*power-(m+1)*(power+1)+j-i) == (-2-d)*m
+    alphabet = {(1, 1), (3, -1), (4, 0)}
+    outputs = alphabet | {(0, 0)}
+    inputs = {(0, 0)}
+    for arity in range(1, 17):
+        inputs = {(a+c, b+d) for a, b in inputs for c, d in alphabet}
+        possible = {(a+1-arity, b) for a, b in inputs} & outputs
+        assert possible == (alphabet if arity == 1 else set())
+
+
+for size in range(3, 11):
+    check_winding_comparison(size)
+print("Winding degrees and zero-fibre comparison components (m=3..10, arity=1..16) OK")
