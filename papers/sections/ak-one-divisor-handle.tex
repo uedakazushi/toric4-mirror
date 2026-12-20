@@ -1,0 +1,525 @@
+% !TeX root = ../ak-logcy-monograph.tex
+\subsection{境界節点の平滑化と一つの余芯}
+\label{subsec:one-special-handle}
+前節の特殊化を wrapped 圏まで持ち上げる。
+ここでの平滑化は、Milnor ファイバーの内部の消滅球面による手術ではない。
+対数コンパクト化の境界で二本の曲線が一つに繋がる手術である。
+トーリック因子を平滑化した補空間については Acu, Capovilla--Searle, Gadbled,
+Marinkovi\'c, Murphy, Starkston, Wu \cite[Theorem 4.2, §4.5]{acug} が
+centeredness の条件の下で余接束へのハンドル付着を記述している。
+我々の模型では既に非トーリックなブローアップがあり、
+平滑化する二つの辺は負の自己交叉を持ち得る。
+ここでは射影族上で境界を台とする相対豊富因子を直接選び、
+その計量から得る多重劣調和函数を使って比較する。
+この方法は centeredness や大域的な almost toric fibration を仮定しない。
+
+\begin{theorem}[境界の節点一つにつき一つのハンドル]\label{th:boundary-node-handle}
+滑らかな射影曲面の族 $\mathcal Y\to\Delta$ と被約相対因子 $\mathcal D$ を考える。
+特殊ファイバーの境界は SNC で、有限個の節点の近傍のみで
+$uv=s$ と平滑化され、他の点では相対 SNC であるとする。
+さらに正の整数係数を持つ相対 Cartier 因子 $\mathcal A$ で
+$\operatorname{Supp}(\mathcal A)=\mathcal D$、$\mathcal A_0$ が豊富となるものがあるとする。
+（平滑化する節点の二枝の係数は等しい。）
+
+このとき十分小さい $s\ne0$ に対し、$\mathcal Y_s\setminus\mathcal D_s$ の標準の
+完備 Liouville 構造は、$\mathcal Y_0\setminus\mathcal D_0$ のコンパクトな
+Weinstein 核に平滑化する節点ごとに一つずつ指数二の Weinstein ハンドルを付けた
+領域の完備化と完全シンプレクティック同相である。
+埋め込みのホモロジー写像は、コンパクトなサイクルの通常の移送である。
+\end{theorem}
+
+\begin{proof}
+\paragraph{境界を測る函数}
+$\mathcal A$ の十分大きい正の倍数を取り、その直線束に各ファイバー上正曲率の
+Hermitian 計量を選ぶ。特殊ファイバーでの豊富性と射影族の滑らかさから、
+円板を縮めればそのような計量を滑らかに延ばせる。
+標準切断を $\sigma_s$ とし、$\phi_s=-\log\|\sigma_s\|^2$ と置く。
+これは補空間上の狭義 psh な exhaustion である。
+以下の計量の調整は狭義 psh 性を保ったまま行う。
+
+節点の近傍では $\sigma_s=(uv-s)^e$ と書ける局所枠を取る
+（$e>0$ は倍数を取った後の係数）。
+計量を選び直せば、小さい固定近傍において
+\begin{equation}\label{eq:node-potential}
+ \phi_s=c+|u|^2+|v|^2-e\log|uv-s|^2
+\end{equation}
+とできる。実際、特殊ファイバーで十分高い冪の直線束の切断は二次 jet を生成する。
+局所枠に関して一つの切断が二次まで $1$ となるよう選び、
+他の切断は節点で零となるよう基底を取る。一次 jet の二本を規格化し、
+それら以外の一次 jet を零にできる。
+これらから得る Fubini--Study 計量の局所ポテンシャルは
+$c+|u|^2+|v|^2+O((|u|+|v|)^3)$ となるようにできる。
+半径 $\epsilon$ の切断函数で誤差を消しても二階微分の差は $O(\epsilon)$
+なので正曲率を保つ。節点が複数なら近傍を互いに素に取る。
+計量を全族に延ばした上で、その小さい近傍で $s=0$ のポテンシャルに
+再び切断函数で一致させる。最後の変更の $C^2$ ノルムは $s\to0$ で零となる。
+こうして式\eqref{eq:node-potential}を全ての節点で得る。
+
+\paragraph{新しい臨界点}
+相対 SNC の部分で、境界座標 $w_i$ に関する $\partial\phi_s/\partial w_i$
+は $-e_i/w_i$ と一様有界な滑らかな項との和である。
+従ってそこでは境界に近づく臨界点が存在しない。
+節点モデルでは臨界点の条件が
+\[
+ \bar u=\frac{e v}{uv-s},\qquad
+ \bar v=\frac{e u}{uv-s}
+\]
+である。$s\ne0$ なら原点は臨界点である。
+原点以外の解では $|uv-s|=e$ となるが、近傍と $|s|$ を十分小さく取って
+これを排除できる。$s=0$ のとき原点は補空間に含まれず、
+同じ評価からこの近傍には臨界点がない。
+$s\ne0$ での原点における二次項は
+\[
+ |u|^2+|v|^2+2e\operatorname{Re}(uv/s)
+\]
+である。$|s|<e$ なら実 Hessian の符号は $(2,2)$ で、Morse 指数は二である。
+原点の臨界値は $c-2e\log|s|$ に発散する。
+
+\paragraph{全空間での分離}
+上の二種類の境界近傍以外は一様にコンパクトな領域に含まれる。
+特殊ファイバーではこの領域内で小さな摂動を加え、Morse exhaustion とする。
+この摂動を全族に延ばして円板を縮めると、有限個の内部臨界点は全て
+非退化のまま追跡できる。その他のコンパクト領域には新しい臨界点が生じない
+（勾配の一様な下界を使う）。
+それゆえ特殊ファイバーの全臨界値より十分大きい固定正則値 $R$ を取り、
+小さい $s$ では $\phi_s\le R$ の領域が滑らかな固有の Stein 領域の族となる。
+固有性は、$\|\sigma_s\|^2\ge \exp(-R)$ が射影全空間での閉条件であり、
+全相対境界から離れていることから従う。
+この族の Stein/Weinstein 変形で特殊ファイバーの核を移す。
+
+$R$ より上には節点ごとの指数二の臨界点以外存在しない。
+必要なら節点近くで異なる小さい定数を加えて臨界値を分離する。
+それらを全て越える正則 level までを Weinstein cobordism とすれば、
+相対 Morse 分解は主張通りになる。
+$R$ 以下の核の移送は円板上でのコンパクト領域の滑らかな移送なので
+ホモロジー写像についても主張が従う。
+
+\paragraph{標準構造との比較}
+この操作で用いたのは正曲率計量の対数ポテンシャルから得た完備化である。
+これは同じアファイン曲面の標準完備化である。
+具体的には各ファイバーで同じ豊富束の冪を用いて射影埋め込みし、
+境界切断の冪を一つの座標に選べば、Fubini--Study ポテンシャルは
+アファイン埋め込みの距離平方の $\log(1+\cdot)$ を取ったものになる。
+二つの正曲率計量の対数を線形補間する道は正曲率を保ち、
+固定 SNC 境界近くの評価（$-e_i/w_i$ と有界項）で共通の臨界点の上界を持つ。
+距離平方とその単調対数との比較では臨界点も正則 level 集合も同じである。
+従って有限型 Stein 変形により同じ完備化を得る
+（標準構造の一意性は \cite[§1]{var} も参照）。
+\end{proof}
+
+\begin{proposition}[三次元の鉛筆への適用]\label{prop:one-handle}
+命題\ref{prop:one-special-family}の射影族は定理\ref{th:boundary-node-handle}の
+相対豊富性の条件を満たす。従って、特殊ファイバー $S^\star$ の核に
+一つの Weinstein 二ハンドルを付着すると近傍の $S_{s-s_0}$ になる。
+\end{proposition}
+\begin{proof}
+特殊境界の順序を $x=0,E_0,u=0,x=\infty,u=\infty$ とする。
+$\mathcal A_0$ の係数をこの順に
+\[
+ \left(1,\ 1,\ p+1,\ (m+1)(p+1)+1,\ n+1\right)
+\]
+と取る。最初の二辺は $x=0$ の全引き戻し（第二段のブローアップの
+例外曲線を含まない狭義変換）の特殊ファイバーなので、係数が同じなら全族に
+Cartier 因子として持ち上がる。他の辺も全族上にある。
+定理\ref{th:one-special}の交叉行列により、$\mathcal A_0$ と
+最初の三辺との交叉数は順に $1,1,2$ となり、最後の二辺との交叉も正である。
+他の任意の完備既約曲線は境界と会う（$S^\star$ はアファインである）ので
+$\mathcal A_0$ と正に交叉する。$\mathcal A_0^2>0$ も明らかである。
+Nakai--Moishezon 判定で豊富であり、所要の相対因子を得る。
+\end{proof}
+
+\paragraph{付着円を局所座標で指定する}
+$s=\rho e^{\mathrm i\varphi}$、$\rho>0$ とする。
+式\eqref{eq:node-potential}の臨界点の負方向を張る実円板と、正方向を張る実円板は
+それぞれ
+\begin{equation}\label{eq:node-disks}
+ \mathsf D_-=\{v=-e^{\mathrm i\varphi}\bar u\},\qquad
+ \mathsf D_+=\{v=e^{\mathrm i\varphi}\bar u,\ |u|^2<\rho\}
+\end{equation}
+である。これらの円板は式\eqref{eq:node-potential}の反正則 involution の固定部分であるか、
+または直接 $\lambda_s=-d^c\phi_s$ の制限を計算すれば、$\lambda_s$ が零の
+完全 Lagrange 円板であることが分かる（ここで $d^c=d\circ J$）。
+$\mathsf D_-$ 上で $|u|=r$ とすると
+$\phi_s=c+2r^2-2e\log(r^2+\rho)$ であり、十分小さい範囲で $r$ の増加と共に減少する。
+$\mathsf D_+$ の同じ函数は $c+2r^2-2e\log(\rho-r^2)$ であり、
+臨界点から上の全 level を $\sqrt{\rho}$ へ向けて横切る。
+Liouville ベクトル場は勾配だから前者は核、後者は余芯である。
+$R$ を十分大きく取れば核の付着円全体がこの局所模型の内部に入り、
+\[
+ |u|=|v|=r_\rho,\qquad uv=-r_\rho^2 e^{\mathrm i\varphi}
+\]
+となる。ここで $r_\rho>0$ は $\phi_s=R$ から一意に決まる。
+原始形式が零なのでこの円はまさに接触 level 上の Legendrian である。
+
+特殊ファイバーの level 上には、$|u|=|v|$ のトーラスがある。
+上の円の $s\to0$ での付着円は $(\arg u,\arg v)$ の座標で傾き $(1,-1)$ を持つ。
+$\varphi$ を一周させるとこの円はそのトーラスをちょうど一度掃く。
+元のトーラス座標では $uv=B(x)$ なので $x$ の位相の巻き数は零であり、
+$u$ 方向の原始円 $(0,1)$ を代表する付着である（曲面全体の基本群は既に自明である）。
+この指定は大域的なトーラスへの conormal link の図を仮定しない。
+また局所での対数体積形式は
+\[
+ \frac{dx}{x}\wedge\frac{du}{u}
+ =\frac{C(x)}{B'(x)}\,\frac{dv\wedge du}{uv-s}.
+\]
+円板上で分子と分母の $e^{\mathrm i\varphi}$ が相殺される。
+係数 $C/B'$ は節点近傍で正則な単元だから位相は一周しても持ち上がり、
+この二円板に周回と両立する整数 grading を選べる。
+grade の一様なシフトは自由である。
+
+\begin{theorem}[特殊化は一余芯による局所化]\label{th:one-handle-localization}
+$\mathcal C_s=\operatorname{Perf}\mathcal W(S_{s-s_0})$、
+$\mathcal C^\star=\operatorname{Perf}\mathcal W(S^\star)$ とし、
+$\mathsf K_s$ を命題\ref{prop:one-handle}の新しい余芯とする。
+$\mathsf K_s$ は非零の対象であって、整数次数付きの Viterbo 制限（GPS の定義）により
+\[
+ \left(\mathcal C_s/\operatorname{thick}(\mathsf K_s)\right)^\pi
+ \ \simeq\ \mathcal C^\star
+\]
+となる。$\pi$ は冪等完備化を表す。
+任意のコンパクトな二サイクル $v$ と余芯との整数交叉は
+\[
+ v\cdot[\mathsf K_s]=\pm\lambda(\bar v)
+\]
+である。ここで $\lambda$ は定理\ref{th:one-specialization}の準同型、
+$\bar v$ は根基を除いた格子への像である。符号は余芯の向きによる。
+\end{theorem}
+\begin{proof}
+定理\ref{th:boundary-node-handle}の構成は内側の Weinstein 核と
+外側の Weinstein cobordism を同時に与える。
+Ganatra--Pardon--Shende \cite[§11.1, Proposition 11.2]{gps}
+を適用すると、その制限は追加された臨界ハンドルの余芯による
+twisted complex 圏の商であり、完全包を取れば上の式になる。
+これは任意の完全埋め込みに対する制限の主張ではなく、
+ここで構成した Weinstein subdomain と Weinstein cobordism を入力とする。
+
+相対 Morse 鎖複体より $H_2(W_s,W^\star)=\mathbb Z$ で、余芯との交叉が
+この群への写像を与える。定理\ref{th:one-specialization}の
+原始部分格子の計算と合わせると、その写像は符号を除き $\lambda$ である。
+特にこの商は階数一の \emph{相対ホモロジー}に対応するが、
+余芯の自己射代数を $\mathbb C$ と同定することは意味しない。
+
+余芯が零なら制限は同値となる。しかし二つの曲面の明示的ミラーの
+アフィン化には異なる Du Val 型の集合が現れる。
+一般ファイバーは長さ $m,q-1$ の鎖、特殊ファイバーは
+$\max(m-1,0),n-1,p-1$ の鎖に対応する（定理\ref{th:one-special-mirror}の証明）。
+特に前者の特異点の Milnor 数の総和は後者より
+$m=0$ では一つ、$m\ge1$ では二つ大きい。
+従って $HH^0$ が異なり dg 森田同値ではない。これで $\mathsf K_s\ne0$ が従う。
+\end{proof}
+
+\begin{remark}
+GPS の全圏の制限の定義は stop と安定化を用いる。
+ここでは命題11.2を使ったので、Abouzaid--Seidel のもともとの
+制限関手と全対象上で同じ模型であるという比較は不要である。
+特別な意味の相対 Fukaya 圏の変形パラメータの構成もここからはまだ従わない。
+\end{remark}
+
+\subsection{余芯の周回と固定対象の圏論的な障害}
+\label{subsec:one-handle-monodromy}
+\begin{proposition}[周回不変な非零の余芯]\label{prop:one-handle-fixed}
+上記の節点を回る完備 Liouville 構造のモノドロミーを、整数次数付きの
+自己同値 $T$ として取ることができる。この自己同値は
+上の余芯をシフトなしに保ち、Viterbo 制限 $r$ と
+$r\circ T\simeq r$ を満たす。
+従ってこの制限で固定対象の全圏を特殊ファイバーの圏と同一視することはできない。
+実際 $\mathsf K_s\simeq T(\mathsf K_s)$ だが $r(\mathsf K_s)=0$ である。
+\end{proposition}
+\begin{proof}
+固定した小さい $\rho$ に対し $s=\rho e^{\mathrm i\varphi}$ の円周上で
+全新臨界値より上の共通正則値 $R_+$ を取る。
+コンパクトな上の level 領域は円周上で滑らかな Liouville 領域の族である。
+節点の近傍では $(u,v)\mapsto (u,e^{\mathrm i\varphi}v)$ が
+式\eqref{eq:node-potential}の正確な局所同型で、
+切り取った余芯とその円筒延長を円周上で明示的に運ぶ。
+一周後はこの局所同型は恒等である。
+一方、特殊ファイバーの十分大きい核の少し内側に取った正則 level 領域は
+円板全体で移送できる。命題\ref{prop:one-special-core}の Moser 議論を
+円板上で中心から各点へ向けて適用すれば、完全シンプレクティックな
+埋め込みの族を得る。この核は余芯の近傍と互いに素であり、
+少し大きい正則 level 上までこの移送を取っておける。
+
+これら二つの局所移送を保ったまま全体を移送できる。
+具体的には円周を区間に切り、滑らかなファイバー微分同相の族を
+二つの局所同型の近傍で指定して、残りの部分は境界に接する水平ベクトル場を
+分割の一で延ばして作る。
+選んだ内側核上の原始形式の差は完全なので、その完全項を切断して
+大きな領域の原始形式を完全項だけ調整してよい。
+境界付近の自明化を各 Liouville 流で延長して、
+完備化の円筒上では原始形式を $\ell\alpha_\varphi$ の形に引き戻す。
+Moser 場を $\iota_Z d\lambda_\varphi=-\dot\lambda_\varphi$ として取ると
+指定した近傍では零であり、円筒の端では放射方向に高々一次増大で、
+有限時間について完備である（円筒上では $Z$ は動径拡大と可換である）。
+Cartan の公式で原始形式との差は完全になり、円筒での完全項は定数に取れる。
+これで全体の完全移送が作れる。
+終点で内側核は点ごとに固定され、余芯は円筒の端も含めて保存される。
+grading は全族の体積形式を使い、式\eqref{eq:node-disks}の位相計算から
+余芯上で一周後のシフトは零である。円板上で運ぶ内側核上も同様である。
+この構成は円周上の滑らかな対の族の幾何学的モノドロミーを与える
+（水平場や相対 Moser の選択は同位までの曖昧さを持つ）。
+
+内側核は特殊ファイバーの全臨界点を含むよう取ったので、その完備化は
+$S^\star$ と同じである。上の移送で恒等となるこの核への制限を取れば、
+GPS の制限の構成は包含と完全同型に関して自然なので $r\circ T\simeq r$ を得る。
+この核と定理\ref{th:one-handle-localization}の核の間は臨界点のない
+Weinstein cobordism であり、制限の核は同じ一余芯の生成する圏である。
+\end{proof}
+
+この意味で、定理\ref{th:one-specialization}の整数固定格子の等式を
+$\mathcal W(S^\star)\simeq\mathcal W(S_s)^T$ という等式に直すことはできない。
+ここで述べた障害は、指定した制限を使って固定対象から特殊ファイバーへ
+忠実な比較を行うことへの障害である。任意の抽象的圏同値の不存在や、
+ホモトピー固定点圏の全構造を主張しているのではない。
+
+\paragraph{ミラー側に残る問題}
+前の曲面 HMS と合わせると、一般ミラーを $V_s$、特殊ミラーを $V^\star$ として
+幾何的に指定された余芯の像 $\mathcal E_s$ による
+$\operatorname{Perf}(V_s)/\operatorname{thick}(\mathcal E_s)$ の冪等完備化が
+$\operatorname{Perf}(V^\star)$ であることが従う。
+この局所化は幾何的なハンドルから得られたものであって、
+二つのミラーの間の開埋め込みを仮定した結果ではない。
+$\mathcal E_s$ を具体的な複体として同定すること、
+その自己射代数と制限前後の完全生成系を求めること、
+周回の自己同値を直線束のテンソル積またはその修正として記述することが次の問題である。
+特にコンパクトな対象と余芯との Euler 射影は上の $\lambda$ を与えるため、
+任意の B 側の候補はこの整数制約を満たさなければならない。
+
+\subsection{B 側でも一本のアフィン直線を取り除けばよい}
+\label{subsec:one-handle-open}
+前の商と同じ始域・終域を持つ代数幾何的な局所化を実際に構成する。
+この節は曲面の代数幾何だけで証明でき、シンプレクティック側の
+余芯の像を予め指定しない。
+
+\begin{theorem}[一本の曲線の除去による三列のミラー]\label{th:one-handle-open}
+一般ファイバーの曲面ミラー $V_s$ のトーリック模型で、
+トーラス座標を $(x,u)$ とし、$u=0$ の $x=-1$ で $a=m+1$ 回、
+$x=0$ の $u=-1$ で $q=n+p$ 回の逐次ブローアップを行ったとする。
+$Z\subset V_s$ をトーラス上の曲線
+\begin{equation}\label{eq:mirror-cut-curve}
+ x+(1+u)^p=0
+\end{equation}
+の閉包とする。すると $Z\simeq\mathbb A^1_u$ は滑らかな閉曲線であり、
+\[
+ V_s\setminus Z\simeq V^\star.
+\]
+特殊ミラーの三列のトーラス座標を $(X,U)$ とすると、その同型は
+共通の稠密開集合で
+\begin{equation}\label{eq:mirror-cut-map}
+ x_1=\frac{x}{(1+u)^p},\qquad
+ U=\frac{u}{1+x_1},\qquad
+ X=\frac{(1+U)^n}{x_1}
+\end{equation}
+と書ける。逆変換は $x_1=(1+U)^n/X,\ u=U(1+x_1),\ x=x_1(1+u)^p$ である。
+\end{theorem}
+
+\begin{proof}
+\paragraph{点を重ねるブローアップの局所表示}
+一つの射線を、座標 $(z,t)\in\mathbb A^1\times\C^*$ の
+$z=0$ として表示する。$t=-1$ における $k$ 回の逐次ブローアップは
+$h=1+t$ と書けば、元の境界の狭義変換を除いた部分を
+トーラスと $k$ 個のチャート
+\begin{equation}\label{eq:row-charts}
+ z=\xi_i^i\eta_i^{i-1},\qquad h=\xi_i\eta_i,
+ \qquad 1\le i\le k,\quad \xi_i\eta_i\ne1
+\end{equation}
+で覆う。$i=1$ が最初の $z$ チャートであり、
+次々に残りの $h$ チャートで境界の狭義変換と最後の例外曲線との交点を
+ブローアップすればこの式を帰納的に得る。
+隣接するチャートでは $\eta_i\ne0$ または $\xi_{i+1}\ne0$
+の部分で $\xi_{i+1}=\eta_i^{-1},\ \eta_{i+1}=\xi_i\eta_i^2$ により座標を貼り合わせる。
+$k=0$ はトーラスだけを残す意味である。
+
+この表示から、$0\le b\le k$ のとき
+$z'=z/h^b$ を使えば、同じ空間は
+射線 $z'=0$ の $k-b$ 回のブローアップ、
+射線 $z'=\infty$ の $b$ 回のブローアップの模型となる。
+実際 $i\ge b+1$ では指数が $i-b,i-b-1$ となり、
+$i\le b$ では $1/z'=\xi_i^{b-i}\eta_i^{b-i+1}$ なので、
+$i'=b-i+1$ として $\xi,\eta$ を交換すると式\eqref{eq:row-charts}になる。
+$h=0$ のうち新しいトーラスに属する点（中間の例外曲線の開部分）も
+$i=b,b+1$ のチャートで覆われる。
+この変換は部分的な elementary transformation である。
+特に $b=k$ なら同じ模型を反対向きの法円で表している。
+
+\paragraph{二列を分割する}
+最初に $x_1=x/(1+u)^p$ を使う。$x=0$ 上の $q$ 回の模型は
+$x_1=0$ の $n$ 回と $x_1=\infty$ の $p$ 回に分かれる。
+$u=0$ の列の近傍では $1+u$ は単元で、元の $x=-1$ の中心は $x_1=-1$
+になり、逐次中心も順に同型である。
+この時点で三列は $(x_1=0,u=0,x_1=\infty)$ という通常の正方形の三辺に載る。
+曲線 $Z$ は $x_1=-1$ の垂直曲線の狭義変換である。
+$u\in\C^*$ では新しいトーラス上にあり、$u=0$ では最初の
+$u=0$ のブローアップの $u$ チャートに端点が一つある。
+それ以外の端は存在しない。具体的に、この曲線全体は
+\[
+ W=\operatorname{Spec}\C[u,\eta,(1-u\eta)^{-1}],
+ \qquad x_1=u\eta-1
+\]
+という開チャートに含まれ、そこで $Z$ は $\eta=0$ である。
+後の同じ列のブローアップの中心はこのチャートには含まれない。
+他の二列は $x_1=0,\infty$ にあるので $Z$ と交わらない。
+$Z$ は射影閉包の狭義変換を内部に制限したものであり、閉曲線である。
+
+\paragraph{一本の曲線を除く}
+今度は $h=1+x_1,\ z=u,\ U=z/h$ と書く。$Z$ は式\eqref{eq:row-charts}の
+最初のチャートの $\eta_1=0$ であり、この曲線だけを除く。
+すると最初のチャートの残りは $U=1/\eta_1\ne0$、$x_1\ne0$ のトーラスに入る。
+$i\ge2$ のチャートでは $U=\xi_i^{i-1}\eta_i^{i-2}$ だから、
+残る $m=a-1$ 回は $U=0$、$x_1=-1$ の新しい列となる。
+これは前の部分変換で現れる反対側の一回のブローアップの
+非コンパクトな最後の曲線だけを除くことに相当する。
+
+$x_1=0$ の近傍では $1+x_1$ は単元で、$n$ 個の中心は $U=-1$ の逐次中心のままである。
+$x_1=\infty$ の近傍では $z'=1/x_1$ と書けば
+$U/z'=u/(1+z')$ である。従ってこの列は
+法円 $(-1,1)$ の射線上の $x_1U=-1$ の点の $p$ 回のブローアップとなる。
+
+\paragraph{三列の向きを揃える}
+最後に $Y=x_1/(1+U)^n$ を取る。
+$x_1=0$ 上の $n$ 回の列を全て反対側に移す変換である。
+他の二列では $U=0$ なので $1+U$ は単元であり、
+中心の座標も変えない。$X=1/Y$ と反転させると、
+最終的な射線と中心は
+\[
+ \begin{array}{c|c|c}
+ \text{射線}&\text{回数}&\text{中心の境界座標}\\\hline
+ (0,1)&m& X=-1\\
+ (1,0)&n& U=-1\\
+ (1,1)&p& U/X=-1
+ \end{array}
+\]
+となる。第三列では実際に
+$U/X=x_1U/(1+U)^n$ であり前の境界上の値は $-1$。
+これは定理\ref{th:one-special-mirror}の五射線模型である。
+射線の開軌道の近傍とトーラスの表示が内部全体を覆っており、
+トーリックな角は全て境界から除かれる。
+これらの表示は稠密トーラスの共通部分で貼り合うので、
+単なる双有理写像ではなく、主張の開曲面の同型を与える。
+\end{proof}
+
+\begin{center}
+\begin{tabular}{c|ccc}
+ & $m+1$ または $m$ の列 & $n$ の列 & $p$ の列\\\hline
+ $x_1=x/(1+u)^p$ & $(0,1)$ & $(1,0)$ & $(-1,0)$\\
+ $U=u/(1+x_1)$, $Z$ を除く & $(0,1)$ & $(1,0)$ & $(-1,1)$\\
+ $X=(1+U)^n/x_1$ & $(0,1)$ & $(1,0)$ & $(1,1)$
+\end{tabular}
+\end{center}
+最初の行だけは第一列が $m+1$ 回である。三行目の第一列が $m=0$ の場合は
+対応する射線に非トーリックなブローアップを行わない。
+
+
+\begin{proposition}[一回の境界ブローアップによる逆操作]\label{prop:one-handle-extra-ray}
+一般ミラー $V_s$ 自身は、定理\ref{th:one-handle-open}の最後の三列に加え、
+原始射線 $(-n,-1)$ の開軌道上の標準点 $-1$ で一回ブローアップした
+四列の模型を持つ。$Z$ はこの最後の例外曲線の境界を除いた部分である。
+\end{proposition}
+\begin{proof}
+上の変換で $Z$ を除かずに残す。$U=u/(1+x_1)$ によって
+反対側 $U=\infty$ の一回のブローアップとして $Z$ を表せる。
+実際 $w=1/U=\eta$、$x_1=uw-1$ である。
+最後の変換では
+\[
+ X=\frac{(1+w)^n}{x_1 w^n},\qquad
+ \frac{X}{U^n}=\frac{(1+w)^n}{x_1}.
+\]
+$Z$ 上では $w=0$ で、境界座標 $t=X/U^n$ は $-1$ になる。
+また $(t+1)/w$ は $w=0$ で $-(n+u)$ となる。
+より正確には $x_1=(1+w)^n/t$ を使って
+$u=((1+w)^n/t+1)/w$ と逆変換でき、$t+1$ を $w$ で割った
+ブローアップのチャートで正則である。
+この開チャートは射線 $(-n,-1)$ の一回の非トーリックな
+ブローアップの例外曲線全体の近傍を与える。
+他の三列と新しいトーラスは前の証明のままである。
+必要なら新しい原始射線を含む滑らかな完備扇を取り、
+他の射線の非トーリックなブローアップの回数を零とすればよい。
+\end{proof}
+
+\begin{theorem}[代数側の局所化・その核・自己同値]\label{th:one-handle-B}
+$L=\mathcal O_{V_s}(Z)$ とする。定理\ref{th:one-handle-open}の同型は
+完全圏の局所化
+\[
+  \left(\operatorname{Perf}(V_s)/
+          \operatorname{thick}(\mathcal O_Z)\right)^\pi
+       \simeq \operatorname{Perf}(V^\star)
+\]
+を与える。また
+\[
+ \operatorname{RHom}_{V_s}(\mathcal O_Z,\mathcal O_Z)
+ \simeq \C[u]\otimes\bigwedge(\epsilon),
+ \qquad |\epsilon|=1,\qquad d\epsilon=0
+\]
+が dg 代数として成り立つ。従って局所化の核は
+この明示的な dg 代数の完全圏である。
+
+テンソル自己同値 $-\otimes L$ は局所化の後で恒等となり、
+$\mathcal O_Z$ およびそれが生成する核上でも恒等と自然同型である。
+コンパクト台の整数電荷に対する作用は、定理\ref{th:one-specialization}の
+$\lambda$ の平行移動と、二つの根格子の向きの選択による符号まで一致する。
+\end{theorem}
+
+\begin{proof}
+開埋め込みによる完全圏の局所化定理
+\cite[§5.1, Propositions 5.2.2--5.2.4]{ttloc} を適用する。
+その核は $Z$ に台を持つ完全複体からなる。
+滑らかな曲面なので複体をコホモロジー層で切断し、
+支持のイデアルの冪で層を濾過すれば $Z$ 上の coherent 層の押し出しで生成される。
+$Z\simeq\mathbb A^1$ の coherent 層は有限長の自由分解を持つから
+$\mathcal O_Z$ がここを生成する。
+
+自己射の dg 代数は前の証明中の開チャート
+$W=\operatorname{Spec}A$、$A=\C[u,\eta,(1-u\eta)^{-1}]$ の上で計算できる。
+局所 $\operatorname{Ext}$ 層の台は $Z$ 内にあり、開近傍への制限で変わらないので、
+大域 $\operatorname{Ext}$ に対しても制限が同型を誘導する。
+$W$ 上では $\mathcal O_Z$ は二項の Koszul 複体
+$K=[A\xrightarrow{\eta}A]$（次数 $-1,0$）で表示される。
+$\C[u]$ を $K$ の両項の乗法として、$\epsilon$ を次数 $-1$ から $0$ への
+係数 $1$ の写像として取ると、$\C[u]\otimes\bigwedge\epsilon$ から
+$\operatorname{End}^\bullet_A(K)$ への dg 代数準同型が得られる。
+二項の分解からコホモロジーは次数零と一にそれぞれ $A/(\eta)=\C[u]$ で、
+その生成元はちょうど上の二種類の写像である。従って擬同型である。
+
+$L$ の標準切断は $V_s\setminus Z$ で可逆であり、
+$Z$ の近傍 $W$ でも $\eta=0$ が主因子なので $L$ を自明化できる。
+これで自己同値の二つの恒等性が従う（$Z$ に台を持つ全対象は $W$ への
+制限で完全忠実である）。
+
+最後に一般ミラーの $u=0$ の列の完備曲線を $C_i^{(1)}$ ($1\le i<a$)、
+$x=0$ の列を $C_j^{(2)}$ ($1\le j<q$) と番号付けする。
+$i$ 番目とは、$i$ 番目の例外曲線の狭義変換を意味する。
+上のチャートから $Z$ は第一列の最初の曲線（$a=1$ なら非コンパクト）と
+第二列の $p$ 番目の曲線を各一度横断し、他の完備曲線と交わらない。
+従って
+\[
+  \deg_{C_i^{(1)}}L=\delta_{i1},\qquad
+  \deg_{C_j^{(2)}}L=\delta_{jp}.
+\]
+二列の $(-2)$ 根を隣接点の差で表し、第一列の原点へ向かう点を最初、
+第二列の原点へ向かう $p$ 点を最初の $p$ 点とする。
+第二列全体の向きを逆に選べば、これらの多次数は
+命題\ref{prop:one-BC}の電荷表示で $\lambda=\alpha_0-\sum_{J}\gamma_h$ を与える。
+テンソル積による Euler 数の変化はこの多次数の線形和である。
+また $\chi(\mathcal O_Z,\mathcal O_{C_i}(-1))=-Z\cdot C_i$ なので、
+余芯との Euler 交叉に対する必要条件も満たす。
+\end{proof}
+
+\begin{remark}[何が未だ HMS の問題か]\label{rem:one-handle-HMS}
+定理\ref{th:one-handle-localization}と定理\ref{th:one-handle-B}によって
+両辺で一生成対象による局所化が得られた。次の関手の比較が具体的な問題となる。
+\[
+ \begin{array}{ccc}
+ \operatorname{Perf}\mathcal W(S_{s-s_0}) &\xrightarrow{\ r\ }&
+ \operatorname{Perf}\mathcal W(S^\star)\\
+ \downarrow\scriptstyle{\mathrm{HMS}} && \downarrow\scriptstyle{\mathrm{HMS}}\\
+ \operatorname{Perf}(V_s)&\xrightarrow{\ j^*\ }&
+ \operatorname{Perf}(V_s\setminus Z).
+ \end{array}
+\]
+この図の縦の同値と横の局所化はそれぞれ得られているが、
+\emph{図の可換性はまだ証明していない}。
+特に $\mathsf K_s$ のミラーが $\mathcal O_Z$ であること、
+実際の周回 $T$ が $-\otimes L$ に対応することは別の比較を要する。
+電荷と局所化後の圏だけが同じことからこれらは従わない。
+左下の具体的な余芯候補 $\mathcal O_Z$ とその全自己射代数を得たことは、
+この比較を幾何的生成対象から点検するための手掛かりである。
+\end{remark}

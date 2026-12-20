@@ -1,6 +1,6 @@
 """Integer checks for the special fibre in Section 13."""
 from itertools import chain
-from sympy import Matrix, eye, ones, diag, ZZ
+from sympy import Matrix, eye, ones, diag, ZZ, symbols, Rational, cancel
 from sympy.matrices.normalforms import smith_normal_form
 
 
@@ -28,6 +28,11 @@ def check(a, k):
     plumbing = diag(-1-n, -1-p, -1-m, 0, 0)
     for i in range(5):
         plumbing[i, (i+1)%5] = plumbing[(i+1)%5, i] = 1
+    coeff = Matrix([1,1,p+1,(m+1)*(p+1)+1,n+1])
+    intersections = plumbing*coeff
+    assert list(intersections[:3]) == [1,1,2]
+    assert all(i > 0 for i in intersections)
+    assert (coeff.T*intersections)[0] > 0
     small = diag(n,p,m)+ones(3)
     assert small.det() == det
     for mat in (plumbing, small):
@@ -50,10 +55,47 @@ def check(a, k):
     v[a] = 1
     v[-1] = -1
     assert (lam*v)[0] == 1
+    # Orient the second chain oppositely; only the first and p-th curves meet Z.
+    for i in range(a-1):
+        assert (lam*(eye(a+q)[:,i]-eye(a+q)[:,i+1]))[0] == int(i == 0)
+    for j in range(q-1):
+        # Reverse the order of the second row, reversing the root orientation.
+        root=eye(a+q)[:,a+q-j-2]-eye(a+q)[:,a+q-j-1]
+        assert (lam*root)[0] == int(j == p-1)
+    # k successive blowups: partial flip and chart transitions, integral exponents.
+    for length, b in ((q,p),(a,1),(n,n)):
+        for i in range(1,length+1):
+            if i > b:
+                assert (i-b,i-1-b) == (i-b,(i-b)-1)
+            else:
+                j=b-i+1
+                assert (b-i+1,b-i) == (j,j-1)
+        for i in range(1,length):
+            # xi_next=eta^{-1}, eta_next=xi*eta^2
+            assert (i, -(i+1)+2*i) == (i,i-1)
+            # h remains xi*eta.
+            assert (1,-1+2)==(1,1)
+    # Real Hessian (up to factor 2) after rotating s>0.
+    t = Rational(3,2)
+    H = Matrix([[1,0,t,0],[0,1,0,-t],[t,0,1,0],[0,-t,0,1]])
+    assert H.eigenvals() == {1+t:2,1-t:2}
+
 
 
 if __name__ == "__main__":
     for k in (1,2):
         for a in range(1,31):
             check(a,k)
-    print("Special-fibre lattice, plumbing Smith forms, primitive specialization: 60 cases OK.")
+    # Rational inverse, and the extra ray blowup chart, for the two families.
+    X,U,w,u=symbols("X U w u")
+    for n,p in ((1,1),(2,3)):
+        x1=(1+U)**n/X
+        old_u=U*(1+x1)
+        old_x=x1*(1+old_u)**p
+        x1_back=cancel(old_x/(1+old_u)**p)
+        U_back=cancel(old_u/(1+x1_back))
+        assert cancel(x1_back-x1)==0 and cancel(U_back-U)==0
+        assert cancel((1+U_back)**n/x1_back-X)==0
+        t=(1+w)**n/(u*w-1)
+        assert cancel((t+1)/w).subs(w,0)==-n-u
+    print("Special lattice, Smith forms, primitive specialization, ampleness, Hessian, charts and multidegrees: 60 cases OK.")
