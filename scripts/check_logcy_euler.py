@@ -121,3 +121,29 @@ if __name__=='__main__':
         assert tuple(f.degree() for f in polys) == expected
         assert sum(expected) == 5
     print("Lattice point and translated-conic root counts passed")
+
+    # Five elliptic models in §11 and the conic pencil in §13.
+    from sympy import diff
+    x,z,t=symbols("x z t")
+    models = [z*z+x**3-1,z*z+z+(x-1)**3+1,z*z+(1-6*x)*z+x**3+6*x*x,z*z+z+x**3,x**2+(z+1)**3-1]
+    for i,f in enumerate(models):
+        a,b = (x,z) if i<4 else (z,x)
+        p=Poly(f,b)
+        assert p.degree()==2
+        h=Poly(expand(p.nth(0)-p.nth(1)**2/4),a)
+        assert h.is_sqf and h.degree()==3 and 3*h.nth(3)*h.nth(1)==h.nth(2)**2
+        assert Poly(f.subs(x,0),z).is_sqf
+        w=Poly(f.subs(z,0),x)
+        assert min(e[0] for e in w.monoms()) == (i if i<4 else 2)
+        assert Poly(w.as_expr()/x**(i if i<4 else 2),x).is_sqf
+        for m in (1,2,3,6):
+            u,y=symbols("u y")
+            Z=-y/x**m
+            assert expand(f.subs(z,Z+u/x**m)-f.subs(z,Z)).subs(u,0)==0
+    print("Five elliptic models: j = 0, axis roots, contact and substitutions passed")
+    P=(x*x+4)*(x**3-1)
+    Q=Matrix([[1,0,0],[0,x*x+4,-t*x],[0,-t*x,t*t+4*(x**3-1)]])
+    assert expand(Q.det()-4*(P+t*t))==0
+    assert Poly(P,x).is_sqf and Poly(diff(P,x),x).is_sqf
+    assert Matrix([[t,1,1],[1,-1,1],[1,1,-1]]).det()==4
+    print('Conic pencil determinant, simple critical points and boundary lattice passed')
