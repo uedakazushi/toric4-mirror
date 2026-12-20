@@ -1,8 +1,25 @@
 # 四次元ミラーの研究ノート
 
-2026年12月20日 / 主稿・研究ノート v0.19 / 別稿 v0.6
+2026年12月21日 / 主稿 v0.19 / 研究ノート v0.20 / 別稿 v0.6 / モノグラフ v0.2
 
 現在の主目標は一因子の相対 wrapped 圏の懸垂。幾何的な共通の brane の問題と、内端が因子に向かう余芯を含む形式変形を区別する。六射線では [五切断の解析的比較](notes/wrapped.md) を参照。主稿の定理17.4と系17.5に五切断での証明と係数の変形がある。
+
+## log CY 開部分の分類と相対構造
+
+[モノグラフ](papers/ak-logcy-monograph.tex) を正本とする。最小次数の一般位置に留まらない絶対分類は少なくとも三つの組 (n,k) で無限型。三次元 A₁ の族は uv=1−tw で t=0, w=t^N を除き q=t(w−t^N) として有限被覆化する。四次元では uv=tw−h(r) から r=0,t=a(r),w=0 を除き、p=t−a(r), s=w として F=(p+a)s−h。Newton 非退化、コンパクト化のブローアップ、判別 locus の Euler 数の証明は第7節。新系列の全除去成分は polar。三次元 A₂ の同型なグラフのシフトでは高次数の face が平方になり、SNC だけでは log CY 性を結論できない。
+
+四次元の Newton pyramid は格子距離1の頂点と幅 d,N の台形からなる。SYZ 候補は A¹×Y_{d,N} から x w₃=1 を除くもの。HMS、分割依存性、Liouville 構造の照合が必要。q=ps とおくと uv−a(r)s+h(r) の非零 locus となるので、三次元円錐曲線束からの相対操作の試験例として扱う。六射線は極の位数が (0,1,1)、Euler 数が 5 で d=3,N=2 の例に一致するが、相対対は異なる。絶対型の同定・区別は未解決。
+
+### 分類と既存結果の点検事項
+
+- 曲面：X = Bl_{k+1} P²（中心はアファイン直線上）、B∞ は無限遠直線 + 中心を含む直線の狭義変換。K_X+B∞=-H。任意の log CY compactification の体積形式の全 divisorial valuation の位数≥−1 を使う。`D` に極が必要。共通解消の極グラフは cycle / elliptic、非極成分は付着木。E=q^{-1}(B∞) の連結性、少なくとも一つの極を含むこと、D に少なくとも一つの極が残ることが鍵。各境界曲線の収縮可否と連結 fiber の議論を原稿に記載済み。独立な証明チェックと既存分類（Looijenga interiors, affine modifications, Gizatullin surfaces）との照合を優先。
+- Varolgüneş arXiv:2608.13779v1 §2.1 Thm.2.1 は非楕円型アファイン log CY 曲面自体の toric model を与える（単なる変形同値ではない）。Thm.1.1 が graded strongly exact symplectomorphism を与え、Thm.1.4,1.12 により mirror の反復ブローアップ中心を -1 に集中する。arXiv版を確認した。
+- A2 の重み付きコンパクト化の transversal 1/3(1,2) 解消で二 ray を入れる。最小次数では log 体積形式の分子は定数。一般位置の d=2 mod3 の線形系について固定 exceptional multiplicity を除いた線形系の無基点性を各 cone 上で確認。d=0 mod3 も無基点。非一般位置の因子・非最小次数・別のコンパクト化は除外できていない。
+- Euler 数のコードは Newton mixed-volume 公式の入力を明示しており、数値の独立再計算が可能。形式証明や幾何的・Floer 理論の計算機検証ではない。
+- n=4 の積型：C³ から一般の次数3の因子、または次数2+1の因子を除いたものに C* を掛ける。最小次数の分類だけでは足りないことを示す。次数2+1 の 3次元因子は標準三角形の2重被覆 conic bundle。
+- n=4 全座標 conic bundle のミラーは（原稿の有限被覆論証により） [(C⁴\{x1x2x3x4=1})/(μ₂×μ₂×μ_{k+1})]（積を保存する作用）。toric crepant model でも記述可能だが、一般的な滑らかな crepant 解消の存在を自動的には仮定しない。Fang–Sun–Zhou arXiv:2605.16040 の microlocal sheaf の定理を標準 affine Liouville 構造の HMS と同一視しない。Remark 1.4 に差が明記されている。Abouzaid–Sylvan arXiv:2107.05068 の Thm.1.2, Prop.3.1, Lem.3.11 における正実生成対象の winding grading、全逆像 wrapped functor での生成移送、character idempotent による skew group algebra を使う。右 sector の座標と巻き数、pullback の圏論的整合の独立検証を優先。
+- Chan–Pomerleano–Ueda arXiv:1602.07075v2 Cor.1.7 の有限被覆 HMS とその証明（§8末）を確認。HMS は今回調べた範囲での状況であり、未確認と不存在を区別する。
+- 今後、D を polar/nonpolar に分けて相対 wrapped Fukaya category の変形変数・stop removal・suspension を調べる。現時点での分類から相対 suspension が従うわけではない。
 
 ## 一因子の幾何的懸垂
 
