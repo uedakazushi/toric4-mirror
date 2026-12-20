@@ -614,3 +614,28 @@ wnew=1+SS-Q1*Knew
 assert s.expand(Q2*X2*wnew+Q3*X3*(wnew+Q1*Knew)
                 -(Q2*X2+Q3*X3)*(1+SS)+Q1*Q2*X2*Knew)==0
 print("Moving open: 625 associativity tests, support windows and point potential OK")
+
+# The moving point is a global complete intersection. Verify the monomial
+# supports, the global division identities and the Koszul coefficient ranks.
+la1,la2,la3=aa*cc*dd*ee,aa**3*cc*dd**2*ee**4,KK
+assert la1*gw==ww and la2*gw==la3*gpw
+assert s.expand(la1*la3*(gpw+Q1*JJ)-la2*(ww+Q1*la3))==0
+assert set((la1*la3).free_symbols)==set(coords_rel)-{bb}
+for mi in (la1,la2,la3):
+    assert cox_weight(mi)[:2]==(0,0)
+assert s.Matrix([[-1,0,0],[-1,1,1],[0,0,1]]).det()==-1
+b1,b2,b3,b4=s.symbols("b1 b2 b3 b4",nonzero=True)
+la4=ww-1+Q1*KK
+fa,fb,fc,fd=la1-b1,la2-b2,la3-b3,la4-b4
+gg0=(1+b4-Q1*b3)/b1
+gg1=b2*(1+b4)/(b1*b3)
+assert s.expand(b1*(gw-gg0)-(fd-Q1*fc-gw*fa))==0
+assert s.expand(b1*b3*(gpw+Q1*JJ-gg1)-
+                (la2*fd+(1+b4)*fb-(la1*fc+b3*fa)*(gpw+Q1*JJ)))==0
+potential=Q2*X2*(1+SS-Q1*K0)+Q3*X3*(1+SS)
+gradient=[v*s.diff(potential,v) for v in (X2,X3,K0,SS)]
+assert s.expand(gradient[0]-gradient[2]-Q2*X2*(1+SS))==0
+assert gradient[1]==Q3*X3*(1+SS) and gradient[2]==-Q1*Q2*X2*K0
+assert gradient[3]==SS*(Q2*X2+Q3*X3)
+assert all(s.expand(v.subs({SS:-1,Q1:0,Q3:-Q2*X2/X3}))==0 for v in gradient)
+print("Global Koszul graph, moving potential and torus differential coefficients OK")
