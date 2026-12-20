@@ -1,0 +1,359 @@
+% !TeX root = ../ak-logcy-monograph.tex
+\subsection{同じ開曲面を何通りに埋め戻せるか}
+\label{subsec:surface-fillings}
+
+$d=k+1$ とし、$M=\{uv=P(r)\}$、$P$ の根の集合を
+$R=\{c_1,\ldots,c_d\}$ と書く。
+定理\ref{th:surface}の証明から、$j=\chi(U)$ を固定すると、除去因子の
+\emph{抽象的な被約曲線としての型}は次の二つに限られる。
+\[
+\begin{array}{ccl}
+ \mathrm{I}&\C^*\ \sqcup\ \displaystyle\coprod_{1}^{d-j}\mathbb A^1
+    & (0\le j\le d),\\[3pt]
+ \mathrm{II}&\{uv=0\}\ \sqcup\ \displaystyle\coprod_{1}^{d-j-1}\mathbb A^1
+    & (0\le j<d).
+\end{array}
+\]
+実際、極を持つ部分が $\C^*$ か交わる二直線かに応じてその Euler 数は $0$ または $1$、
+残りは互いに素な直線で、全体の Euler 数は $d-j$ である。
+どちらも実現する。$S_0\subset R$ を $j$ 元部分集合、$b\in\C\setminus S_0$ とし、
+\begin{equation}\label{eq:surface-standard-D}
+ D_{S_0,b}=\{r=b\}\ \cup\!
+ \bigcup_{c\in R\setminus(S_0\cup\{b\})}\{u=0,\ r=c\}
+\end{equation}
+と取れば、$b\notin R$ で I 型、$b\in R$ で II 型になる。
+$w=r-b$ と置く。$P(r)$ のうち $S_0$ に属さない根に対応する因子と先頭係数で
+$v$ を割れば、補空間は
+\[
+ V_{S_0-b},\qquad
+ V_S:=\left\{xy=P_S(w):=\prod_{a\in S}(w-a),\quad w\in\C^*\right\}
+\]
+となる。以下、$S$ は $\C^*$ の有限部分集合とする。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \i in {0,1}{
+\begin{scope}[xshift=\i*7cm]
+\draw[black!55,->] (-2.2,0)--(2.2,0) node[right] {$r$};
+\foreach \x in {-1.45,1.45}{
+\draw[inkblue,thick] (\x-.36,.54)--(\x+.36,1.52) (\x+.36,.54)--(\x-.36,1.52);
+\fill (\x,0) circle (1.5pt);}
+\node[below] at (-1.45,0){$-1$};\node[below] at (1.45,0){$1$};
+\draw[inkblue,thick] (0,1.03) ellipse (.34 and .48);
+\node[below] at (0,0){$0$};
+\ifnum\i=0
+\draw[vermilion,line width=2pt] (-1.81,.54)--(-1.09,1.52);
+\draw[vermilion,line width=2pt] (0,1.03) ellipse (.34 and .48);
+\node at (0,-.85){I 型\quad $\C^*\sqcup\mathbb A^1$};
+\else
+\draw[vermilion,line width=2pt] (-1.81,.54)--(-1.09,1.52) (-1.09,.54)--(-1.81,1.52);
+\node at (0,-.85){II 型\quad $\{uv=0\}$};
+\fi
+\end{scope}}
+\end{tikzpicture}
+
+{\small 図：朱色の成分を除く。楕円は滑らかな $\C^*$ ファイバーを模式的に表す。}
+\end{center}
+この二通りの埋め戻しを一番小さな例で比べよう。
+$d=2$、$P(r)=1-r^2$、$j=1$ とすると
+\[
+ \{r=0\}\cup\{u=0,\ r=-1\},
+ \qquad \{r=-1\}
+\]
+のどちらを除いても、同じ開曲面 $\mathbb A^2\setminus\{xy=1\}$ が得られる。
+一方、$\Omega=d\log u\wedge dr$ とすると、式\eqref{eq:surface-standard-D}の補空間の
+対数体積形式は $\Omega/(r-b)$ である。従って初めの例の二成分では極の位数は
+$(1,0)$、後の例では $(1,1)$ である。相対係数に付く次数はそれぞれ
+$(2,0)$ と $(2,2)$ になる。四次元の相対ミラーで現れる、極を持つ成分と
+持たない成分の違いは、既にこの二次曲面で観察できる。
+
+\subsection{周期積分から配置を復元する}
+\label{subsec:surface-periods}
+
+$V_j$ という記号に戻る前に、$j$ 個の点をどこまで自由に動かせるかを調べよう。
+この問いには二つの段階がある。まず開曲面そのものが点配置をどこまで記憶しているか。
+次に、固定した $M$ の中に入るという要求が配置をどこまで制限するかである。
+
+\begin{proposition}\label{prop:surface-config}
+空でない有限集合 $S,T\subset\C^*$ に対して、
+\[
+ V_S\simeq V_T\quad\Longleftrightarrow\quad
+ T=\lambda S\quad\text{または}\quad T=\lambda S^{-1}
+ \qquad(\lambda\in\C^*)
+\]
+である。ただし $S^{-1}=\{a^{-1}:a\in S\}$ とする。
+\end{proposition}
+\begin{proof}
+$x\ne0$ の二次元トーラス上の単元は $c x^e w^m$ である。
+$x=0,w=a$ の直線の一般点で $x$ は単純零を持つので、
+$V_S$ 全体の単元には $e=0$ が必要である。
+ゆえに同型は定数倍を除く単元群 $\mathbb Z$ の生成元を生成元へ送り、
+底の座標は $w\mapsto\lambda w^{\pm1}$ と変わる。可約ファイバーを持つ点の集合が $S$ なので
+必要性を得る。逆に、この座標変換の後の二多項式の比は Laurent 単項式の定数倍であり、
+$y$ の単元倍で吸収できる。
+\end{proof}
+
+\begin{theorem}[固定した曲面で実現する点配置]\label{th:surface-period}
+$M$ の被約 SNC 因子の補空間である log CY 開曲面の代数的同型型は
+\[
+ \boxed{\quad V_{S_0-b},\qquad S_0\subset R,\quad b\in\C\setminus S_0 \quad}
+\]
+で尽くされる。空集合は二次元トーラスを与え、空でない集合に対する重複は
+命題\ref{prop:surface-config}で判定できる。
+\end{theorem}
+
+\begin{proof}
+実現は式\eqref{eq:surface-standard-D}で済んでいる。
+定理\ref{th:surface}により $U\simeq V_S$ と書き、$j=|S|\ge1$ とする。
+$\eta=d\log x\wedge d\log w$ はトーリックモデルの対数体積形式である。
+このような形式は定数倍を除き一意である。実際、別の log CY コンパクト化から来る形式も
+すべての因子的付値で位数 $-1$ 以上なので、$\eta$ に対する比は最初の射影コンパクト化で正則となる。
+命題\ref{prop:surface-config}の単元計算から $\Omega/\eta=Cw^m$ であり、
+$D$ の極成分に沿って左辺は位数 $1$ を持つ。従って $m=\pm1$ である。
+必要なら $w$ を反転し $y$ を単元倍して、ある $C\ne0$ に対し
+\begin{equation}\label{eq:surface-omega}
+ \Omega|_U=C\,d\log x\wedge dw
+\end{equation}
+とできる。
+
+\paragraph{根格子の座標}
+$M$ から $u=0$ の $d$ 本の直線を除くと $\C^*\times\C$ になる。
+対の整数ホモロジー完全列と Thom 同型から
+\[
+ H_2(M;\mathbb Z)\simeq
+ L_R:=\ker\left(\mathbb Z^R\xrightarrow{\ \sum\ }\mathbb Z\right)
+\]
+を得る。各座標 $n_i$ は直線 $\{u=0,r=c_i\}$ への符号付き交点数であり、
+meridian がすべて $u$ の正の一周を与えるので右辺の写像は和である。
+異なる二根を他の根を避ける単純な滑らかな弧で結び、その上で
+$|u|=|v|$ を課す。両端で円が潰れ、二球面を得る。
+実際、端で $P(r)$ の偏角を連続に選ぶと $v=e^{\mathrm i\arg P(r)}\bar u$、
+$|u|^2=|P(r)|$ であり、弧の両端で接ベクトルを非零に取れば滑らかな円板となる。
+直線との交点は両端に一つずつで横断的だから、向きを選んで類は $e_i-e_l$ である。
+この球面は標準 Kähler 形式に関して Lagrange 的である。
+円作用 $(u,v)\mapsto(e^{\mathrm i\theta}u,e^{-\mathrm i\theta}v)$ の
+モーメント写像が球面上一定で、円軌道が接方向の一つを与えるためである。
+したがって法束は向きを反転した接束と同型で、自己交点は $-2$。
+すべての差 $e_i-e_l$ の二乗が決まったので、偏極すると交点形式は $L_R$ 上の負の標準内積となる。
+
+$V_S$ では $x\ne0$ が二次元トーラスであるため、同じ完全列は
+\[
+ 0\longrightarrow\mathbb Z\cdot[T^2]\longrightarrow H_2(V_S;\mathbb Z)
+ \longrightarrow L_S\longrightarrow 0
+\]
+となる。左端の単射は直線の $H_1$ が零であることから従い、$T^2$ は $|x|,|w|$ を固定したトーラスである。
+平行移動して自分と交わらないので自己交点は零。
+開埋め込みはコンパクトなサイクルの交点数を保つから、$M$ の負定値性によりこのトーラスの像は零である。
+$V_S$ でも弧を $\C^*$ 内で取って上の球面を作れるので、
+$L_S\to L_R$ は等長埋め込みとなる。
+
+\paragraph{根格子から点配置へ}
+$S=\{a_1,\ldots,a_j\}$ とする。
+$e_i-e_1$（$2\le i\le j$）の像は、二乗 $-2$ のため $e_p-e_q$ の形である。
+異なる二つの像の交点数は $-1$ だから、正の添字が一致するか、負の添字が一致する。
+二つが正の添字を共有すれば、それらの負の添字は異なるので、第三の像も同じ正の添字を持つ。
+負の添字を共有する場合も同様である。したがって一つの符号 $\epsilon=\pm1$ と単射 $\sigma$ により、
+像は $\epsilon(e_{\sigma(i)}-e_{\sigma(1)})$ と書ける。
+
+$u\ne0$ で $\Omega=-d(r\,d\log u)$ である。サイクルを直線と横断的に取り、
+各交点の小円板を除いて Stokes の定理を適用すると、境界の各小円から
+符号付きで $2\pi\mathrm i c_i$ が現れる。従って
+\[
+ \frac{1}{2\pi\mathrm i}\int_\gamma\Omega=\sum_i c_i n_i .
+\]
+式\eqref{eq:surface-omega}を用いて同じ周期積分を $V_S$ 上で計算すると
+\[
+ C(a_i-a_1)=\epsilon(c_{\sigma(i)}-c_{\sigma(1)}).
+\]
+ゆえに $b=c_{\sigma(1)}-\epsilon C a_1$ とおけば
+$\epsilon C S=\{c_{\sigma(i)}\}_{i=1}^j-b$ である。
+$j=1$ の場合は任意の根を $c_{\sigma(1)}$ に選べばよい。
+\end{proof}
+
+\paragraph{三点配置の落とし穴}
+$P(r)=1-r^3$、$j=3$ では、三点が正三角形をなすか、反転して正三角形をなすことが必要十分となる。
+例えば $V_{\{1,2,3\}}$ はそれ自体滑らかなアファイン log CY 曲面であり、同じ $V_3$ の
+graded Liouville 型とミラーを持つが、所与の $M_{2,2}$ にはこのような補空間として入らない。
+三点は反転しても一直線上にあるからである。
+一方、どの $j\ge2$ でも $S_0$ を固定して $b$ を動かすだけで、同じ型の中に
+非可算個の代数的同型型が現れる。異なる二根の比 $(c_i-b)/(c_l-b)$ は $b$ の非定数一次分数函数であり、
+一つの同型型から得られるこの比の候補は有限個だからである。
+
+\subsection{最大の Euler 数を持つ補空間の剛性}
+\label{subsec:surface-rigidity}
+
+\begin{proposition}\label{prop:surface-max}
+$\chi(U)=d$ ならば、$M$ の自己同型で $D$ は滑らかな一ファイバー $r=b$ に移る。
+このような対 $(M,D)$ の同型型は、$R$ を保つアフィン変換群の $\C\setminus R$ 上の軌道で分類される。
+特に $P=1-r^d$、$d\ge2$ ならパラメータは $b^d\ne1$ である。
+\end{proposition}
+\begin{proof}
+このとき I 型しかなく、$D\simeq\C^*$ が唯一の極成分である。
+式\eqref{eq:surface-omega}の $w$ は $M$ 上で正則で $D$ に単純零を持つ。
+$e=\ord_D(x)$ とおいて $X=xw^{-e}$、$Y=yw^e$ とすれば、
+$P_S(0)\ne0$ より $X,Y$ ともに $D$ で位数零となり、正規性から $M$ 全体へ延びる。
+こうして
+\[
+ M\longrightarrow M'=\{XY=P_S(w),\ w\in\mathbb A^1\}
+\]
+を得る。$D$ では $XY=P_S(0)\ne0$ であり、$\Omega=C\,d\log X\wedge dw$ が消えないので
+$D$ は $w=0$ のファイバーを支配する。$M$ の正則函数を $M'$ の有理函数と見ると、
+極を持ち得るのはこのファイバーだけである。そこに極があれば引き戻しは $D$ に極を持つので、
+全ての正則函数が $M'$ に延びる。両者は正規アファインであり、この射は同型である。
+定理\ref{th:surface-period}の証明で $j=d$ とすると、$w$ のアフィン変換で根の集合を
+$R$ に戻せる。先頭係数を一方の座標の定数倍で調整すれば最初の主張を得る。
+
+二つの標準的な対の同型は補空間の単元群の生成元を保ち、
+除去因子上の位数が $1$ なので $r'-b'=\lambda(r-b)$ を満たす。
+従って可約ファイバーの集合 $R$ を保つアフィン変換となる。逆にそのような変換は
+$P$ を定数倍にしか変えず、$M$ の自己同型に持ち上がる。
+$R=\mu_d$ の重心は $0$ なので、この群は $\mu_d$ の乗法作用である。
+\end{proof}
+
+\subsection{埋め戻しの剛性と相対次数の非有界性}
+\label{subsec:unbounded-filling}
+
+前項の $j=d$ は、除去した曲線がすべて極成分である場合の一つである。
+もう一つは $j=d-1$ の II 型、すなわち交わる二直線だけを除いた場合である。
+この場合にも埋め戻しは剛性を持つ。
+ところが、除去因子に極を持たない直線が一本でもあると、同じ抽象曲面 $U$、
+同じ抽象曲線 $D$ を保ったまま、消える位数をいくらでも大きくできる。
+
+\begin{proposition}[二本の極成分だけを持つ場合]\label{prop:surface-crossing}
+$D$ が交わる二直線だけからなるとする。このとき $M$ の自己同型で
+$D$ はある $c\in R$ における可約ファイバーに移る。
+対の同型型は $R$ のアフィン対称群の $R$ 上の軌道で分類される。
+\end{proposition}
+\begin{proof}
+式\eqref{eq:surface-omega}の $w$ は両成分に沿って単純零を持つ正則函数である。
+交点の局所パラメータ $s,t$ を $w=st$ と取る。
+$P_S(0)\ne0$ なので、この点の近傍では $x=s^a t^b g$（$g$ は単元）と書ける。
+交点で $d\log x\wedge dw=(a-b)ds\wedge dt$ であるため $a\ne b$。
+実は $|a-b|=1$ である。まず $s=0$ での位数を取り、その分の $s$ の冪で割って
+$s=0$ に制限し、さらに交点での位数を取る。この旗付値の値群は辞書式順序の
+$\mathbb Z^2$ である。$x,w$ の値 $(a,b),(1,1)$ は一次独立なので、
+$x,w$ の異なる単項式は異なる値を持つ。従って多項式の値は各項の値の最小であり、
+$\C(M)=\C(x,w)$ の全付値はこの二ベクトルの整数結合である。ゆえに行列式は $\pm1$ である。
+
+$e=\min(a,b)$ とすると $X=xw^{-e},Y=yw^{1+e}$ は両成分に沿って正則で、
+$XY=wP_S(w)$ を満たす。交点では $X,Y$ は局所パラメータである。
+従って各成分は標的の対応する直線を支配し、命題\ref{prop:surface-max}と同様に
+正規性から $M\simeq\{XY=wP_S(w)\}$ を得る。
+この同型は両側の留数体積形式を定数倍を除いて保つ。
+定理\ref{th:surface-period}の根格子と周期積分の議論を両側の全曲面に適用すると、
+$\{0\}\cup S$ と $R$ はアフィン変換で移り合う。
+最後の軌道の主張も命題\ref{prop:surface-max}と同じである。
+\end{proof}
+
+\begin{lemma}[極だけを埋める]\label{lem:polar-first}
+一般の $D$ に対し、極でない成分だけを $M$ から除いた曲面を $W$ とする。
+ある $S_0\subset R$ と $b\in\C$ について
+\[
+ (W,U)\simeq
+ \left(\{u y=P_{S_0}(r)\},\ \{u y=P_{S_0}(r),\ r\ne b\}\right)
+\]
+となる。ここでは空積を $1$ とする。I 型なら $|S_0|=j$、$b\notin S_0$ であり、
+II 型なら $|S_0|=j+1$、$b\in S_0$ である。
+\end{lemma}
+\begin{proof}
+$W$ はアファインである。$j\ge1$ なら式\eqref{eq:surface-omega}を用いる。
+$j=0$ でも $U$ は二次元トーラスで、単元 $\Omega/\eta$ は極成分で位数 $1$ だから
+定数倍を除いて原始指標である。これを $w$ に取り、もう一つの指標 $x$ で格子基底に延ばし
+$y=x^{-1}$ とおけば、同じ式が使える。
+命題\ref{prop:surface-max}及び命題\ref{prop:surface-crossing}で $X,Y$ を延長する議論は
+$W\setminus U$ のみに関わるので、$W$ は $XY=P_S(w)$ または $XY=wP_S(w)$ の
+全アファイン曲面に同型であり、$W\setminus U$ は $w=0$ に移る。
+どちらでも留数体積形式は $\Omega|_W$ の定数倍である。従って開埋め込み $W\subset M$ に対し
+定理\ref{th:surface-period}と同じ球面の交点数と周期積分を比較すれば、新しい根の集合は
+アフィン変換で $R$ の部分集合に移る。根が一つ以下ならこれは自明である。
+この変換で $w=0$ の像を $r=b$ とすればよい。
+\end{proof}
+
+\begin{theorem}[固定した開曲面の無限個の埋め戻し]\label{th:surface-shear}
+$S_0\subsetneq R$ と $b\in\C$ を固定する。任意の整数 $N\ge1$ について
+$M$ の中に被約 SNC 因子 $D_N$ を取って
+\[
+ M\setminus D_N\simeq V_{(S_0\setminus\{b\})-b},
+ \qquad
+ D_N\simeq \{XY=P_{S_0}(b)\}\ \sqcup\!
+   \coprod_{1}^{d-|S_0|}\mathbb A^1
+\]
+とできる。ただしここでは $0$ も許して $P_{S_0}(r)=\prod_{c\in S_0}(r-c)$ と書く。
+最初の因子の各成分で対数体積形式の位数は $-1$、残る直線ではすべて $N$ である。
+従って $N$ の異なる対 $(M,D_N)$ は代数的に同型でない。
+\end{theorem}
+\begin{proof}
+$R\setminus S_0$ の各根 $c$ で $L_c=\{u=0,r=c\}$ を取り、先にこれらを除く。
+残る曲面は
+\[
+ W=\{u y=P_{S_0}(r)\},\qquad y=P_{S_0}(r)/u
+\]
+である。実際、$P=P_{S_0}Q$ とおけば $y=v/Q(r)$ が $u=0$ の残った部分での正則な表示を与え、
+逆は $v=y Q(r)$ である。
+ここで $y$ を固定して
+\[
+ r'=r+y^N,\qquad
+ u'=u+\frac{P_{S_0}(r+y^N)-P_{S_0}(r)}{y}
+\]
+とする。分子は $y$ で割り切れ、$-y^N$ の平行移動が逆を与える。
+これは $W$ の自己同型であり、
+$\Omega=-d\log y\wedge dr=-d\log y\wedge dr'$ を保つ。
+
+$w=r'-b$ と置き、$W$ で $w=0$ も除く。重要なのは、この新しい曲線が
+$M$ の中ですでに閉じていることである。各 $L_c$ の近傍で
+\[
+ u^Nw=u^N(r-b)+P_{S_0}(r)^N
+\]
+は $L_c$ 上で非零である。従って閉包は $L_c$ に接することがなく、$w$ は
+そこに位数 $N$ の極を持つ。こうして得た因子は SNC で、自己同型後の座標を使うと
+主張の二つの同型を得る。$b\in S_0$ の場合は $w$ が可逆になったところで
+$u'y=P_{S_0}(r')$ の右辺の因子 $w$ を吸収する。
+対数体積形式は符号を除き $\Omega/w$ であるから位数も主張の通りである。
+開曲面の対数体積形式は定数倍を除いて一意なので、その各除去成分での位数の多重集合は
+代数的な対の同型で保たれる。
+\end{proof}
+
+例えば $d=2$、$|S_0|=1$、$b\notin S_0$ とすると、すべての $N$ について
+$U\simeq\mathbb A^2\setminus\{xy=1\}$、$D_N\simeq\C^*\sqcup\mathbb A^1$ である。
+それでも交点変数の次数は $(2,-2N)$ となる。
+これは絶対 HMS が同じである例の間で、埋め戻しの次数の情報が無限に変わることを示す。
+この議論が区別するのは代数的な対、及び各成分を記憶した次数のデータである。
+次数を忘れた相対圏の非同値までは導いていない。
+
+\paragraph{高次元での積型の例}
+この現象は三・四次元でも、広い範囲の補空間に対して生じる。
+以下の構成は円錐曲線束の表示を持つ任意の次元で使える。
+
+\begin{proposition}\label{prop:product-shear}
+$m=n-1$、$n\ge2$ とし、$M=M_{n,k}=\{uv=h(s)\}$、$s\in\mathbb A^m$ と書く。
+$G=V(F)\subset\mathbb A^m$ は被約 SNC 因子で、
+$V=\mathbb A^m\setminus G$ は log CY とする。
+その対数体積形式を $\eta_V=(g/F)ds_1\wedge\cdots\wedge ds_m$ と書くと、
+$g$ は多項式であり、$\delta=\deg F-\deg g\ge m$ である。
+各 $N\ge1$ に対して
+\[
+ D_N\simeq \{u=0\}\sqcup(\C^*\times G),\qquad
+ M\setminus D_N\simeq \C^*\times V
+\]
+となる SNC 因子を作れて、対数体積形式の位数は $\{u=0\}$ の各成分で $N\delta$ となる。
+特に同一の積型開部分に無限個の相異なる代数的な対が対応する。
+\end{proposition}
+\begin{proof}
+$\eta_V$ は $G$ に高々単純極を持つので $g$ は多項式である。
+$\mathbb P^m$ の無限遠超平面での位数は $\delta-(m+1)$ であり、
+これも $-1$ 以上である。$F,g$ の最高次斉次部分がともに消えない $a\in\C^m$ を選ぶ。
+$u\ne0$ 上で $x=s+u^{-N}a$ とし、$F(x)=0$ を除く。
+$u^{N\deg F}F(x)$ は $u=0$ において非零定数なので、やはり閉包は $u=0$ と交わらない。
+$h=0$ は滑らかだから $u=0$ は滑らかである。
+残る開部分の対数体積形式は
+\[
+ d\log u\wedge\eta_V(x)
+   =\frac{g(x)}{F(x)}\,d\log u\wedge ds_1\wedge\cdots\wedge ds_m .
+\]
+右辺の微分形式部分は $M$ の非消滅留数形式であり、比の付値が $N\delta$ である。
+他の成分での位数は $N$ に依存しないから、位数の多重集合が $N$ を区別する。
+\end{proof}
+最も簡単には $F=s_1\cdots s_m$ とすればよい。
+このとき $M\setminus D_N\simeq(\C^*)^n$ で、$u=0$ の各成分に付く次数は
+$-2N(n-1)$ になる。従って絶対ミラーがトーラスという一例に限っても、
+相対次数には下限がない。

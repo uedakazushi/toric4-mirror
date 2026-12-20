@@ -1,0 +1,137 @@
+% !TeX root = ../ak-logcy-monograph.tex
+\section{剛体対象が消えるとき}
+\label{sec:ak-rigidity}
+\subsection{一つの単項式を消去すると、なぜ剛体が消えるのか}
+\label{subsec:pyramid-rigidity}
+
+底の一変数が $uv=q+G(z)$ の $q\in\C^*$ として現れる場合を考える。
+$q$ を消去すると、空間は $\C^2\times\T^m$ の中で $uv-G(z)\ne0$ と書ける。
+消した変数にはどんな情報が残るだろうか。実はコンパクトな完全 Lagrangian の上で
+この変数は必ずどこかの閉路に沿って原点の周りを回る。ミラー候補の側でも、
+ピラミッドの頂点に由来するアファイン直線の方向に対象を微小に動かせる。
+この二つの主張を独立に証明する。
+
+\begin{proposition}[除いた因子の周りの巻き数]\label{prop:principal-winding}
+$B=\C^2_{u,v}\times\T^m_z$ 上の非零正則代数函数 $q$ に対し、
+$U=B\setminus V(q)$ に次の閉アファイン埋め込みからの完全構造を入れる。
+\[
+ \Phi_B=|u|^2+|v|^2+\sum_{i=1}^m(|z_i|^2+|z_i|^{-2}),\qquad
+ \Phi_U=\Phi_B+|q|^{-2},\qquad \lambda_U=-d^c\Phi_U .
+\]
+境界のない連結コンパクトな埋め込み完全 Lagrangian $L\subset U$ について
+\[
+ (q|_L)^*\left[\frac{d\arg}{2\pi}\right]\ne0\quad\text{in } H^1(L;\mathbb Z).
+\]
+特に $b_1(L)>0$ である。$V(q)$ の滑らかさは仮定しない。
+\end{proposition}
+\begin{proof}
+$L$ の近傍で $\lambda_U$ と閉一次形式だけ異なり、しかも $B$ 全体に延びる
+原始形式を作る。$t=\log |q|^{-2}$ とし、$T>\max_L t$ を取る。
+滑らかな凸函数 $\psi$ を $t\le T$ で $e^t$、$t\ge T+1$ で $ct+C$ となるように選ぶ。
+例えば二階微分を $e^t$ に非負のカットオフを掛けたものとし、
+左側の初期条件で積分すればよい。$c>0$ である。
+すると $\rho=\psi(t)-ct$ は $V(q)$ の近傍で定数であり、$B$ 上の滑らかな
+多重劣調和函数に延びる。実際 $U$ では $t$ が多重調和で $\psi''\ge0$ である。
+さらに $\psi'\le c$ より $\rho\ge C$ なので $\Phi_B+\rho$ は狭義多重劣調和な
+消耗函数である。$L$ の近傍では
+\[
+ -d^c(\Phi_B+\rho)=\lambda_U+c\,d^ct.
+\]
+右辺の補正は $d\arg q$ の定数倍である。従って巻き数が零なら $L$ は
+この新しい原始形式に関しても完全である。
+
+ここで Seidel--Smith \cite[Lemma 7]{ss} により、$\Phi_B+\rho$ を用いた $B$ から
+$\Phi_B$ を用いた $B$ への完全シンプレクティック埋め込みがある。
+標的の完備性と有限型性は、各 $\C^*$ 因子で偏角に共役な運動量が
+$|z_i|^2-|z_i|^{-2}$ の定数倍となり全実数を動くことと、$\C^2$ の標準構造から分かる。
+ところが標的の任意のコンパクト集合は、$u$ 方向の平行移動を移動の軌跡の近傍で
+保つよう Hamiltonian を切れば自身から引き離せる。閉じた完全 Lagrangian は
+$\mathbb F_2$ 係数で自己 Floer コホモロジーが自身のコホモロジーに同型であり、
+引き離せない。これで矛盾を得る。
+\end{proof}
+
+台形の例では $q=ps=uv-a(r)s+h(r)$ なので、$p,s$ の巻き数の和が
+$H^1(L;\mathbb Z)$ で消えない。三次元の $uv=1-q-t^{N+1}$ では
+$q=1-t^{N+1}-uv$ が同じ役割を果たす。
+通常の次数付き spin brane に有限正階数の複素局所系 $\mathcal E$ を載せても、
+$HF^1((L,\mathcal E),(L,\mathcal E))$ は $H^1(L;\C)$ を直和因子に持つ。
+これは完全な場合の自己 Floer 群の計算と、恒等写像および正規化した跡による
+$\C\subset\operatorname{End}(\mathcal E)$ の分裂から従う。
+
+\begin{proposition}[無限小平行移動]\label{prop:infinitesimal-translation}
+複素数体上の滑らかな代数多様体 $Y$ を取り、$Z$ を $\mathbb A^1_x\times Y$ の
+任意の Zariski 開部分とする。
+$0\ne E\in D^b\operatorname{Coh}(Z)$ が $\dim_\C\operatorname{Hom}(E,E)<\infty$ を満たせば
+$\operatorname{Ext}^1(E,E)\ne0$ である。さらに固有な台を持つ対象どうしの
+Euler 形式は恒等的に零である。
+\end{proposition}
+\begin{proof}
+$R=\C[\epsilon]/(\epsilon^2)$ と置く。$x\mapsto x+\epsilon$ は位相空間上で恒等なので、
+$Z$ が通常の平行移動で保たれなくても $Z_R$ の自己同型を定める。
+$E\otimes_\C R$ をこの自己同型で移し、$R$ 構造を忘れて得る対象を $\widetilde E$ とする。
+$\epsilon R\subset R$ が作る三角
+\[
+ E\longrightarrow\widetilde E\longrightarrow E\longrightarrow E[1]
+\]
+の最後の射が非零であることを示そう。
+
+$x$ の作用は有限次元の自己射環に属するので非零多項式で消える。
+従って各コホモロジー層に $x$ の一般固有空間分解がある。ある次数で
+非零となる一般固有部分 $M$ を選び、その固有値を $\alpha$、
+$x-\alpha$ の冪零指数を $e$ とする。平行移動の向きを選べば、
+移した層では元の $M\otimes_\C R$ 上で $x$ が $x+\epsilon$ として作用する。従って
+\[
+ (x-\alpha+\epsilon)^e=e\epsilon(x-\alpha)^{e-1}\ne0 .
+\]
+一方、三角が分裂すればこの一般固有部分は $M\oplus M$ と同型であり、
+$(x-\alpha)^e$ で消えるはずである。この矛盾で第一の主張を得る。
+
+固有な台の $x$ による像は有限集合である。コホモロジー層を取り、
+各 $x-\alpha$ の冪で濾過すると、Euler 形式の計算はファイバーの閉埋め込み
+$i_\alpha:Z_\alpha\hookrightarrow Z$ からの順像に帰着する。
+異なるファイバーでは射は零である。同じファイバーでは
+$x-\alpha$ の二項自由分解から
+$Li_\alpha^*i_{\alpha *}F\simeq F\oplus F[1]$
+となり、随伴で二項の Euler 数が相殺する。
+\end{proof}
+
+この命題は $\{xw_3\ne1\}\subset\mathbb A^1\times Y_{d,N}$ の全ての非零な
+自己射有限次元の対象に適用できる。特に球面対象は存在しない。
+A 側で直接調べたのは埋め込み完全 Lagrangian とその局所系である。
+両側の一次変形の対応や、A 側の捻り複体全体に対する非剛性には別の議論を要する。
+
+\subsection{同じ位数の群でも剛体の有無が変わる}
+\label{subsec:ak-Ext}
+ここでは有限被覆 HMS が使えるので、圏全体について答えられる。
+$H\subset SL_n(\C)$ は有限対角群、$Z=\mathbb A^n\setminus\{\prod x_i=1\}$ とする。
+\begin{proposition}
+$D^b\operatorname{Coh}([Z/H])$ の非零対象で次数零の自己射が有限次元のものを動かすと、
+$\dim\operatorname{Ext}^1(E,E)$ の最小値は $\dim(\C^n)^H$ である。
+\end{proposition}
+\begin{proof}
+不変方向 $v$ に沿う双対数上の平行移動は $H$ と可換であり、
+命題\ref{prop:infinitesimal-translation}の拡大類を同変圏に与える。
+これは $v$ に線形である。実際、一度に全ての不変方向を取って、
+$V=(\C^n)^H$ とし平方零環 $\C\oplus V^\vee$ 上の普遍的な平行移動を考える。
+$E$ の拡大の核は $E\otimes V^\vee$ となり、$v$ による評価で各拡大を得る。
+$v\ne0$ なら $\ell(v)=1$ の不変一次形式を取り、先の証明の $x$ を $\ell$ に置き換えれば、
+拡大は分裂しない。従って $V$ は $\operatorname{Ext}^1(E,E)$ に単射を持つ。
+逆に、原点の点層に任意の一次元指標を載せると、Koszul 分解からその次数 $i$ の自己射は
+$(\bigwedge^i\C^n)^H$ である。これで下限は達成される。
+\end{proof}
+
+三次元で絶対 Euler 数 $4$ の二例を比べよう。
+定理\ref{th:ak-three}の $X_4$ では重みが $(1,-1,0)$ の $\mu_4$ が現れる。
+全ての非零な自己射有限次元の対象が一次変形を持つ。
+一方、$uv=1-s^2-t^2$ の底を可逆にした場合は
+$\mu_2\times\mu_2$ の三つの非自明指標が一度ずつ現れる。
+原点の点層の自己射は次数 $0,3$ に一本ずつである。
+台が固有で体積形式が不変であるから Serre 双対も成立し、これは三球面対象である。
+$X_6$ と $uv=1-s^2-t^3$ でも同じ差がある。この場合は群まで抽象的に同型である。
+これら二組の wrapped 圏の非同値は既知の三次元 HMS から従う。
+
+さらに、定理\ref{th:ak-simplex}で $X_F$ の底 $P$ が三角形なら、
+高さ一の頂点に対応する座標は群が固定する。従って
+全ての $X_F$ がそうであると予想する非剛性は、三角形の範囲では
+有限 twisted complex の冪等完備化である $\operatorname{Perf}\mathcal W$ で成立する。
+ここで非剛性の対象は非零かつ次数零の自己射が有限次元のものに限る。

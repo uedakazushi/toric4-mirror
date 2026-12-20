@@ -70,3 +70,54 @@ if __name__=='__main__':
             volume = tet(1, 2, 4) + tet(2, 3, 4)
             assert volume == d + N
     print("40 pyramid normalized-volume checks passed")
+
+    # Intersections on the nonpolar divisor, for the specialization c=2.
+    # Square-freeness is a finite check only; the text works with generic c.
+    z, r = symbols('z r')
+    for d in (2, 3):
+        for m in range(1, 21):
+            P = Poly((z**(m+1)+2)**d-z**d*(1-z**2), z)
+            assert P.degree() == d*(m+1) and P.TC() and P.is_sqf
+        for m in range(d+1, 24):
+            J = Poly(1-r**d-r**m, r)
+            assert J.degree() == m and J.is_sqf and J.gcd(Poly(1-r**d, r)).degree() == 0
+    print("40 threefold and 41 fourfold puncture checks passed")
+
+    # Independent count: quotient nonzero triples by scaling and permutations.
+    from sympy import primerange
+    primes = list(primerange(5, 200))
+    for p in primes:
+        reps = set()
+        for a in range(1, p-1):
+            chars = (1, a, (-1-a) % p)
+            reps.add(min(tuple(sorted((unit*x) % p for x in chars))
+                         for unit in range(1, p)))
+        assert len(reps) == (p+5 if p % 3 == 1 else p+1)//6
+    print(f"Prime-degree orbit counts passed for {len(primes)} primes from 5 to 199")
+
+    # p=7 diagram, with vertices (0,0), (1,0), (-a,7).
+    for a, expected in [(1, {(0,1),(0,2),(0,3)}),
+                        (2, {(0,1),(0,2),(-1,4)})]:
+        inside = {(x,y) for x in range(-a,2) for y in range(1,7)
+                  if 0 < 7*x + a*y < 7-y}
+        assert inside == expected
+
+    # Count nonzero roots for the two-sided shifts.
+    # X1, X2 and the two minimum-volume examples.
+    from sympy import Rational
+    examples = [(1-r**2, 2+r, 1, (2,1,0,2)),
+                ((r-1)**3/3+Rational(1,5), 1-Rational(2,15)/r, r, (3,1,0,1)),
+                (1+r+r**2+2*r**3, 1, 1, (3,0,0,2)),
+                (1+r+r**2+2*r**3, 1+r, 1, (3,1,0,1))]
+    def nonzero_roots(f):
+        poly = Poly(expand(f*r),r)
+        while poly.TC() == 0:
+            poly = poly.exquo(Poly(r,r))
+        assert poly.is_sqf
+        return poly
+    for h,a,b,expected in examples:
+        polys = [nonzero_roots(f) for f in (h,a,b,a*b-h)]
+        assert all(polys[0].gcd(f).degree() == 0 for f in polys[1:])
+        assert tuple(f.degree() for f in polys) == expected
+        assert sum(expected) == 5
+    print("Lattice point and translated-conic root counts passed")
