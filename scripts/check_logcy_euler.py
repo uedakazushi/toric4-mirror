@@ -147,3 +147,40 @@ if __name__=='__main__':
     assert Poly(P,x).is_sqf and Poly(diff(P,x),x).is_sqf
     assert Matrix([[t,1,1],[1,-1,1],[1,1,-1]]).det()==4
     print('Conic pencil determinant, simple critical points and boundary lattice passed')
+
+    # §13.2. Distinct critical values and paired versus separated reflections.
+    from sympy import discriminant, eye, zeros
+    delta = Poly(discriminant(P+t**2, x), t)
+    assert delta == Poly((t**2-4)*(3125*t**6-22500*t**4+153792*t**2-456300), t)
+    assert delta.degree()==8 and delta.is_sqf
+    # Independent variables for the eight radical coefficients of the lifts.
+    lifted = []
+    for i in range(4):
+        for eps in (1,-1):
+            alpha = eye(5)[:,i]+eps*eye(5)[:,4]
+            b = eye(8)[:,len(lifted)]
+            f = eye(13)
+            f[:, :5] -= alpha.col_join(b)*alpha.T
+            assert f*f==eye(13)
+            lifted.append(f)
+    paired = [lifted[2*i]*lifted[2*i+1] for i in range(4)]
+    for i,j in combinations(range(4),2):
+        comm = (paired[i]*paired[j])**2-eye(13)
+        di,dj = (eye(8)[:,2*k]-eye(8)[:,2*k+1] for k in (i,j))
+        assert comm == zeros(5,1).col_join(2*(di-dj))*eye(13)[4,:]
+
+    def signed_order(mats):
+        generators = [tuple(next((j,int(m[i,j])) for j in range(5) if m[i,j])
+                            for i in range(5)) for m in mats]
+        todo = [tuple(range(1,6))]
+        seen = set(todo)
+        while todo:
+            v = todo.pop()
+            for gen in generators:
+                u = tuple(sign*v[j] for j,sign in gen)
+                if u not in seen:
+                    seen.add(u)
+                    todo.append(u)
+        return len(seen)
+    assert signed_order(paired)==16 and signed_order(lifted)==1920
+    print('Eight simple critical values, six commutators and orders 16 / 1920 passed')
