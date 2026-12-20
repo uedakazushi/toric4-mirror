@@ -1,6 +1,6 @@
 # トーリック四次元小解消の wrapped ミラー対称性と二系列の消滅球面
 
-2026年12月21日 / 主稿 v0.19 / 研究ノート v0.23 / 別稿 v0.6 / モノグラフ v0.4.1
+2026年12月21日 / 主稿 v0.19 / 研究ノート v0.24 / 別稿 v0.6 / モノグラフ v0.5
 
 [研究方針](00_research_plan.md) から再開する。[日本語の主稿](papers/toric4-mirror.tex) と [節ごとの原稿](papers/sections/) を参照。正本はこのリポジトリの main である。
 
@@ -8,11 +8,11 @@
 
 ## 研究モノグラフ：Milnor ファイバーの log CY 開部分
 
-[モノグラフ v0.4.1](papers/ak-logcy-monograph.tex) は全八例から四次元 A₂ へ進む独立の研究稿。三次元 A₁,A₂ を中心に次の順に読める。
+[モノグラフ v0.5](papers/ak-logcy-monograph.tex) は全八例から四次元 A₂ へ進む独立の研究稿。三次元 A₁,A₂ を中心に次の順に読める。
 
 1. [第11節](papers/sections/ak-threefold.tex) で、円錐曲線束が SNC 補空間となる必要十分条件を係数と相対次数まで決定する。種数一では 16 型のうち 5 型で j=0。面積四で交叉形式と圏が検出する情報の違いを比較する。
 2. [第12節](papers/sections/ak-intrinsic.tex) で、二成分なら円錐曲線束の仮定を外す。準 Albanese 写像の分裂、単元による方程式、固定曲線の端の分離により、厳密な log CY の二・三成分の場合の絶対分類を導く。
-3. [第13節](papers/sections/ak-one-divisor.tex) は未分類の一成分に進み、Euler 数 −8、臨界点八つの二例を比較し、臨界値を分ける摂動と併せて D₅ と根基方向の整数モノドロミー像を計算する。全ての埋め込み、相対 wrapped 圏の分類は未解決。
+3. [第13節](papers/sections/ak-one-divisor.tex) は既約因子に進み、Euler 数 −8、臨界点八つの二例で D₅ と根基方向の整数モノドロミー像を計算する。[後半](papers/sections/ak-one-divisor-infinite.tex) では任意の一般ファイバーの曲面 HMS、両方の $A_k$ の既約因子の無限族、補空間の円と三球面の bouquet、二列の点のモノドロミー（指数 gcd(a,q)、q=2,5）と無限遠の H₁ の作用を証明する。曲面の HMS は既知定理と明示的トーリック模型から得られ、三次元全空間の HMS と平行移送の圏論的同定は未完成。
 
 曲面の[境界と周期](papers/sections/ak-surfaces.tex)から四次元に至る次の三問も独立に読める。
 
@@ -107,6 +107,7 @@ python3 scripts/check_cyclic.py
 python3 scripts/check_logcy_euler.py
 python3 scripts/check_ak_polygons.py
 python3 scripts/check_ak_polygons.py --tex
+python3 scripts/check_ak_one_divisor.py
 ```
 
 VS Code ではルートフォルダーを開き、LaTeX Workshop の既定レシピを使う。PDF と SyncTeX の出力先は `build/` である。PDF は追跡しない。
@@ -115,4 +116,4 @@ VS Code ではルートフォルダーを開き、LaTeX Workshop の既定レシ
 
 三因子の幾何と形式正規形、二つの壁と Cox 指標、両方の窓に入る三つの因子化と曲線上のシフト・固定点次数、他の正規形の排除、混合帯の反射式、動く主開集合での積の台と結合律（固定した三底ラベルで全625頂点列）、点族の大域 Koszul 恒等式と弱ポテンシャルの微分、第27節の局所方程式を同じスクリプトで検算する。[別稿の検算](scripts/check_cyclic.py) は $3\le m\le10$ の Koszul 行列、Massey 積、bar 演算の交換子、$1\le w\le4$ の周回数別の次数、球面捻りの対と格子作用、曲率の指数条件、零ファイバーの比較の次数制限（入力数16まで）を確認する。一般次元については $2\le n\le10,3\le m\le10$、入力数12までの負周回の排除、混合二次項の Clifford 行列、可逆化の恒等式も検算する。二重次数と錐の符号・零ホモトピー、入力数と $t$ 次数が各12以下の移送木の次数上界も検査する。第11節は両次数、Serre 関手の反復、自己射の周期、濾過不等式（入力数40、係数次数6まで）を検査する。いずれも有限範囲の検算である。解析の独立検証と初出性の確定は未完了。
 
-[モノグラフの検算](scripts/check_logcy_euler.py) は Python 3 と SymPy を使う。一般位置11型、台形の体積40例、三・四次元の穿孔数40例と41例、5以上199以下の素数44個の軌道数、面積7の格子点配置と平行移動の根数を検査する。第11節の五模型の j 条件・軸上の根・変数変換と第13節の判別式、符号付き置換の位数、同時反射の交換子等も検査する。[格子多角形の列挙](scripts/check_ak_polygons.py) は Python 3.9 以上の標準ライブラリのみで 16 型、指数、許される 5 型と実現図の一致を検査する。--tex は第11節の表本体を出力する。組版には LuaLaTeX と TikZ を用いる。これらは証明の形式検証ではない。
+[モノグラフの検算](scripts/check_logcy_euler.py) は Python 3 と SymPy を使う。一般位置11型、台形の体積40例、三・四次元の穿孔数40例と41例、5以上199以下の素数44個の軌道数、面積7の格子点配置と平行移動の根数を検査する。第11節の五模型の j 条件・軸上の根・変数変換と第13節の判別式、符号付き置換の位数、同時反射の交換子等も検査する。[格子多角形の列挙](scripts/check_ak_polygons.py) は Python 3.9 以上の標準ライブラリのみで 16 型、指数、許される 5 型と実現図の一致を検査する。--tex は第11節の表本体を出力する。[既約因子の検算](scripts/check_ak_one_divisor.py) は SymPy を使い、二列の判別式、根の積、1≤a≤30 の Smith 標準形と根格子判別式を検査する。組版には LuaLaTeX と TikZ を用いる。これらは証明の形式検証ではない。
