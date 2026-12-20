@@ -1,0 +1,265 @@
+% !TeX root = ../toric4-mirror.tex
+\subsection{二つの窓と三つの錐}\label{sub:fill-windows}
+定理\ref{thm:fill-polynomial-line}の同値を平面からトーリック側へたどる。
+環状の三対象を指定すると、どの係数を可逆にした時点で異なる錐が
+区別できなくなるかを調べられる。
+
+自由な枠の二つの Cox 次数を $(p,l)$、整数で測るコホモロジー次数を $s$ とし、
+その枠を掛けることを $\langle p,l;s\rangle$ と書く。
+すなわち多項式の次数は第\ref{sec:graded-filling}節冒頭の表の
+最後の行だけを二倍したもので、$s$ を一つ下げるのが $[1]$ である。
+奇数の枠のテンソルには複体のシフトの符号を含める。
+この記法は層のファイバーの指標ではなく次数付き加群の生成元で書いている。
+例えば $\Oo(D_3),\Oo(D_5)$ の枠はそれぞれ
+$\langle0,-1;4\rangle,\langle-1,0;0\rangle$ である。
+
+$t=\beta q$ とし、平面の三つの対象を、添字を整数に持ち上げて
+\[
+ K_j=\mathcal K((x,y);(t x^2,0))(-j),\qquad K_{j+3}=K_j[-2]
+\]
+と書く。$\mathcal E_a,\mathcal E_d$ には命題\ref{prop:fill-pair}の次数を使う。
+定理\ref{thm:fill-polynomial-line}の逆向きの合成を $\Phi$ と書く。
+
+\begin{theorem}\label{thm:fill-window-images}
+二つの壁の窓を順に
+\[
+ p\in\{1,2\},\qquad p+2l\in\{1,2,3\}
+\]
+と選ぶと、$R_*$ 上で次が成り立つ。
+\begin{align*}
+ \Phi(K_2)&\simeq\mathcal E_a,&
+ \Phi(K_3)&\simeq\mathcal E_d[1],\\
+ \Phi(K_1)&\simeq
+ \mathcal K\big((ad,b);(t ae^3,F_*)\big)\langle2,1;-5\rangle .
+\end{align*}
+これらの同型は各係数の固定と両立する。特に $K_0$ の像は $\mathcal E_d[3]$ である。
+\end{theorem}
+\begin{proof}
+二つの窓の幅は $2,3$ である。
+\cite[定義3.1.2、定理3.5.2(b)の証明]{BFKwall}により、
+各壁の両側からの制限同値を、同じ窓に属する対象で計算できる。
+ファイバーの指標の規約では上の二つの集合の符号を反転する。
+両方の範囲にある直線束の直和を項に持つ一つの因子化を作れば、
+二つの壁の中間の開集合で同じ制限を与えるので、各壁で別に置き換える必要がない。
+
+$i=0,1,2$ に対して $K_{i+1}$ を持ち上げる。
+$G_0=(0,0),G_1=(1,0),G_2=(0,1)$ とし、整数 $j$ に対し
+\[
+ B(j,k)=\left\langle G_{j\bmod3}+(1,0)\,;\,
+                    2\lfloor j/3\rfloor-k\right\rangle
+\]
+と置く。外積次数 $0,1,2$ の三段にそれぞれ
+\[
+ B(i,0),\qquad B(i+1,1)\oplus B(i-4,1),\qquad B(i-3,2)
+\]
+を置く。確かに全枠が両方の窓に入り、残る群 $(u,u^2,u^3)$ で測る
+$B(j,k)$ の次数は $(2/3)(j+1)-k$ である。
+添字を三で巡回させて
+\[
+ (X_0,X_1,X_2)=(e,ae,ade),\qquad
+ (Y_0,Y_1,Y_2)=(c,adc,dc)
+\]
+とし、収縮方向の写像 $d_1,d_2$ と、その逆向きの写像 $h_0,h_1$ を
+\[
+ d_1=(X_i,Y_i),\quad d_2=\binom{-Y_{i+1}}{X_{i-1}},
+ \qquad h_0=t\binom{X_{i+1}X_{i-1}}0,\quad h_1=t(0,X_iX_{i+1})
+\]
+で与える。各成分は Cox 次数零、整数次数一の写像である。
+$X_iY_{i+1}=X_{i-1}Y_i=acde$ と $\prod X_i=a^2de^3$ から
+微分の二乗は $tX_*$。$a=d=1$ とすると $X_i=x,Y_i=y$ であり、
+所要の平面上の因子化を得る。
+
+$S_*$ 上では次のように簡約できる。
+\begin{itemize}
+\item $i=1,2$ で $d_1$ はそれぞれ $a(e,dc)$、$d(ae,c)$ である。
+括弧内の二元は同時には零とならず、その核は $d_2$ の像である。
+最上段と $d_2$ の像は、$d_2$ が同型で $h_1d_2=tX_*$ であるため
+可縮な部分因子化をなす。商では収縮が $a,d$ の乗法になる。
+したがって底の剰余への射によってそれぞれ
+$\Oo_{C_a}\langle2,0;0\rangle,\ \Oo_{C_d}\langle1,1;0\rangle$ を得る。
+ここで曲線上の層は微分零の因子化として押し出してある。
+\item $i=0$ では $d_1=(e,c)$ は全射であり、
+核は $z=(-c,e)^{\mathsf T}$ が与える線束である。
+$d_2=ad\,z,\ h_1z=t ae^3$ なので最上段とこの線束が部分因子化になり、
+商は $d_1$ が同型であるため可縮である。$z$ の枠は
+$\langle2,1;-5\rangle$ であり、$C=C_a\cup C_d=V(ad)$ とすると
+$\Oo_C\langle2,1;-5\rangle$ を得る。
+\end{itemize}
+これらの消去は、短完全列を用いた絶対導来圏での操作である。
+最後の一変数の剰余への射も、核では収縮が像への同型なので同じ理由で使える。
+
+双曲因子 $\mathcal H=\mathcal K(b;F_*)$ を外した
+$\mathcal E_a$ は $\Oo_{C_a}\langle2,2;-8\rangle$ である。
+実際、$\mathcal N$ の枠には $c^2e^2$ の次数を用いている。
+一方、$(d,f)$ を $(d,F_*)$ に替えて双対側を逆転置で変換すると、
+$\mathcal E_d$ には $\mathcal K(F_*;b)$ が現れる。
+$\mathcal K(F_*;b)=\mathcal H\langle1,-1;-3\rangle$ と同型である。
+これは奇偶の枠を交換し、一方の符号を替えれば分かる。
+全基底の次数補正 $12$ を加えると
+$\mathcal E_d$ に対応するのは $\Oo_{C_d}\langle3,1;1\rangle$ である。
+$C_a$ 上で $c$、$C_d$ 上で $e$ は可逆なので、
+二乗の乗法で前二者を比較すると所要のシフトを得る。
+第三対象は $ad$ の一項分解に $\mathcal H$ を戻せばよい。
+これらはいずれもトーリック側に大域表示を持ち、共通開集合で照合すれば
+局所化同値によって十分である。使った逆数に係数の除算は $\alpha^{-1}$ しかない。
+\end{proof}
+
+次に $B_*=\C[Q_1,Q_2,Q_3]$ 全体に戻り、$Q_2$ が零となることを許す。
+開集合は $w+Q_1 K\ne1$ または $w\ne1$ のいずれかとする。
+\[
+ A_j=\mathcal E_a\otimes\Oo(jD_5),\qquad
+ D'_j=\mathcal E_d\otimes\Oo(jD_3),\qquad
+ \Phi'=\Oo(D_3+D_5)\otimes\Phi
+\]
+と置く。$A_j,D'_j$ の係数原点での値は、
+充填のためのトーラスの次数を解いて通常の Koszul 分解で読むと $P_j,Q_j$ である。
+以下の $Q_j$ が平面上の層を指すのは係数原点での記述に限る。
+
+\begin{theorem}[第三対象の二つの延長]\label{thm:fill-two-lifts}
+$B_*$ 上で
+\[
+ U=\operatorname{Cone}(A_1\xrightarrow{\xi}D'_0[2]),\qquad
+ V=\operatorname{Cone}(D'_1\xrightarrow{\zeta}A_0[2])[5]
+\]
+と置く。ここで二射はそれぞれの次数二の射空間の自由生成元である。
+これらの対象は係数空間上固有な台を持つ。次が成り立つ。
+\begin{enumerate}
+\item $Q_2$ を可逆にすると
+\[
+ U\simeq\Phi'(K_1)\simeq V,\qquad
+ \Phi'(K_2)\simeq A_1,\qquad \Phi'(K_3)\simeq D'_1[1].
+\]
+特に $Q_1$ または $Q_3$ が零でも二つの延長は一致する。
+\item $Q_2=0$ 上のどの閉点でも $U,V$ は同型ではない。
+\item 係数原点で補助次数によって得る二つの通常の錐
+\[
+ U_0=\operatorname{Cone}(P_1\to Q_0[2]),\qquad
+ V_0=\operatorname{Cone}(Q_1\to P_0[2])[5]
+\]
+はともに $\mathcal N_F$ に属し、
+$[V_0]-[U_0]=d+e\ne0$ が命題\ref{prop:K}の格子で成り立つ。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+まず二つの射空間は命題\ref{prop:fill-pair}と同じ方法で
+$B_*$ 上自由階数一で、各ファイバーへの制限と可換である。
+両平面の交点では $ce\ne0$ なので、追加した線束の枠は
+$c,e$ により次数零で自明化できる。従って Koszul 複体間の
+相互の射について、摂動前のコホモロジーは同じ一点で全次数と補助次数が二の
+一成分だけであり、補助次数を下げる摂動は同様に有限和で扱える。
+動く開集合の場合も最初に $Y$ 全体で計算してから制限できる。
+実際、$A_j,D'_j$ はそれぞれ $V(a,b),V(d,f)$ の外で局所可縮であり、
+$w=K=0$ が両方の台で成立する。これらは係数空間との直積の二平面なので
+錐も係数空間上固有な台を持つ。
+同じ理由で $A_j$ 上の $D_3$ の捻り、$D'_j$ 上の $D_5$ の捻りは自明である。
+これで後二つの球面の像も分かる。
+
+$Q_2$ を可逆にして $S_*$ に移ると、
+$\Phi'(K_1)$ に対応する対象は $G=\Oo_C\langle1,0;-1\rangle$ である。
+$G$ をそれぞれの成分に制限する二つの短完全列は
+\begin{align*}
+ 0&\to\Oo_{C_d}\langle-1,1;-1\rangle
+   \xrightarrow{\,a\,}G\to\Oo_{C_a}\langle1,0;-1\rangle\to0,\\
+ 0&\to\Oo_{C_a}\langle2,-2;1\rangle
+   \xrightarrow{\,d\,}G\to\Oo_{C_d}\langle1,0;-1\rangle\to0 .
+\end{align*}
+$C_a$ 上では枠 $\langle p,l;s\rangle$ を $\langle p,0;s+4l\rangle$ に、
+$C_d$ 上では $\langle0,l;s\rangle$ に替えられるため、順に
+\[
+ D'_0[2]\longrightarrow \Phi'(K_1)\longrightarrow A_1[1]
+            \longrightarrow D'_0[3],\qquad
+ A_0[7]\longrightarrow \Phi'(K_1)\longrightarrow D'_1[6]
+            \longrightarrow A_0[8]
+\]
+を得る。各接続射は全ての閉点で非零である。
+実際、もし分裂すれば $a=d=0,\ c=e=1$ の節点への導来制限でも分裂する。
+ところが $a,d,ad$ に対応する各一変数因子化の両微分はそこで零になり、
+各々の全次元は二である。従って直和ならば四となり矛盾する。
+有限型の環 $R_*$ 上の自由階数一の加群で全ての閉点で非零な元は基底である。
+よって両接続射は上で選んだ生成元の単元倍であり、(1) が従う。
+
+$Q_2=0$ ならばトーリック固定点
+$b=e=1,\ a=c=d=f=0$ への導来制限で二つの錐を区別できる。
+残る群は $(1,u^{-2},u)$ で、枠の次数は $s-4l$ となる。
+$A_j$ は可縮、$D'_0$ は微分零である。
+後者の基底の次数は $\mathcal N$ の $-16$ に $12$ を加え、
+外積生成元の次数 $9,1$ を用いて $-4,5,-3,6$ となる。
+$D'_1$ ではこれらが八ずつ上がる。従って $U,V$ の制限は
+$D'_0[2],D'_1[6]$ の制限に等しく、有限な非零次数分布が四ずれている。
+零ポテンシャルで指標一の点では全整数次数の分布で比較できる。
+
+最後に原点では摂動が消え、二つの交点射は通常の次数二の Ext の生成元になる。
+ここで使う補助次数は命題\ref{prop:fill-pair}において
+各外積生成元を $-1$ としたものなので、有限な Koszul 複体とその錐を復元できる。
+この読み替えを任意の因子化上の次数忘却関手としては用いない。
+命題\ref{prop:null}より四対象とも $\mathcal N_F$ に属する。
+錐の類を引き算すれば
+$([Q_1]-[Q_0])+([P_1]-[P_0])=e+d$ となる。
+\end{proof}
+
+\begin{proposition}[球面捻りと第三の錐]\label{prop:fill-third-lift}
+$D'_0\to D'_1$ を Cox 座標 $c$ の乗法とし、
+\[
+ Z=\operatorname{Cone}\big(A_1\xrightarrow{c\xi}D'_1[2]\big),\qquad
+ H_e=\operatorname{Cone}(D'_0\xrightarrow{c}D'_1)
+\]
+と置く。$Z$ も係数空間上固有な台を持つ。自然な三角
+\begin{equation}\label{eq:fill-three-cones}
+ H_e[1]\longrightarrow U\longrightarrow Z\longrightarrow H_e[2]
+\end{equation}
+は、$Q_2$ を可逆にすると、別稿\cite[命題4.4、定理4.7]{CyclicFilling}の
+評価三角
+\[
+ \mathcal V_1\longrightarrow K_1\longrightarrow F_2(2)[1]
+ \longrightarrow\mathcal V_1[1]
+\]
+を $t=Q_1Q_3$ で引き戻して $\Phi'$ を施したものと同型である。
+特に $Q_2,Q_3$ を非零定数に固定した直線上では
+$H_e[1]$ は $5$-球面対象の像であり、$Z$ はその球面捻りによる $U$ の像である。
+閉点における三対象の同型類は次の通りである。
+\[
+ \begin{array}{c|c}
+ \text{条件}&\text{同型類による分割}\\\hline
+ Q_2Q_1Q_3\ne0&\{U,V,Z\}\\
+ Q_2\ne0,\ Q_1Q_3=0&\{U,V\},\ \{Z\}\\
+ Q_2=0&\{U\},\ \{V\},\ \{Z\}
+ \end{array}
+\]
+係数原点で通常の複体に戻すと $Z_0$ も $\mathcal N_F$ に入り、
+\[
+ [Z_0]-[U_0]=e,\qquad [V_0]-[Z_0]=d .
+\]
+\end{proposition}
+\begin{proof}
+交点では $c$ は可逆なので $c\xi$ も射空間の生成元である。
+錐の間に $A_1$ 上で恒等、$D'_0$ 上で $c$ を使って射を作ると、
+八面体公理により式\eqref{eq:fill-three-cones}を得る。
+固有性は定理\ref{thm:fill-two-lifts}と同じである。
+
+$Q_2$ を可逆にして $\Phi'$ の逆を施す。
+以下の射の計算には別稿\cite[第4節]{CyclicFilling}を用いる。
+$\C[t]\to R_*$ は単射で $R_*$ はこの主イデアル整域上捩れなし、従って平坦である。
+有限自由な因子化の射複体と各重み部分はこの基底変換と可換である。
+$c\xi$ は $K_2\to K_3[1]$ の生成元 $u_2$ の単元倍となるので
+$Z$ は $F_2(2)[1]$ に対応する。さらに $U\to Z$ と $Z\to A_1[1]$ の合成は
+$U\to A_1[1]$ である。これは $K_1\to K_2[1]$ の生成元に対応する。
+実際、ある閉点で零ならばその点で三角が分裂して
+$\xi:A_1\to D'_0[2]$ が分裂単射になる。
+しかしその左逆は存在しない。逆方向の射は次数二に集中するからである。
+従ってこの合成は全閉点で非零である。
+また $\Hom(K_1,K_3[1])=\Hom(K_1,K_3[2])=0$ なので
+\[
+ \Hom(K_1,F_2(2)[1])\longrightarrow\Hom(K_1,K_2[1])
+\]
+は同型である。別稿の評価三角の第二射も $u_1$ を持ち上げるので、
+単元倍を調整すれば三角ごとの同型が従う。
+多変数の底で絶対的な球面性は主張していない。
+
+$t$ を可逆にすると $\mathcal V_1$ が消える。$t=0$ のファイバーでは
+$[K_1]-[F_2(2)[1]]=[K_1]+[K_2]+[K_3]$ が、別稿の定理4.5で扱う自己射有限部分の
+Grothendieck 群で非零である。この部分圏は充満なので周囲の圏でも同型にはならない。
+$Q_2=0$ の場合、前定理の固定点で $Z$ は $D'_1[2]$ に制限される。
+その次数分布は $U$ より八、$V$ より四だけ高い。
+最後に $Z_0=\operatorname{Cone}(P_1\to Q_1[2])$ なので、
+命題\ref{prop:null}と命題\ref{prop:K}から結論を得る。
+\end{proof}

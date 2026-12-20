@@ -354,26 +354,28 @@ $H^0=\C\vec A_2$ 加群の組成列によりこの二つの単純加群から生
 \end{remark}
 
 \subsection{二極の係数を固定した多項式族}
-$\alpha,\beta\ne0$ を固定し、$q=Q_1$ とする。この小節の $q$ は相対変数であり、
-底の座標とは独立である。$K=a^3de^4f$ と置く。
+$\alpha=Q_2,\ \beta=Q_3,\ q=Q_1$ とし、$\alpha$ だけを可逆とする。
+この小節の $q$ は底の座標とは独立である。
+$K=a^3de^4f$、$R_*=\C[\alpha^{\pm1},\beta,q]$、$B=\Spec R_*$ と置く。
 \begin{theorem}\label{thm:fill-polynomial-line}
-$\mathcal U\subset Y\times\mathbb A^1_q$ は $w+qK\ne1$ で与えられる開集合、
-あるいは $Y^\circ\times\mathbb A^1_q$ とする。次の $\C[q]$ 線形な同値がある。
+$\mathcal U\subset Y\times B$ は $w+qK\ne1$ で与えられる開集合、
+あるいは $Y^\circ\times B$ とする。次の $R_*$ 線形な同値がある。
 \begin{align*}
  \operatorname{MF}_1(\mathcal U,\alpha g+\beta g'+\beta qJ)
- &\simeq \operatorname{MF}_1(S_*\times\mathbb A^1_q,\beta qX_*)\\
- &\simeq \operatorname{MF}_3(\mathbb A^2_{x,y}\times\mathbb A^1_q,\beta q x^3).
+ &\simeq \operatorname{MF}_1(S_*\times B,\beta qX_*)\\
+ &\simeq \operatorname{MF}_3(\mathbb A^2_{x,y}\times B,\beta q x^3).
 \end{align*}
-各 $q=\lambda$ への導来制限についても、同じ選択でこれと可換な
-ファイバーごとの同値がある。特に $\lambda=0$ で右辺は零ポテンシャルの
+各係数の一部または全部を定数に固定する導来制限についても、
+同じ選択でこれと可換な同値がある。特に $\beta q=0$ で右辺は零ポテンシャルの
 因子化圏である。この場合に平面の零ファイバーの特異圏を用いてはいけない。
 \end{theorem}
 \begin{proof}
 局所化、双曲因子の除去、二回の壁越えの順に示す。
 全空間、各ファイバーとも $b,F_*$ による偏微分から
 臨界点で $b=F_*=0$ となり、従って $U_*$ に入り $w=0$ となる。
-$q\ne0$ なら $d$ に関して $F_*$ を固定した偏微分から $a^2e^3=0$、
-$q=0$ では自動的に $qK=0$ である。従って二つの開条件のいずれも臨界点を残す。
+$\beta q\ne0$ なら $d$ に関して $F_*$ を固定した偏微分から $a^2e^3=0$。
+$q=0$ では自動的に $qK=0$、$\beta=0$ では $F_*=\alpha f=0$ から
+$f=0$ となり、やはり $qK=0$ である。従って二つの開条件のいずれも臨界点を残す。
 周囲のポテンシャル $bF_*+\beta qX_*$ はどの場合も非零因子なので、
 定理\ref{thm:fill-graded}の局所化を共通開に適用できる。
 用いる二方向の開制限はパラメーターの制限と可換である。
@@ -382,9 +384,9 @@ $q=0$ では自動的に $qK=0$ である。従って二つの開条件のいず
 支配射なので平坦である。従って \cite[定理4.2]{HiranoLG} により
 引き戻しと双曲因子 $\mathcal H=(b,F_*)$ のテンソルが同値を与える。
 この表示は定理\ref{thm:fill-finite}の証明で述べた一項分解による。
-同じ関手を各ファイバーで使い、$\lambda\ne0$ なら既に同値である。
+係数の固定後にも $\beta q$ が恒等的に零でなければ同じ証明が使える。
 
-$\lambda=0$ では上の平坦性を使えないので、関手が同値であることを直接示す。
+$\beta q$ が恒等的に零の場合 では上の平坦性を使えないので、関手が同値であることを直接示す。
 $\mathcal H$ は $b$ を収縮、$F_*$ を外積とする一対の Koszul 因子化とし、
 二本の線束の全空間から $S_*$ への射影を使う。
 始域 $\operatorname{MF}_1(S_*,0)$ は微分零の同変束とそのシフトで分裂生成される。
@@ -419,22 +421,22 @@ $N$ 上で
 従って特異圏では $N_b$ 側の束で両側を生成する。
 $\mathcal H$ は $\Oo_{N_b}$ を表すため、これらは先の関手の像にある。
 これで零の場合の同値も従う。関手自体は同じ束のテンソルなので
-局所自由模型で $q=\lambda$ への制限と可換である。
+局所自由模型で係数の固定と可換である。
 
 最後に定理\ref{thm:fill-graded}と同じ二つの壁を使う。
-全空間で付加される座標 $q$ は重み零で、各層と固定部分に
-$\mathbb A^1_q$ が直積で加わるだけである。
+全空間で付加される三座標は重み零で、各層と固定部分に
+$B$ が直積で加わるだけである。
 \cite[定理3.5.2(b)とその証明]{BFKwall} は零切断を含む不変な切断に使え、
 二つの窓を定める重み区間を全空間と各ファイバーで共通に選べる。
 実際、固定部分への導来制限の後に各重みを取る操作は、
-重み零の $q-\lambda$ の錐と可換である。
+各パラメーターと定数の差の乗法の錐と可換である。
 従って窓の対象を導来制限しても同じ窓に入る。
 窓から両側への開制限が同値なのでその逆を含む比較も可換になる。
 最後のゲージ $a=d=1$ は $q$ に依存しない。
 \end{proof}
 
 \begin{corollary}\label{cor:fill-punctured}
-$\beta q=t$ と置く。定理\ref{thm:fill-polynomial-line}の左辺で
+$\alpha,\beta$ を非零定数に固定し、$\beta q=t$ と置く。定理\ref{thm:fill-polynomial-line}の左辺で
 全自己射の直和が $\C[q]$ 上有限生成である部分は、
 別稿\cite[定理1.1]{CyclicFilling}の三つの matching sphere の相対圏の
 分裂閉包付き導来圏と同値である。さらに $q=0$ の左辺の全圏は、
@@ -447,3 +449,5 @@ $\C[q]$ 線形同値は記した有限性を保ち、右辺は別稿の重みと
 \end{proof}
 これらは多項式模型に対する比較である。三因子の相対 wrapped 圏からの
 特殊化や、その五切断の像を指定する同値を与えてはいない。
+
+\input{sections/filling-windows}

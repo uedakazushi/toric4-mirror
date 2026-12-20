@@ -1,4 +1,4 @@
-"""cyclic-filling v0.1, 2026-12-20. Finite checks only. Run with Python 3 + SymPy."""
+"""cyclic-filling v0.2, 2026-12-20. Finite checks only. Run with Python 3 + SymPy."""
 from itertools import product
 import sympy as s
 
@@ -81,3 +81,38 @@ for size in range(3, 11):
     for winding in range(1, 5):
         check_weights(size, winding)
 print("Koszul matrices, Massey products, bar bracket (m=3..10) and weights (w=1..4) OK")
+
+
+def check_twists_and_cocores(m):
+    # The x-factor of V and K, and the two maps contributing to the pairing.
+    V = s.Matrix([[0, x**m], [t, 0]])
+    K = s.Matrix([[0, x], [t*x**(m-1), 0]])
+    p, j = s.diag(1, x**(m-1)), s.diag(x**(m-1), 1)
+    assert K*p == p*V and V*j == j*K
+    assert j*p == x**(m-1)*s.eye(2)
+    assert s.kronecker_product(j*p, s.eye(2))*iy == x**(m-1)*iy
+    delta = s.ones(m, 1)
+    diffs = s.Matrix([[(i == k)*1 - ((i-1) % m == k)*1 for k in range(m)]
+                      for i in range(m)])
+    assert diffs.rank() == m-1 and diffs*delta == s.zeros(m, 1)
+    twists = [s.eye(m)-delta*diffs.row(i) for i in range(m)]
+    total = s.eye(m)
+    for M in twists:
+        total *= M
+        assert all(M*N == N*M for N in twists)
+    assert total == s.eye(m)
+    # Coefficients of positive order with the supplementary y-exponent bound.
+    allowed = []
+    for order in range(1, 7):
+        for arity in range(0, 13, 2):
+            da = (m+1)*order-1+arity//2
+            db = order-1+arity//2
+            assert da-db == m*order and 2*(da-(m+1)*db) == m*(2-arity)
+            if db <= 0:
+                allowed.append((order, arity, da, db))
+    assert allowed == [(1, 0, m, 0)]
+
+
+for size in range(3, 11):
+    check_twists_and_cocores(size)
+print("Twist pairings, lattice actions and bounded curved terms (m=3..10) OK")

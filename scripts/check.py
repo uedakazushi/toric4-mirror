@@ -1,4 +1,4 @@
-"""toric4-mirror v0.16, 2026-12-20.  Python 3 + SymPy.  Exact identities only."""
+"""toric4-mirror v0.17, 2026-12-20.  Python 3 + SymPy.  Exact identities only."""
 import sympy as s
 r, q, y, A, B, k = s.symbols("r q y A B k")
 t, w = 1 + q + A/r, r + r**2*y
@@ -654,3 +654,73 @@ assert s.expand(b27*c27*K27 - 1 - Z27 + eta27*K27) == 0
 assert s.cancel(K27.subs(f27,1/(d27*(b27*c27+eta27))).subs(
     {b27:r27, c27:t27-1, eta27:-A27}) - 1/p27) == 0
 print("Polar complement and two local charts OK")
+
+def check_filling_windows():
+    """The two weight intervals, the folded differentials and the two extensions."""
+    a, b, c, d, e, f, t = s.symbols("a b c d e f t")
+    variables = a, b, c, d, e, f
+    # Rows are the two Cox degrees and twice the height.
+    weights = s.Matrix([[-2, -1, 0, 1, 1, 1],
+                        [1, 1, 1, -2, 0, -1],
+                        [0, 4, -4, 2, 0, -2]])
+
+    def deg(monomial):
+        powers = monomial.as_powers_dict()
+        return weights * s.Matrix([powers[v] for v in variables])
+
+    def frame(j, k):
+        u, v = [(0, 0), (1, 0), (0, 1)][j % 3]
+        return s.Matrix([1+u, v, 2*(j//3)-k])
+
+    X, Y = [e, a*e, a*d*e], [c, a*d*c, d*c]
+    for i in range(3):
+        bottom = frame(i, 0)
+        left, right = frame(i+1, 1), frame(i-4, 1)
+        top = frame(i-3, 2)
+        frames = [bottom, left, right, top]
+        for g in frames:
+            assert 1 <= g[0] <= 2 and 1 <= g[0]+2*g[1] <= 3
+        D = s.zeros(4)
+        D[0, 1], D[0, 2] = X[i], Y[i]
+        D[1, 3], D[2, 3] = -Y[(i+1) % 3], X[i-1]
+        D[1, 0] = t*X[(i+1) % 3]*X[i-1]
+        D[3, 2] = t*X[i]*X[(i+1) % 3]
+        assert (D*D).expand() == t*a**2*d*e**3*s.eye(4)
+        for dst in range(4):
+            for src in range(4):
+                if D[dst, src]:
+                    assert deg(D[dst, src])+frames[dst]-frames[src] == s.Matrix([0, 0, 1])
+        assert D.subs({a: 1, d: 1}) == s.Matrix([
+            [0, e, c, 0], [t*e**2, 0, 0, -c], [0, 0, 0, e], [0, 0, t*e**2, 0]])
+
+    shift = s.Matrix([0, 0, -1])
+    Na = deg(c**2*e**2)
+    Nd = Na + deg(f) + shift - 12*shift
+    G = frame(1, 1) + deg(c) - deg(c*e)
+    assert G == frame(-4, 1) + deg(e) - deg(c*e)
+    assert G == s.Matrix([1, 0, -1])
+    ca = lambda z: (z[0], z[2]+4*z[1])
+    cd = lambda z: (z[1], z[2])
+    assert ca(frame(1, 0)) == ca(Na)
+    assert cd(frame(2, 0)) == cd(Nd+shift)
+    assert ca(G) == ca(Na-deg(e)+shift)
+    assert cd(G+deg(a)) == cd(Nd+2*shift)
+    assert cd(G) == cd(Nd-deg(c)+6*shift)
+    assert ca(G+deg(d)) == ca(Na+7*shift)
+    residual = lambda z: z[2]-4*z[1]
+    # The d,f Koszul presentation before removing the hyperbolic factor.
+    even = Na-12*shift
+    exts = [deg(d)+shift, deg(f)+shift]
+    fibre = sorted(residual(even+u*exts[0]+v*exts[1]) for u in (0, 1) for v in (0, 1))
+    assert fibre == [-4, -3, 5, 6]
+    offsets = [residual(z) for z in (2*shift, -deg(c)+6*shift, -deg(c)+2*shift)]
+    assert [w-offsets[0] for w in offsets] == [0, 4, 8]
+    assert len({tuple(t+w for t in fibre) for w in offsets}) == 3
+    P0, P1, Q0, Q1 = s.eye(4).columnspace()
+    U, V, Z = Q0-P1, Q1-P0, Q1-P1
+    assert Z-U == Q1-Q0 and V-Z == P1-P0
+    assert s.Matrix.hstack(Z-U, V-Z).rank() == 2
+    print("All three window lifts, six differential entries per lift, shifts, fixed points and K-classes OK")
+
+
+check_filling_windows()

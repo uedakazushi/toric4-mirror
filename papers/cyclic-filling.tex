@@ -41,7 +41,7 @@
 \setlength{\emergencystretch}{2em}
 \title{四次元 \texorpdfstring{$A$}{A} 型 Milnor ファイバーの部分充填と\\環状に並ぶ球面の高次積}
 \author{}
-\date{2026年12月20日\quad v0.1\quad 研究草稿}
+\date{2026年12月20日\quad v0.2\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -54,7 +54,10 @@
 零ファイバーでは $m$ 個の類が独立であり、非零ファイバーでは一つを除く鎖が
 残りの対象を生成する。全空間で $t$ の可逆化により消える部分を記述する。
 また、穿孔側の骨格を環状の球面の和として求め、零ポテンシャルの全因子化圏と
-穿孔側の wrapped 圏を同定する。相対族としての比較はコンパクトな球面の上で行う。
+穿孔側の wrapped 圏を同定する。可逆化の核の生成対象は全空間で五次元の球面対象となり、
+その捻りが一つの球面を残りの反復錐に移す。
+余芯と球面の間の射を保つ一次変形には非零曲率が必要であり、
+周回次数を保つ余芯の曲率付き変形の形式正規形を決定する。
 \end{abstract}
 \tableofcontents
 
@@ -133,6 +136,21 @@ $M\setminus D$ の完備化は環状に並べた $m$ 個の $T^*S^4$ の plumbin
 wrapped 圏の範囲は第\ref{sec:ring-plumbing}節で明記する。
 \end{proof}
 
+\paragraph{核に沿う捻りと余芯の変形}
+長さ $m$ の層 $\mathcal V_i=\C[t,x,y]/(x^m,y)(-i)$ が
+$t$ を可逆にすると消える。定理\ref{thm:ring-twist}では、これらの対象の
+$5$-球面捻りを計算する。捻りは $t$ の可逆化後には恒等になり、
+全空間の $K_0$ の $m$ 類が張る格子には階数 $m-1$ の自由アーベル群として作用する。
+三次では $K_i$ を残り二つの錐に移す操作を全空間で説明できる。
+
+一方、余芯を含む相対圏には曲率が不可欠である。
+命題\ref{prop:ring-obstruction}では、一つの余芯の球面への射だけでも、
+曲率零の変形に対する一次障害が一周する積から従うことを示す。
+定理\ref{thm:ring-curved}では余芯の間の周回次数を保つ曲率付き変形を仮定し、
+一次項が非零なら、形式的な基底変更と高次の同型により
+元の積と $t x^m$ の曲率に帰着する。多項式性には別の台の条件を与える。
+この部分は幾何的な相対 wrapped 圏の存在を示すものではない。
+
 \subsection{先行研究と比較の範囲}
 Khovanov--Seidel \cite[第6c節]{KS} と Maydanskiy--Seidel
 \cite[第7節、式(9.5)]{MS} は弧と球面を対応させ、平面での半捻りを
@@ -153,6 +171,23 @@ plumbing の計算を使う。Jeong--Karaba\c{s}--Lee \cite[定理1.4、1.5]{JKL
 非正の次数構造に対し proper 加群とコンパクトな対象の生成を扱っている。
 ここでは留数形式の次数で正次数の閉路が残る。平面上の重み付き加群に移すことで
 この場合にも生成を証明する。非正条件を外した一般の plumbing への拡張は主張しない。
+
+複素二次元では Pascaleff \cite[第5.2節、図3]{Pasc} が
+$\{xy-1=r^m,\ r\ne0\}$ の環状の matching sphere による骨格を記述している。
+Lekili \cite[命題3.11]{Lek} の乗法的前射影代数の可換パラメーターでの表示にも、
+二変数の単項式を巡回指標で分ける計算がある。
+また Hendricks--Mak--Raghunath \cite[第3.2節、定義3.4]{HMR} は
+環状の組合せに伴う Floer 複体に、因子との交点を数える次数零の変数と
+相対巻き数を導入している。本稿では四球面の全入力数の演算を保持する。
+
+整数次数を忘れたアフィン型の前射影代数の McKay 表示は
+Etingof--Ginzburg \cite[命題6.3.1]{EG} にも現れる。
+Hong--Lau--Tan \cite[仮定3.1、命題6.2、注意6.3]{HLT} の
+plumbing の局所ミラーは完備 Ginzburg 代数であり、
+高次元での同命題の証明では交点射の次数を正に選ぶ。
+ここでは留数形式による次数和 $m-2$ を保つので順方向の全てを正にはできない。
+第\ref{sec:ring-plumbing}節の代数は矢の長さで完備化せず、
+第\ref{sec:ring-curved}節でも相対変数についてのみ完備化する。
 
 高次積がポテンシャルの係数を読む計算は
 Dyckerhoff \cite[定理5.8、5.9]{Dyck}、
@@ -183,12 +218,20 @@ $m=3$ の非零係数では式\eqref{eq:ring-koszul-triangle}により
 \input{sections/cyclic-koszul}
 \input{sections/cyclic-stein}
 \input{sections/cyclic-plumbing}
+\input{sections/cyclic-curved}
 
 \begin{thebibliography}{99}
 \bibitem{AS} M.~Abouzaid, I.~Smith, \emph{Exact Lagrangians in plumbings},
 \href{https://arxiv.org/abs/1107.0129}{arXiv:1107.0129}.
 \bibitem{Dyck} T.~Dyckerhoff, \emph{Compact generators in categories of matrix factorizations},
 \href{https://arxiv.org/abs/0904.4713}{arXiv:0904.4713}.
+\bibitem{EG} P.~Etingof, V.~Ginzburg, \emph{Noncommutative complete intersections and matrix integrals},
+\href{https://arxiv.org/abs/math/0603272}{arXiv:math/0603272}.
+\bibitem{HMR} K.~Hendricks, C.~Y.~Mak, S.~Raghunath,
+\emph{Symplectic annular Khovanov homology and fixed point localizations},
+\href{https://arxiv.org/abs/2408.06453}{arXiv:2408.06453}.
+\bibitem{HLT} H.~Hong, S.-C.~Lau, J.~Tan, \emph{Mirror functor for deformed preprojective algebras},
+\href{https://arxiv.org/abs/2608.05764}{arXiv:2608.05764}.
 \bibitem{JKL} W.~Jeong, D.~Karaba\c{s}, S.~Lee,
 \emph{Proper modules over Ginzburg dg algebras and compact Fukaya categories of plumbings},
 \href{https://arxiv.org/abs/2605.08969}{arXiv:2605.08969}.
@@ -196,10 +239,14 @@ $m=3$ の非零係数では式\eqref{eq:ring-koszul-triangle}により
 \href{https://arxiv.org/abs/2405.10783}{arXiv:2405.10783}.
 \bibitem{KS} M.~Khovanov, P.~Seidel, \emph{Quivers, Floer cohomology, and braid group actions},
 \href{https://arxiv.org/abs/math/0006056}{arXiv:math/0006056}.
+\bibitem{Lek} Y.~Lekili, \emph{Kodaira fibres and wrapped Floer cohomology},
+\href{https://arxiv.org/abs/2609.23884}{arXiv:2609.23884}.
 \bibitem{LU} Y.~Lekili, K.~Ueda, \emph{Homological mirror symmetry for Milnor fibers of simple singularities},
 \href{https://arxiv.org/abs/2004.07374}{arXiv:2004.07374}.
 \bibitem{MS} M.~Maydanskiy, P.~Seidel, \emph{Lefschetz fibrations and exotic symplectic structures on cotangent bundles of spheres},
 \href{https://arxiv.org/abs/0906.2230}{arXiv:0906.2230}.
+\bibitem{Pasc} J.~Pascaleff, \emph{Examples of homological mirror symmetry via Zariski descent},
+\href{https://arxiv.org/abs/2611.14310}{arXiv:2611.14310}.
 \bibitem{PS} T.~Perutz, N.~Sheridan, \emph{Constructing the relative Fukaya category},
 \href{https://arxiv.org/abs/2203.15482}{arXiv:2203.15482}.
 \bibitem{Quartic} P.~Seidel, \emph{Homological mirror symmetry for the quartic surface},
@@ -210,6 +257,8 @@ $m=3$ の非零係数では式\eqref{eq:ring-koszul-triangle}により
 \href{https://doi.org/10.4171/063}{EMS, 2008}.
 \bibitem{SeidelMilnor} P.~Seidel, \emph{Lagrangian homology spheres in $(A_m)$ Milnor fibres via $\C^*$-equivariant $A_\infty$ modules},
 \href{https://arxiv.org/abs/1202.1955}{arXiv:1202.1955}.
+\bibitem{ST} P.~Seidel, R.~Thomas, \emph{Braid group actions on derived categories of coherent sheaves},
+\href{https://arxiv.org/abs/math/0001043}{arXiv:math/0001043}.
 \bibitem{Sheridan} N.~Sheridan, \emph{On the homological mirror symmetry conjecture for pairs of pants},
 \href{https://arxiv.org/abs/1012.3238}{arXiv:1012.3238}.
 \bibitem{XL} B.~Xie, Y.~Li, \emph{Plumbings of lens spaces and crepant resolutions of compound $A_n$ singularities},
