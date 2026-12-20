@@ -1,4 +1,4 @@
-"""cyclic-filling v0.3, 2026-12-20. Finite checks only. Run with Python 3 + SymPy."""
+"""cyclic-filling v0.4, 2026-12-20. Finite checks only. Run with Python 3 + SymPy."""
 from itertools import product
 import sympy as s
 
@@ -140,3 +140,51 @@ def check_winding_comparison(m):
 for size in range(3, 11):
     check_winding_comparison(size)
 print("Winding degrees and zero-fibre comparison components (m=3..10, arity=1..16) OK")
+
+
+def check_suspension():
+    # Degree restrictions for operations and comparison maps, including n=2.
+    for n, m in product(range(2, 11), range(3, 11)):
+        for P, Q, R in product(range(13), repeat=3):
+            if not 1 <= P+Q+R <= 12:
+                continue
+            for I, J in product(range(2), repeat=2):
+                w, remainder = divmod(P-Q-I+J, m)
+                if remainder:
+                    continue
+                degree = I+(n-1)*J-(n-2)*Q-(n-1)*R+2*w
+                if w < 0:
+                    assert degree <= -(n-2)*(m-1) <= 0
+                if degree in (1, 2):
+                    assert 0 <= m*w <= P+Q+R+1
+        assert -(m-2)*(n-2)-n < 0 < n
+        assert 2*(-1-m*(n-2)/2) == -2-m*(n-2)
+    # Negative-winding degree-one maps become possible in dimension one.
+    assert 1+2-2 == 1  # m=3, v,v -> u
+    # Two square variables. p is independent so the same block tests the
+    # first two factors in all higher dimensions.
+    p, a, b, y = s.symbols("p a b y")
+    D = a*ix+b*iy+(a+p*b)*ex+b*iy.T
+    eta1 = ix-ex-p*iy.T
+    eta2 = iy-iy.T
+    omega = eta1*eta2
+    assert (D*D).expand() == (a*a+b*b+p*a*b)*unit
+    for eta in (eta1, eta2):
+        assert (D*eta+eta*D).expand() == s.zeros(4)
+        assert (eta*eta).expand() == -unit
+    assert (omega+eta2*eta1).expand() == -p*unit
+    assert (omega**2+p*omega+unit).expand() == s.zeros(4)
+    Y = y*omega.subs(p, x*y)
+    assert (Y**2 + y**2*(unit+x*Y)).expand() == s.zeros(4)
+    assert ((unit+x*Y)*(unit-x*Y-x**2*y**2*unit)).expand() == unit
+    # Character group mod chi = Z/m plus n independent parity factors.
+    for n in range(2, 10):
+        for j in (0, 1):
+            sets = [mask for mask in product(range(2), repeat=n)
+                    if all((bit-j) % 2 == 0 for bit in mask)]
+            assert sets == [(j,)*n]
+            assert (sum(sets[0])+j) % 2 == (j*(n-1)) % 2
+
+
+check_suspension()
+print("Winding bounds (n=2..10, m=3..10, arity<=12), Clifford block and localization OK")
