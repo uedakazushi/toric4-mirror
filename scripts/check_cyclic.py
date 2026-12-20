@@ -1,0 +1,83 @@
+"""cyclic-filling v0.1, 2026-12-20. Finite checks only. Run with Python 3 + SymPy."""
+from itertools import product
+import sympy as s
+
+x, y, t = s.symbols("x y t")
+iota = s.Matrix([[0, 1], [0, 0]])
+ix = s.kronecker_product(iota, s.eye(2))
+iy = s.kronecker_product(s.diag(1, -1), iota)
+ex = ix.T
+unit = s.eye(4)
+
+
+def check_massey(m):
+    D = x*ix + y*iy + t*x**(m-1)*ex
+    assert (D*D).expand() == t*x**m*unit
+    A = {j: -t*x**(m-1-j)*ex for j in range(1, m)}
+    A[1] += ix
+    for j in range(1, m+1):
+        p = sum((A[k]*A[j-k] for k in range(1, j)), s.zeros(4))
+        if j < m:
+            assert (D*A[j] + A[j]*D - p).expand() == s.zeros(4)
+        else:
+            assert p.expand() == -t*unit
+    assert (A[1]*iy + iy*A[1]).expand() == s.zeros(4)
+
+
+def check_weights(m, w):
+    # Coefficients of the invariant Koszul complex in degrees 1 and 2.
+    # P,Q denote the multiplicities of the two derivative symbols.
+    found = {1: set(), 2: set()}
+    for I, J in product(range(2), repeat=2):
+        for Q in range(w + 4):
+            P = m*w + Q + I - J
+            degree = I + 3*J - 2*Q + 2*w
+            if P >= 0 and degree in found:
+                found[degree].add((I, J, P, Q))
+    d = (m+1)*w
+    assert found[1] == {(1, 0, d+1, w), (0, 1, d, w+1)}
+    assert found[2] == {(0, 0, d-1, w-1), (1, 1, d+1, w+1)}
+
+
+def b2(a, b):
+    # Return the bar coefficient and exterior basis letter (u v = z).
+    if a == "e":
+        return 1, b
+    if b == "e":
+        return (-1 if a in "uv" else 1), a
+    return {("u", "v"): (-1, "z"), ("v", "u"): (1, "z")}.get((a, b), (0, "e"))
+
+
+def high(word):
+    if set(word) <= {"u", "z"}:
+        return {0: (1, "e"), 1: (1, "v")}.get(word.count("z"), (0, "e"))
+    return 0, "e"
+
+
+def check_bracket(m):
+    # Only words with at most two non-u letters can contribute.
+    from itertools import combinations
+    for n in range(3):
+        for positions in combinations(range(m+1), n):
+            for letters in product("evz", repeat=n):
+                word = ["u"]*(m+1)
+                for j, a in zip(positions, letters):
+                    word[j] = a
+                coeff = {a: 0 for a in "euvz"}
+                for width in (2, m):
+                    for j in range(m+2-width):
+                        before, block, after = word[:j], word[j:j+width], word[j+width:]
+                        sign = (-1)**sum(a in "ez" for a in before)
+                        c, b = b2(*block) if width == 2 else high(block)
+                        args = before + [b] + after
+                        d, out = high(args) if width == 2 else b2(*args)
+                        coeff[out] += sign*c*d
+                assert not any(coeff.values()), (word, coeff)
+
+
+for size in range(3, 11):
+    check_massey(size)
+    check_bracket(size)
+    for winding in range(1, 5):
+        check_weights(size, winding)
+print("Koszul matrices, Massey products, bar bracket (m=3..10) and weights (w=1..4) OK")
