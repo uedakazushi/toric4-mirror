@@ -1,4 +1,4 @@
-"""toric4-mirror v0.11, 2026-12-19.  Python 3 + SymPy.  Exact identities only."""
+"""toric4-mirror v0.13, 2026-12-20.  Python 3 + SymPy.  Exact identities only."""
 import sympy as s
 r, q, y, A, B, k = s.symbols("r q y A B k")
 t, w = 1 + q + A/r, r + r**2*y
@@ -409,3 +409,41 @@ for cone in lower:
             possible.append(d)
     assert possible == [(0,0,0)], (cone,possible)
 print("Unique integral translates of all five simplices into P OK")
+
+
+# Relative filling: Jacobian, orders, and toric potential (section 22).
+T, W_A, U, V = s.symbols("T W_A U V")
+q_rel, y_rel = T-1-A/r, (W_A-r)/r**2
+p_rel, s_rel = r*T-r-A, W_A-r
+jac_rel = s.Matrix([r, q_rel, y_rel]).jacobian([r,T,W_A]).det()
+assert s.cancel(jac_rel/(r*q_rel*y_rel) - 1/(p_rel*s_rel)) == 0
+assert s.expand(h.subs(r,-A)-A**2*(A*B-1)) == 0
+assert s.expand(r+A-h-r**2*(1+B*r)) == 0
+a_rel = [(0,0,0),(1,0,0),(0,1,-1),(0,1,0),(0,0,1),(1,-1,-1)]
+nu1, nu2, nu3 = (-3,-2,1), (1,0,0), (1,1,0)
+def vals_rel(nu,j=0):
+    return tuple(sum(x*y for x,y in zip(a,nu))+j for a in a_rel)
+assert vals_rel(nu1) == (0,-3,-3,-2,1,-2)
+assert vals_rel(nu2) == (0,1,0,0,0,1)
+assert vals_rel(nu3) == (0,1,1,1,0,0)
+assert vals_rel(nu1,3) == (3,0,0,1,4,1)
+assert vals_rel(tuple(a+b for a,b in zip(nu1,nu3)),2) == (2,0,0,1,3,0)
+for N in range(1,101):
+    assert -min(vals_rel(tuple(N*a+b for a,b in zip(nu1,nu2)))) == 3*N
+    assert -min(vals_rel(tuple(N*a+b for a,b in zip(nu1,nu3)))) == 3*N-1
+z1,z2,z3,z4,z5,z6,C2,C3,Q1=s.symbols("z1 z2 z3 z4 z5 z6 C2 C3 Q1")
+coords_rel=(z1,z2,z3,z4,z5,z6)
+def mon_rel(nu,j,chart):
+    return s.prod(coords_rel[i-1]**vals_rel(nu,j)[i-1] for i in chart)
+assert mon_rel(nu2,0,[1,2,4,6]) == z2*z6
+assert mon_rel(nu3,0,[1,2,4,6]) == z2*z4
+assert mon_rel((-1,0,0),1,[1,2,4,6]) == z1*z4
+assert mon_rel((-1,0,-1),1,[1,2,5,6]) == z1*z6
+Krel=mon_rel(nu1,3,[1,2,5,6])
+Jrel=mon_rel(tuple(a+b for a,b in zip(nu1,nu3)),2,[1,2,5,6])
+assert Krel==z1**3*z5**4*z6
+assert Jrel==z1**2*z5**3
+Wrel=z2*(C2*z6+C3)+Q1*(z2*z6*Krel+Jrel)
+for Z in [z1,z2,z5,z6]:
+    assert s.cancel(s.diff(Wrel,Z).subs({z2:0,z5:0,z6:-C3/C2}))==0
+print("Relative filling: Jacobian, boundary orders, toric weights and critical locus OK")
