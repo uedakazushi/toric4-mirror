@@ -1,4 +1,4 @@
-"""cyclic-filling v0.4, 2026-12-20. Finite checks only. Run with Python 3 + SymPy."""
+"""cyclic-filling v0.5, 2026-12-20. Finite checks only. Run with Python 3 + SymPy."""
 from itertools import product
 import sympy as s
 
@@ -188,3 +188,100 @@ def check_suspension():
 
 check_suspension()
 print("Winding bounds (n=2..10, m=3..10, arity<=12), Clifford block and localization OK")
+
+
+
+def check_reconstruction():
+    """Finite checks of the two gradings, the relative cone and transfer trees."""
+    from collections import Counter
+    from functools import lru_cache
+    from itertools import product
+    from math import gcd
+
+    for n, m in product(range(2, 11), range(3, 11)):
+        s = n - 2
+        step = (m*s + 2)//gcd(s, 2), 2//gcd(s, 2)
+
+        def degree(i, j, a, b):
+            # A monomial in e_i R e_j, computed arrow by arrow from the left.
+            pos, d = i, 0
+            for _ in range(a):
+                d += 2*(pos == m-1)
+                pos = (pos+1) % m
+            for _ in range(b):
+                pos = (pos-1) % m
+                d -= s + 2*(pos == m-1)
+            assert pos == j and m*(d+s*b) == 2*(a-b+i-j)
+            return d
+
+        for i in range(m):
+            counts = Counter()
+            for a, b in product(range(2*step[0]+13), range(13)):
+                j = (i+a-b) % m
+                d = degree(i, j, a, b)
+                counts[j, d, b-a] += 1
+                if d == 0 and i == j:
+                    assert (a, b) == (step[0]*(b//step[1]), step[1]*(b//step[1]))
+            assert counts[i, 0, 0] == (13 if n == 2 else 1)
+            assert n == 2 or max(counts.values()) == 1
+
+            # Cone of G_{i-1}[-beta] -> G_i. Terms are source, target,
+            # X-exponent, Y-exponent, t-exponent and integer coefficient.
+            prev, nxt = (i-1) % m, (i+1) % m
+            beta = degree(i, prev, 0, 1)
+            sign = 1 if beta % 2 == 0 else -1
+            vertex = i, nxt, prev, i
+            deg = 0, 2*(i == m-1)-1, beta-1, -n
+            ell = 0, -1, 1, 0
+            D = [(0, 1, m-1, 0, 1, 1), (1, 0, 1, 0, 0, 1),
+                 (2, 3, m-1, 0, 1, -sign), (3, 2, 1, 0, 0, -sign),
+                 (2, 0, 0, 1, 0, 1), (3, 1, 0, 1, 0, sign)]
+            for u, v, a, b, t, c in D:
+                assert deg[v] + degree(vertex[v], vertex[u], a, b) == deg[u] + 1
+                assert ell[v] + b-a+m*t == ell[u]
+
+            def compose(left, right):
+                total = Counter()
+                for (j, k, a, b, t, c), (i0, j0, p, q, w, r) in product(left, right):
+                    if j == j0:
+                        total[i0, k, a+p, b+q, t+w] += c*r
+                return Counter({term: c for term, c in total.items() if c})
+
+            def scalar(a, b, t):
+                return Counter((k, k, a, b, t) for k in range(4))
+
+            assert compose(D, D) == scalar(m, 0, 1)
+            ht = [(u, v, a, b, 0, c) for u, v, a, b, t, c in D if t]
+            hy = [(0, 2, 0, 2*m-1, 0, 1), (1, 3, 0, 2*m-1, 0, sign)]
+            for h, target in [(ht, scalar(m, 0, 0)), (hy, scalar(0, 2*m, 0))]:
+                total = compose(D, h)
+                total.update(compose(h, D))
+                assert {term: c for term, c in total.items() if c} == target
+
+    @lru_cache(None)
+    def tree(r, q):
+        # Pairs (sum of input lengths, output length) for non-leaf roots.
+        def branch(a, b):
+            if (a, b) == (1, 0):
+                return {(h, h) for h in range(-2, 3)}
+            return {(u, v+1) for u, v in tree(a, b) if v < 2}
+
+        states = {(0, 0)} if (r, q) == (0, 1) else set()
+        if q:
+            states.update((u, v+1) for u, v in branch(r, q-1) if v < 2)
+        for a, b in product(range(r+1), range(q+1)):
+            if 0 < a+b < r+q:
+                for (u, v), (w, z) in product(branch(a, b), branch(r-a, q-b)):
+                    if abs(v+z) <= 2:
+                        states.add((u+w, v+z))
+        return states
+
+    for r, q in product(range(13), range(13)):
+        for u, v in tree(r, q):
+            assert v-u == r-2+2*q and 2*q <= r+4
+    assert all(tree(r, (r+4)//2) for r in range(13))
+    print("Bidegrees and cone homotopies (n=2..10, m=3..10), transfer trees (r,q<=12) OK")
+
+
+if __name__ == "__main__":
+    check_reconstruction()

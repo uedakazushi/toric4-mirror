@@ -1,4 +1,4 @@
-"""toric4-mirror v0.17, 2026-12-20.  Python 3 + SymPy.  Exact identities only."""
+"""toric4-mirror v0.18, 2026-12-20.  Python 3 + SymPy.  Exact identities only."""
 import sympy as s
 r, q, y, A, B, k = s.symbols("r q y A B k")
 t, w = 1 + q + A/r, r + r**2*y

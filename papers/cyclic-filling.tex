@@ -39,39 +39,79 @@
 \newcommand{\Tw}{\operatorname{Tw}}
 \newcommand{\thick}{\operatorname{thick}}
 \setlength{\emergencystretch}{2em}
-\title{四次元 \texorpdfstring{$A$}{A} 型 Milnor ファイバーの部分充填と\\環状に並ぶ球面の高次積}
+\title{\texorpdfstring{$A$}{A} 型 Milnor ファイバーの部分充填と\\相対 wrapped 深谷圏の形式的懸垂}
 \author{}
-\date{2026年12月20日\quad v0.4\quad 研究草稿}
+\date{2026年12月20日\quad v0.5\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
-複素次元 $n\ge2$ の $A_{m-1}$ Milnor ファイバーから正則な一ファイバーを除き、
-穿孔を囲む $m$ 本の弧に対応する球面を考える。絶対圏の形式的な鎖と最後の錐から、
-交点数で重みを戻すことにより相対圏を一つの巡回圏の次数 $n$ の自明拡大として求める。
-次元を一つ上げる操作はこの対の代数的懸垂になる。
-以下の四次元での計算ではさらに変形の剛性と余芯を調べる。
-除いた因子との交点を次数零の変数 $t$ で数えると、
-一周する $m$ 項積が符号を除いて $t$ 倍の単位になる。
-これが全ての高次積を多項式環上の同型まで決定することを示し、
-ポテンシャル $t x^m$ の原点の Koszul 因子化とその指標シフトに対応させる。
-零ファイバーでは $m$ 個の類が独立であり、非零ファイバーでは一つを除く鎖が
-残りの対象を生成する。全空間で $t$ の可逆化により消える部分を記述する。
-また、穿孔側の骨格を環状の球面の和として求め、零ポテンシャルの全因子化圏と
-穿孔側の wrapped 圏を同定する。可逆化の核の生成対象は全空間で五次元の球面対象となり、
-その捻りが一つの球面を残りの反復錐に移す。
-余芯と球面の間の射を保つ一次変形には非零曲率が必要であり、
-穿孔側で幾何的に決まる周回次数を保つ余芯の曲率付き変形の形式正規形を決定する。
-余芯と球面を含む相対圏が存在すれば、さらに球面をその圏内で
-余芯から作る Koszul 因子化と同定できる。
+複素次元 $n$ の $A_{m-1}$ Milnor ファイバーから正則な一ファイバーを除く。
+$m\ge3,\ n\ge3$ のとき、除いた因子を囲む $m$ 個の matching sphere 上の
+交点数付き演算は、穿孔側の全 wrapped 深谷圏の周回次数を保つ曲率付き形式変形を
+同型を除いて一意に定める。鍵は、球面への Hochschild 余鎖の制限が
+周回次数ごとに擬同型になることである。
+その曲率零の捻りの圏を同変行列因子化で記述し、余芯代数の随伴次数環から
+次元を上げる懸垂を与える。余芯と球面を同時に保つ次元間の完全関手には障害がある。
+複素二次元では穿孔側に中心局所化が必要で、二重中心化に完備化が現れる。そこで球面の一次変形類の正則性による延長判定を与える。
+別に、球面上の相対積と代数側の全因子化圏は $n\ge2$ で多項式環上で求める。
+非コンパクトな境界を持つ相対円板の直接計数と形式変形との一致は未解決である。
 \end{abstract}
 \tableofcontents
 
 \section{序論}
 $m\ge3$ とする。$h$ は単根のみを持つ複素 $m$ 次多項式で、$h(0)\ne0$ とする。
 \[
- M=\{z_1^2+\cdots+z_4^2=h(r)\},\qquad D=\{r=0\}\subset M .
+ M_n=\{(r,z)\in\C\times\C^n:\textstyle\sum_j z_j^2=h(r)\},\qquad
+ D_n=\{r=0\}\cap M_n,\qquad M_n^\times=M_n\setminus D_n .
 \]
-根を頂点とし $0$ を囲む多角形の辺に沿って、隣と一点で交わる matching sphere
+$z_{n+1}^2$ を加える操作はこの対の懸垂である。
+本稿の問題は、$D_n$ を埋め戻す相対演算を残して、
+穿孔側の wrapped 深谷圏が懸垂でどう変わるかを求めることである。
+留数形式の次数を用い、交点数を記録する変数 $t$ の次数は零とする。
+
+\paragraph{主結果}
+根を結んで穿孔を一周する $m$ 個の球面を取る。
+定理\ref{thm:ring-extension}は、$n\ge3$ ではこの球面上の相対演算だけから
+全 wrapped 圏の曲率付き形式変形を構成する。$t=0$ での球面は
+コンパクト部分を生成するが、全体は生成しない。それにもかかわらず、
+周回次数 $\ell$ の変化を固定すると、球面への制限は
+変形を支配する余鎖複体上で擬同型となる（補題\ref{lem:ring-restriction}）。
+実際、球面への射を通じて余芯を調べると一旦完備化が現れるが、
+両端点と二つの次数を固定すると単項式は高々一つしか残らない。
+
+命題\ref{prop:ring-mixed-form}と定理\ref{thm:ring-wrapped-suspension}により、
+余芯上の標準形は $XY=YX$ を満たす環状の倍化箙であり、
+\[
+ |X_i|=2\mathbf 1_{i=m-1},\quad |Y_i|=2-n-|X_i|,\quad
+ \ell(X_i)=-1,\quad \ell(Y_i)=1,\quad W=tX^m
+\]
+となる。曲率零の有限捻りを取り、直和因子を許すと、全対象で
+完備係数上の同変行列因子化と同値になる。零次余芯代数の正の周回次数が生成する
+イデアルで随伴次数環を取り、第 $b$ 段の次数を $b$ 下げて同じ構成を行うと、
+次の次元の全圏を得る。一方、零次で余芯と球面をともに対応させる
+完全関手は存在しない（命題\ref{prop:ring-marked-obstruction}）。
+さらに次元を上げるとき、このように余芯を指定すれば、少なくとも二つの
+球面の像がコンパクト部分の外に出る。この下界は鋭い（例\ref{ex:ring-marked-sharp}）。
+
+曲面では、零次の混合圏を固定した延長問題は
+$\C[[XY]]$ の一つの元が $\C[XY,(1+XY)^{-1}]$ に入るかどうかに帰着する
+（命題\ref{prop:ring-surface-test}）。幾何的な球面変形と抽象的に同型でも、
+零次の貼り方によっては延長できない。実際の零次比較での判定は残る。
+
+本稿の相対 wrapped 圏は定義\ref{def:ring-extension}と
+式\eqref{eq:ring-relative-full}の意味で形式的である。
+因子と交わる円板を直接数えるのは球面部分である。
+非コンパクトな境界条件でも同様の計数ができれば、定義の条件を確かめるだけで
+比較が得られる。内部の閉弦入力を使う別の実現には命題\ref{prop:ring-bulk}の
+十分条件を与える。これらを $t=1$ への代入とは区別する。
+代数側では定理\ref{thm:ring-whole}が多項式環上の全因子化圏を扱う。
+
+\paragraph{四次元での幾何的入力と応用}
+まず $n=4$ で
+\[
+ M=\{z_1^2+\cdots+z_4^2=h(r)\},\qquad D=\{r=0\}\subset M
+\]
+と置く。根を頂点とし $0$ を囲む多角形の辺に沿って、隣と一点で交わる matching sphere
 $L_0,\ldots,L_{m-1}$ を取る。$M\setminus D$ で見えていた一周が $M$ では縮む。
 その効果を高次積の形で決め、ミラーの側で何が消えるのかを調べる。
 
@@ -174,7 +214,9 @@ $5$-球面捻りを計算する。捻りは $t$ の可逆化後には恒等に�
 元の積と $t x^m$ の曲率に帰着する。多項式性には別の台の条件を与える。
 命題\ref{prop:ring-relative-identification}ではさらに混合射を仮定し、
 球面と Koszul 因子化の同型を $t$ 進で持ち上げる。
-この部分は幾何的な相対 wrapped 圏の存在を示すものではない。
+この四次元での計算は球面上の変形を指定しない場合にも使える。
+第\ref{sec:ring-reconstruction}節では球面部分を固定して同時に変形することで、
+混合演算の形式的な存在も得る。
 
 \subsection{先行研究と比較の範囲}
 Khovanov--Seidel \cite[第6c節]{KS} と Maydanskiy--Seidel
@@ -209,10 +251,10 @@ $t x^m$ を含む候補はその形からも得られる。
 二次項を含む本稿の球面のラベル付き同定には用いない。
 本稿では特に交点を一因子だけで数え、指定した対象の比較とその特殊化を直接証明する。
 
-穿孔側では Karaba\c{s}--Lee \cite[系6.9]{KL} の任意の次数構造に関する
+穿孔側では Karaba\c{s}--Lee \cite[系6.9、6.15]{KL} の任意の次数構造に関する
 plumbing の計算を使う。Jeong--Karaba\c{s}--Lee \cite[定理1.4、1.5]{JKL} は
 非正の次数構造に対し proper 加群とコンパクトな対象の生成を扱っている。
-ここでは留数形式の次数で正次数の閉路が残る。平面上の重み付き加群に移すことで
+ここでは留数形式の次数で正次数の閉路が残る。二つの中心元の冪による台の制限を通じて
 この場合にも生成を証明する。非正条件を外した一般の plumbing への拡張は主張しない。
 
 複素二次元では Pascaleff \cite[第5.2節、図3]{Pasc} が
@@ -221,7 +263,20 @@ Lekili \cite[命題3.11]{Lek} の乗法的前射影代数の可換パラメー�
 二変数の単項式を巡回指標で分ける計算がある。
 また Hendricks--Mak--Raghunath \cite[第3.2節、定義3.4]{HMR} は
 環状の組合せに伴う Floer 複体に、因子との交点を数える次数零の変数と
-相対巻き数を導入している。本稿では四球面の全入力数の演算を保持する。
+相対巻き数を導入している。本稿では球面の全入力数の演算を保持する。
+
+変形の制限に用いる一般原理は Keller \cite[第4.6節]{KellerHH} の
+Hochschild 複体の比較である。ここでは周回次数ごとの二重中心化の検証と、
+球面上の同定を混合圏上で合わせる補題\ref{lem:ring-mixed-lift}が必要になる。
+Pomerleano--Seidel \cite[命題6.2.1]{PomSei} は閉弦の Maurer--Cartan 元から
+内部入力を持つ円板によって曲率付き変形を定める。
+Lekili--Segal \cite[第1.5節]{LS} の相対 wrapped 圏は
+因子へ漸近する端を持つ対象を除外しており、そうした端を持つ余芯には直接使えない。
+また Borman--El Alami--Sheridan \cite[構成A]{BAS} のコンパクト化に由来する
+閉弦入力と Rabah \cite[定理1.2]{Rabah} のコンパクト部分の比較は、
+閉じた単調な周囲空間という仮定が本稿と異なる。
+第\ref{sub:ring-bulk}項では逆に球面上の変形を出発点にし、
+指定した模型での closed--open 写像に関する仮定の下で閉弦入力を持ち上げる。
 
 整数次数を忘れたアフィン型の前射影代数の McKay 表示は
 Etingof--Ginzburg \cite[命題6.3.1]{EG} にも現れる。
@@ -263,10 +318,18 @@ $m=3$ の非零係数では式\eqref{eq:ring-koszul-triangle}により
 \input{sections/cyclic-stein}
 \input{sections/cyclic-plumbing}
 \input{sections/cyclic-curved}
+\input{sections/cyclic-whole}
+\input{sections/cyclic-reconstruction}
 
 \begin{thebibliography}{99}
 \bibitem{AS} M.~Abouzaid, I.~Smith, \emph{Exact Lagrangians in plumbings},
 \href{https://arxiv.org/abs/1107.0129}{arXiv:1107.0129}.
+\bibitem{BAS} M.~S.~Borman, M.~El Alami, N.~Sheridan,
+\emph{Maurer--Cartan elements in symplectic cohomology from compactifications},
+\href{https://arxiv.org/abs/2408.09221}{arXiv:2408.09221}.
+\bibitem{BCL} C.~Braun, J.~Chuang, A.~Lazarev,
+\emph{Derived localisation of algebras and modules},
+\href{https://arxiv.org/abs/1505.01146}{arXiv:1505.01146}.
 \bibitem{Dyck} T.~Dyckerhoff, \emph{Compact generators in categories of matrix factorizations},
 \href{https://arxiv.org/abs/0904.4713}{arXiv:0904.4713}.
 \bibitem{EG} P.~Etingof, V.~Ginzburg, \emph{Noncommutative complete intersections and matrix integrals},
@@ -283,12 +346,16 @@ $m=3$ の非零係数では式\eqref{eq:ring-koszul-triangle}により
 \href{https://arxiv.org/abs/math/0609551}{arXiv:math/0609551}.
 \bibitem{KellerDG} B.~Keller, \emph{On differential graded categories},
 \href{https://arxiv.org/abs/math/0601185}{arXiv:math/0601185}.
+\bibitem{KellerHH} B.~Keller, \emph{Derived invariance of higher structures on the Hochschild complex},
+\href{https://webusers.imj-prg.fr/~bernhard.keller/publ/dih.pdf}{著者版}.
 \bibitem{KL} D.~Karaba\c{s}, S.~Lee, \emph{The wrapped Fukaya category of plumbings},
 \href{https://arxiv.org/abs/2405.10783}{arXiv:2405.10783}.
 \bibitem{KS} M.~Khovanov, P.~Seidel, \emph{Quivers, Floer cohomology, and braid group actions},
 \href{https://arxiv.org/abs/math/0006056}{arXiv:math/0006056}.
 \bibitem{Lek} Y.~Lekili, \emph{Kodaira fibres and wrapped Floer cohomology},
 \href{https://arxiv.org/abs/2609.23884}{arXiv:2609.23884}.
+\bibitem{LS} Y.~Lekili, E.~Segal, \emph{Equivariant Fukaya categories at singular values},
+\href{https://arxiv.org/abs/2304.10969}{arXiv:2304.10969}.
 \bibitem{LU} Y.~Lekili, K.~Ueda, \emph{Homological mirror symmetry for Milnor fibers of simple singularities},
 \href{https://arxiv.org/abs/2004.07374}{arXiv:2004.07374}.
 \bibitem{LUR} Y.~Lekili, K.~Ueda, \emph{Rabinowitz Fukaya categories as cluster categories},
@@ -297,8 +364,12 @@ $m=3$ の非零係数では式\eqref{eq:ring-koszul-triangle}により
 \href{https://arxiv.org/abs/0906.2230}{arXiv:0906.2230}.
 \bibitem{Pasc} J.~Pascaleff, \emph{Examples of homological mirror symmetry via Zariski descent},
 \href{https://arxiv.org/abs/2611.14310}{arXiv:2611.14310}.
+\bibitem{PomSei} D.~Pomerleano, P.~Seidel, \emph{The quantum connection, Fourier-Laplace transform, and families of $A_\infty$-categories},
+\href{https://arxiv.org/abs/2308.13567v5}{arXiv:2308.13567v5}.
 \bibitem{PS} T.~Perutz, N.~Sheridan, \emph{Constructing the relative Fukaya category},
 \href{https://arxiv.org/abs/2203.15482}{arXiv:2203.15482}.
+\bibitem{Rabah} M.~Rabah, \emph{The relative Fukaya category as a closed-open deformation},
+\href{https://arxiv.org/abs/2607.03234v2}{arXiv:2607.03234v2}.
 \bibitem{Quartic} P.~Seidel, \emph{Homological mirror symmetry for the quartic surface},
 \href{https://arxiv.org/abs/math/0310414}{arXiv:math/0310414}.
 \bibitem{Graded} P.~Seidel, \emph{Graded Lagrangian submanifolds},
