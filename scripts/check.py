@@ -1,4 +1,4 @@
-"""toric4-mirror v0.14, 2026-12-20.  Python 3 + SymPy.  Exact identities only."""
+"""toric4-mirror v0.15, 2026-12-20.  Python 3 + SymPy.  Exact identities only."""
 import sympy as s
 r, q, y, A, B, k = s.symbols("r q y A B k")
 t, w = 1 + q + A/r, r + r**2*y
@@ -534,3 +534,83 @@ for kk in range(2,10):
     # Coordinates of (1-zeta)*zeta^j in the basis 1,zeta and second invariant n.
     assert abs(s.Matrix([[1,-1,n0],[1,2,n0],[-2,-1,n0]]).det())==9*n0
 print("Higher monomial normal forms, residual degree and K0 witnesses OK")
+
+# Relative geometry: phases, affine modification, reflected mixed bands.
+p_phases=[th[0]-th[1]+th[2] for _,th,_ in phase_data]
+assert p_phases==[-6,0,8,-24,-14] and all((v+8)%32 for v in p_phases)
+assert s.expand(T*(s0+r)-h-(r**2+B*r**3+p_rel+s0+s0*(T-1)))==0
+zeta,eps=s.symbols("zeta eps", real=True)
+half=(zeta**2+eps**2)/(1+zeta**2*eps**2)
+assert s.cancel(half*half.subs(zeta,1/zeta)-1)==0
+assert half.subs(zeta,s.I*eps)==0 and half.subs(eps,0)==zeta**2
+assert s.cancel(half.subs(eps,1)-1)==0
+for sign in (-1,1):
+    assert s.cancel(half.subs(zeta,sign)-1)==0
+print("Joint potential: phase gap, conic equation and half-disc end identities OK")
+
+# Moving localization in sections 24-25. Test a polynomial basis via a
+# combinatorial recursion independent of symbolic Groebner reduction.
+from functools import lru_cache
+from math import comb
+def add_degree(m,n):
+    return tuple(m[i]+n[i] for i in range(3))
+def shift_degree(m,N):
+    return tuple(m[i]-N*nu1[i] for i in range(3))
+def ki_rel(i):
+    pi,qi=phase_data[i][0]
+    return (0,0,pi,0,0,qi-1)
+@lru_cache(None)
+def ht_rel(i,j,m):
+    return max(sum(v*h for v,h in zip(vertex,m))+kj-ki
+               for vertex,ki,kj in zip(a_rel,ki_rel(i),ki_rel(j)))
+@lru_cache(None)
+def replace_w(i,j,m,d):
+    # w^d t_m in the basis z^l t_{m-N nu1} with w=1+z-Q1 z^{-2} K.
+    assert d>=0
+    if d==0:
+        return {(m,0,0):1}
+    sums=Counter()
+    for a0 in range(d+1):
+        shifted=shift_degree(m,a0)
+        remainder=3*a0+ht_rel(i,j,m)-ht_rel(i,j,shifted)
+        assert remainder>=0
+        assert ht_rel(i,j,shifted)+remainder-shifted[0]==ht_rel(i,j,m)-m[0]
+        # (1+z)^(d-a0) * (-Q1 z^{-2})^a0 * w^remainder t_shifted
+        if a0==0:
+            terms={(m,0,0):1}
+        else:
+            terms=replace_w(i,j,shifted,remainder)
+        for (mp,l,N),fac in terms.items():
+            for l0 in range(d-a0+1):
+                sums[mp,l+l0-2*a0,N+a0]+=fac*(-1)**a0*comb(d,a0)*comb(d-a0,l0)
+    return {key:val for key,val in sums.items() if val}
+def multiply_rel(i,j,k,m,n):
+    h12=ht_rel(i,j,m)+ht_rel(j,k,n)
+    tot=add_degree(m,n)
+    terms=replace_w(i,k,tot,h12-ht_rel(i,k,tot))
+    for mp,l,N in terms:
+        assert mp==shift_degree(tot,N)
+        assert -2*N<=l<=h12-ht_rel(i,k,mp)
+        for ray_index in [1,2]:
+            assert N<=h12-sum(v*u for v,u in zip(a_rel[ray_index],tot))-ki_rel(k)[ray_index]+ki_rel(i)[ray_index]
+    return terms
+mixed_seen=False
+for i,j,k0,k1 in product(range(5),repeat=4):
+    m,n,o=(-1,0,0),(1,0,0),(0,1,-1)
+    left,right=Counter(),Counter()
+    for (mp,l,N),fac in multiply_rel(i,j,k0,m,n).items():
+        mixed_seen |= N>0
+        for (b0,l0,N0),fac0 in multiply_rel(i,k0,k1,mp,o).items():
+            left[b0,l+l0,N+N0]+=fac*fac0
+    for (mp,l,N),fac in multiply_rel(j,k0,k1,n,o).items():
+        for (b0,l0,N0),fac0 in multiply_rel(i,j,k1,m,mp).items():
+            right[b0,l+l0,N+N0]+=fac*fac0
+    assert dict((a,b) for a,b in left.items() if b)==dict((a,b) for a,b in right.items() if b)
+assert mixed_seen
+assert ww+Q1*KK==s.expand(aa*ee*ff*(gpw+Q1*JJ))
+X2,X3,SS,K0=s.symbols('X2 X3 SS K0')
+Knew=K0*SS**(-2)
+wnew=1+SS-Q1*Knew
+assert s.expand(Q2*X2*wnew+Q3*X3*(wnew+Q1*Knew)
+                -(Q2*X2+Q3*X3)*(1+SS)+Q1*Q2*X2*Knew)==0
+print("Moving open: 625 associativity tests, support windows and point potential OK")

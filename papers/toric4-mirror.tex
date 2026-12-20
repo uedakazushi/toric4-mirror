@@ -48,7 +48,7 @@
 \setlength{\emergencystretch}{2em}
 \title{トーリック四次元小解消の wrapped ミラー対称性と\\二系列の消滅球面}
 \author{}
-\date{2026年12月20日\quad v0.14\quad 研究草稿}
+\date{2026年12月20日\quad v0.15\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -92,7 +92,9 @@
 この多項式を独立に代数化した模型の非零係数での次数付き行列因子化圏は
 $A_2$ 箙の $4$-Calabi--Yau completion の perfect 圏に同値で、
 自己射有限部分は二枚の例外平面の層から延びる二対象が生成する。
-相対 wrapped 圏の構成とその全充填への特殊化は未完成である。
+二つの交点数不等式を保つ積に対しては、除く超曲面もパラメーターに応じて動かすことで
+代数化が得られる。第二射線のトーラスの曲率付き自己射代数は、その模型の点族に沿う
+Koszul 模型と比較できる。切断の端での境界接触を含む相対 wrapped 圏の構成は未完成である。
 \end{abstract}
 
 \section{問題と結果}
@@ -229,7 +231,20 @@ Viterbo 制限を念頭に、局所的な五切断の End 環への制限を調�
 未充填の二平面の層を延長して自己射有限部分を生成するものである。
 さらに命題\ref{prop:fill-exclude}では、他の正規形の多項式模型を
 次数零の射または $K_0$ の階数で排除する。
-この二節は第14--17節の証明には使わない。
+
+定理\ref{thm:fill-algebraize}では別の仮定として $U,V$ の二零点次数による台の制限を課し、
+点加群の全次数の持ち上げを使わずに、ラベル付きの積を多項式環上で決定する。
+この場合、曲率とともに除く超曲面を動かす式\eqref{eq:fill-final}が現れる。
+同変 tilting に関する \cite[定理4.7]{HiranoTilt} を五直線束に適用して
+非零ファイバーの射影因子化を同定する。
+
+幾何学的には、五切断と第二射線のトーラスに同時に適合する Stein ポテンシャルを構成し、
+標準複素構造での混合帯の五つの族と切断の端での境界接触を求める。
+定理\ref{thm:fill-compact-koszul}では \cite[第12--13節]{FukayaAdic} の
+コンパクト Lagrange の演算と、\cite[系8の証明]{AurouxLift} に従う持ち上げの符号比較を用い、
+相対 wrapped の仮定を置かずにトーラスの一対象の曲率付き代数を同定する。
+混合帯の境界接触に対する演算と貼り合わせを定めることが残る。
+この充填に関する議論は第14--17節の証明には使わない。
 
 \paragraph{先行研究との関係}
 円錐曲線束の SYZ ミラーは Abouzaid--Auroux--Katzarkov \cite[定理1.7]{AAK} が扱い、
@@ -662,8 +677,19 @@ $\Z^4$ 次数とは差がある。三項積と五項積の検出に加え、こ�
 \input{sections/point-restriction}
 \input{sections/relative-filling}
 \input{sections/graded-filling}
+\input{sections/relative-algebra}
+\input{sections/compact-filling}
 
 \begin{thebibliography}{99}
+\bibitem{HiranoTilt} Y.~Hirano,
+\emph{Equivariant tilting modules, Pfaffian varieties and noncommutative matrix factorizations},
+\href{https://arxiv.org/abs/2009.12785}{arXiv:2009.12785}.
+\bibitem{AurouxLift} D.~Auroux,
+\emph{Infinitely many monotone Lagrangian tori in $\mathbb R^6$},
+\href{https://arxiv.org/abs/1407.3725}{arXiv:1407.3725}.
+\bibitem{FukayaAdic} K.~Fukaya,
+\emph{Cyclic symmetry and adic convergence in Lagrangian Floer theory},
+\href{https://arxiv.org/abs/0907.4219}{arXiv:0907.4219}.
 \bibitem{AItilt} T.~Aihara, O.~Iyama,
 \emph{Silting mutation in triangulated categories},
 \href{https://arxiv.org/abs/1009.3370}{arXiv:1009.3370}.
