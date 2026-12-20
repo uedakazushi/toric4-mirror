@@ -515,3 +515,22 @@ top_a,top_d=wt_a+wt_b-2,wt_d+wt_f-2
 assert -top_a+12==-top_d-12==2
 assert 2-top_a-(wt_d+wt_e+wt_f)==2-top_d-(wt_a+wt_b+wt_c)==4
 print("Cox weights, A2 surface, wall strata, residual action and Koszul lifts OK")
+
+# Exclusion of other polynomial normal forms (section 23).
+# Exponent identities hold symbolically for every k, while the change of
+# coordinates and the three-class determinant below are also tested on examples.
+order=s.symbols("order",integer=True,positive=True)
+assert 4*order-1-4*(order-1)==3
+assert s.simplify(s.Matrix(vals_rel((-2,-1,1),2))+
+                  (order-1)*s.Matrix(vals_rel(nu1,3))-
+                  s.Matrix([3*order-1,0,0,order,4*order-1,order-1]))==s.zeros(6,1)
+for kk in range(2,10):
+    f_origin=-cc*dd
+    L0=aa**(3*kk-1)*dd**kk*ee**(4*kk-1)
+    shifted=bb+L0*sum(ff**j*f_origin**(kk-2-j) for j in range(kk-1))
+    rem=(-1)**(kk-1)*JJ**kk*ZZ**(kk-1)
+    assert s.expand(shifted*(ff-f_origin)+rem-(gw+gpw+JJ*KK**(kk-1)))==0
+    n0=kk-1
+    # Coordinates of (1-zeta)*zeta^j in the basis 1,zeta and second invariant n.
+    assert abs(s.Matrix([[1,-1,n0],[1,2,n0],[-2,-1,n0]]).det())==9*n0
+print("Higher monomial normal forms, residual degree and K0 witnesses OK")
