@@ -1,4 +1,4 @@
-"""toric4-mirror v0.13, 2026-12-20.  Python 3 + SymPy.  Exact identities only."""
+"""toric4-mirror v0.14, 2026-12-20.  Python 3 + SymPy.  Exact identities only."""
 import sympy as s
 r, q, y, A, B, k = s.symbols("r q y A B k")
 t, w = 1 + q + A/r, r + r**2*y
@@ -462,3 +462,56 @@ F0=s0*(p0+A)+r*(p0+s0)+r**3+B*r**4
 assert s.expand(F0-(s0+r)*(p0+A)-r*(s0-A)-r**3-B*r**4)==0
 assert s.expand(F0.subs(p0,r*(T-1)-A)-r*(T*(s0+r)-h))==0
 print("Relative filling: affine modification identity OK")
+
+# Second chamber and the formal choice of coordinates in section 22.
+assert s.Matrix([(*nu2,0),(*nu3,0),(*nu1,3),(0,0,0,1)]).det()==1
+for i,j,k0,expected in [(0,1,0,1),(0,0,1,1),(1,1,0,0)]:
+    winding=(j+k0-3*i,k0-2*i,i)
+    assert winding==tuple(i*u+j*v+k0*z for u,v,z in zip(nu1,nu2,nu3))
+    assert winding[0]+2*i==expected  # wind(r^2 qy)
+    if i:
+        assert -2*i==-2
+T0,w0,GG,RR=s.symbols("T0 w0 GG RR")
+unit=1+(T0*GG-RR)/w0
+# Substitute C^k=R/(lambda*T^k*B) into B*(1+lambda*T^k*C^k/w).
+assert s.cancel(unit*(1+RR/(unit*w0))-(1+T0*GG/w0))==0
+print("Filling: disc winding identities, integral basis and normal form substitution OK")
+
+# Cox grading, two elementary wall crossings and the polynomial Koszul lifts.
+aa,bb,cc,dd,ee,ff=coords_rel
+weights=s.Matrix([[-2,-1,0,1,1,1],[1,1,1,-2,0,-1],[0,2,-2,1,0,-1]])
+rays=s.Matrix([(*v,1) for v in a_rel])
+assert weights*rays==s.Matrix([[0]*4,[0]*4,[1,0,3,0]])
+def cox_weight(m):
+    return tuple(weights*s.Matrix([m.as_powers_dict()[v] for v in coords_rel]))
+gw,gpw=bb*ff,bb*cc*dd
+JJ,KK,ww=aa**2*dd*ee**3,aa**3*dd*ee**4*ff,s.prod(coords_rel)
+assert ww*JJ==gpw*KK
+for m in (gw,gpw,JJ):
+    assert cox_weight(m)==(0,0,1)
+assert cox_weight(KK)==cox_weight(ww)==(0,0,0)
+YY,ZZ=aa*cc**3*dd**2,aa*cc*dd*ee
+assert JJ*YY==ZZ**3 and cox_weight(YY)==(0,0,-4) and cox_weight(ZZ)==(0,0,-1)
+surf=weights[:,[0,2,3,4]]
+assert s.Matrix([[1,0,0],[1,2,0],[1,2,3]])*surf==s.Matrix(
+    [[-2,0,1,1],[0,2,-3,1],[0,-4,0,1]])
+assert {''.join(str(i) for i in range(1,7) if str(i) not in cone)
+        for cone in lower}=={'36','35','34','25','15'}
+from itertools import product
+for a0,c0,d0,e0 in product([False,True],repeat=4):
+    left=(c0 and (e0 or d0)) or (a0 and e0)
+    mid=a0 and (c0 or e0)
+    right=a0 and d0
+    wall=c0 or (a0 and e0)
+    assert (left,mid)==(wall and (e0 or d0),wall and a0)
+    assert (mid,right)==(a0 and (c0 or e0),a0 and d0)
+Q2,Q3=s.symbols("Q2 Q3")
+polynomial=Q2*gw+Q3*(gpw+Q1*JJ)
+for zs,hs in [((aa,bb),(Q1*Q3*aa*dd*ee**3,Q2*ff+Q3*cc*dd)),
+              ((dd,ff),(Q3*bb*cc+Q1*Q3*aa**2*ee**3,Q2*bb))]:
+    assert s.expand(sum(z*h0 for z,h0 in zip(zs,hs))-polynomial)==0
+wt_a,wt_b,wt_c,wt_d,wt_e,wt_f=4,8,0,-6,0,-6
+top_a,top_d=wt_a+wt_b-2,wt_d+wt_f-2
+assert -top_a+12==-top_d-12==2
+assert 2-top_a-(wt_d+wt_e+wt_f)==2-top_d-(wt_a+wt_b+wt_c)==4
+print("Cox weights, A2 surface, wall strata, residual action and Koszul lifts OK")

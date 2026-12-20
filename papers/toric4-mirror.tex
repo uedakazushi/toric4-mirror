@@ -48,7 +48,7 @@
 \setlength{\emergencystretch}{2em}
 \title{トーリック四次元小解消の wrapped ミラー対称性と\\二系列の消滅球面}
 \author{}
-\date{2026年12月20日\quad v0.13\quad 研究草稿}
+\date{2026年12月20日\quad v0.14\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -81,14 +81,18 @@
 さらに局所制限の付値判定と五切断を保つ相対的な局所核を構成する。
 局所制限関手および immersed 入力との整合は未完了である。
 また $A_2$ 平滑化の三つの除去因子のうち二つだけが体積形式の極であると示し、
-定数項優越の四トーラスで二種類の正則円板を分類する。
+二つの優越領域のトーラスで混合項を含む Maslov 二の円板を分類する。
 二極因子の充填は既存の対数コンパクト化の開集合として、
 極でない因子の充填は滑らかな中心の吹き上げの affine modification として実現し、
 後者が中間整数ホモロジーを変えないことを示す。
 相対 wrapped の平坦な模型と compact 入力の比較を仮定すれば、
 次数二の充填の曲率は二つのトーリック指標になり、
 残りの次数零の代数変形は形式的に自明である。
-混合曲率の指標制約と非固有な臨界集合を調べる。相対圏の構成、全充填への特殊化は未完成。
+底次数を保ち、第二射線で混合円板を曲率と比較できれば、全曲率の形式正規形は三項である。
+この多項式を独立に代数化した模型の非零係数での次数付き行列因子化圏は
+$A_2$ 箙の $4$-Calabi--Yau completion の perfect 圏に同値で、
+自己射有限部分は二枚の例外平面の層から延びる二対象が生成する。
+相対 wrapped 圏の構成とその全充填への特殊化は未完成である。
 \end{abstract}
 
 \section{問題と結果}
@@ -210,11 +214,20 @@ Viterbo 制限を念頭に、局所的な五切断の End 環への制限を調�
 
 \paragraph{反標準部分を埋め戻す相対変形}
 第\ref{sec:relative-filling}節では命題\ref{prop:open}の三除去因子の極の次数を計算し、
-定数項優越の積トーラスの円板を分類する。
-相対 wrapped の構成とは切り分けた代数的帰結として、
-二つの次数二のパラメーターに対応する Landau--Ginzburg 曲率の指標を求める。
-残りの次数零の方向については B 側の古典的変形の消滅と点加群の持ち上げによる
-形式的な結合代数の剛性を条件付きで示す。これらは第14--17節の HMS 本体の証明には不要である。
+第二射線の優越領域で極のない因子と極因子の一方に一度ずつ交わる円板を一枚に定める。
+次数零の結合代数変形は、古典的変形の消滅と稠密な点加群の持ち上げにより形式的に消える。
+定理\ref{thm:fill-normal}は曲率に残る自由度を一つの初項で分類する。
+系\ref{cor:fill-mixed}では二つの中心関数の一次変位を引き算してこの初項を決定する。
+結論は式\eqref{eq:full-polynomial}で、相対模型の存在と点加群・曲率の比較、底次数保存を仮定する。
+
+第\ref{sec:graded-filling}節は独立にこの多項式の B 側を決定する。
+同変 Kn\"orrer 周期性 \cite[定理4.2]{HiranoLG} の平坦性条件を非零係数で確かめ、
+\cite[定理3.5.2]{BFKwall} の二つの壁越えにより平面上の $x^3$ に帰着する。
+標準 Milnor fiber の wrapped 圏の同定は Lekili--Ueda \cite[式(1.9)]{LUfiber}、
+コンパクト圏の生成は Abouzaid--Smith \cite[定理1.1、命題4.1]{ASplumb} による。
+ここでの計算は、六射線の上の充填曲率から同じ次数の completion を復元し、
+未充填の二平面の層を延長して自己射有限部分を生成するものである。
+この二節は第14--17節の証明には使わない。
 
 \paragraph{先行研究との関係}
 円錐曲線束の SYZ ミラーは Abouzaid--Auroux--Katzarkov \cite[定理1.7]{AAK} が扱い、
@@ -646,8 +659,22 @@ $\Z^4$ 次数とは差がある。三項積と五項積の検出に加え、こ�
 \input{sections/immersed}
 \input{sections/point-restriction}
 \input{sections/relative-filling}
+\input{sections/graded-filling}
 
 \begin{thebibliography}{99}
+\bibitem{HiranoLG} Y.~Hirano,
+\emph{Derived Kn\"orrer periodicity and Orlov's theorem for gauged Landau--Ginzburg models},
+\href{https://arxiv.org/abs/1602.04769}{arXiv:1602.04769}.
+\bibitem{BFKwall} M.~Ballard, D.~Favero, L.~Katzarkov,
+\emph{Variation of geometric invariant theory quotients and derived categories},
+\href{https://arxiv.org/abs/1203.6643}{arXiv:1203.6643}.
+\bibitem{LUfiber} Y.~Lekili, K.~Ueda,
+\emph{Homological mirror symmetry for Milnor fibers of simple singularities},
+\href{https://arxiv.org/abs/2004.07374}{arXiv:2004.07374}.
+\bibitem{ASplumb} M.~Abouzaid, I.~Smith,
+\emph{Exact Lagrangians in plumbings},
+\href{https://arxiv.org/abs/1107.0129}{arXiv:1107.0129}.
+
 \bibitem{NCCRmut}
 『四次元トーリック特異点のクレパント解消上の tilting 複体と変異グラフ』，
 研究草稿 v0.16，2026年12月19日，第7節（別研究、現時点では非公開）。
@@ -758,4 +785,3 @@ T.~Perutz, N.~Sheridan, \emph{Constructing the relative Fukaya category},
 
 \end{thebibliography}
 \end{document}
-
