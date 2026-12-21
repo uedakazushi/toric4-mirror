@@ -261,20 +261,122 @@ $\ell$ の時刻一の流は恒等だから後者の終点も $g$ の制限と�
 ハンドルでは恒等の grading を延ばすことができる。
 \end{proof}
 
-\begin{theorem}[境界周回のミラーは Cartier 因子の twist：道の自然性を仮定]
+\begin{proposition}[wrapped 電荷における原始的な境界周回]
+\label{prop:one-corner-K0}
+$G=K_0(\operatorname{Perf}\mathcal W(W^+))$ とし、$r$ を第四の
+ハンドルを除く Viterbo 制限、$\mathsf K$ を追加余芯とする。
+定理\ref{th:one-real-relative-HMS}および命題\ref{prop:one-corner-two-trivializations}
+の幾何的な標識のもとで、整数係数について
+\[
+ \operatorname{im}(T_*-1)=\mathbb Z[\mathsf K]=\ker r_*,
+ \qquad (T_*-1)^2=0,\qquad
+ G/\ker(T_*-1)\simeq\mathbb Z .
+\]
+この像は $G$ の原始部分群である。特に $T$ は完全 wrapped 圏の
+自己同値群において無限位数を持つ。
+\end{proposition}
+\begin{proof}
+ここで使う $K_0$ は固有台の数値電荷ではなく、\emph{全}完全圏の
+整数 Grothendieck 群である。
+Hacking--Keating \cite[Lemmas 4.18, 4.20]{hkauto} は
+distinguished complex structure の log CY 曲面の標準模型について
+\[
+ K_0(\operatorname{Perf}\mathcal W(W^+))\simeq H_2(W^+,\partial W^+;\mathbb Z)
+ \simeq H^2(W^+;\mathbb Z)
+\]
+を与える。第一の写像は grading が定める向き込みで brane の
+相対基本類を取る。ここでは四射線模型の各列が標準点 $-1$ での
+反復ブローアップなのでこの仮定を満たす。
+これは単に余芯が split-generate することから得る同型ではない。
+同論文の同型を使うことで冪等完備化による整数格子の変化を回避する。
+向き付き基本類は graded な完全同相による押し出しと両立するので、
+この同型の下で $T_*$ は幾何的な相対ホモロジーへの作用になる。
+特にここで用いた HMS と後で用いる Pascaleff の HMS を同じものと
+仮定する必要はない。
+
+$H_1(W^+;\mathbb Z)=0$ であり、$H_2$ は自由群である。
+実際、二列の法円が底トーラスの格子を生成し、Thom 列で
+$H_2$ がトーラスの類 $\tau$ と根格子 $L=A_m\oplus A_{q-1}$ の
+拡大となる。定理\ref{th:one-specialization}の計算に従い、
+$g_*(v)=v+\lambda(v)\tau$ （符号は向きによる）である。
+$\tau$ は原始的で $\lambda(\tau)=0$、かつ $0<p<q$ より
+$\lambda:L\to\mathbb Z$ は全射である。
+Poincar\'e--Lefschetz 双対のもと、相対ホモロジーの押し出しは
+絶対ホモロジーでの逆作用の双対なので、
+\[
+ \varphi\longmapsto\varphi-\varphi(\tau)\lambda
+ \quad(\varphi\in H^2(W^+;\mathbb Z))
+\]
+となる（初めの符号を変えればここでも変わる）。
+$\tau$ の原始性から差の像は $\mathbb Z\lambda$ 全体、
+$\lambda$ の原始性からその像は飽和である。
+追加余芯の相対基本類は境界手術で増えた法円板との交叉として
+$\pm\lambda$ そのものであった（定理\ref{th:one-handle-localization}）。
+従って差の像は $\mathbb Z[\mathsf K]$ となる。
+局所化の HMS で $[\mathsf K]=\pm[\mathcal O_Z]$。
+滑らかな曲面では coherent 層の dévissage により
+$Z$ に台を持つ完全圏の $K_0$ は $G_0(Z)=\mathbb Z$ で、
+その押し出しの像は $\mathbb Z[\mathcal O_Z]$。
+完全圏の局所化の $K$ 理論の完全列
+（あるいは coherent 層の局所化列）によりこれが $\ker r_*$ である。
+$\lambda(\tau)=0$ から二乗零、また $\tau$ の原始性から最後の商が
+$\mathbb Z$ となる。差が非零で $T_*^j-1=j(T_*-1)$ だから
+$T^j$ は $j\ne0$ なら恒等関手と同型でない。
+\end{proof}
+
+\begin{remark}
+この命題には周回と Viterbo 制限の自然変換の比較は不要である。
+特に固定格子の計算はコンパクトな Lagrange 部分多様体だけから
+生成する群の計算でもなく、固有台対象の固定点圏の計算でもない。
+原始的な差を検出するには全 wrapped 圏の $K_0$ が適している。
+\end{remark}
+
+\begin{lemma}[局所的に恒等な完全圏の自己同値]
+\label{lem:one-corner-local-id}
+$V$ を滑らかな既約分離代数多様体、$Z\subset V$ を既約 Cartier
+因子とし、$A=V\setminus Z$、$B\subset V$ を $Z$ の開近傍とする。
+$F$ を $\operatorname{Perf}(V)$ の dg 自己同値とする。
+開制限 $j_A^*,j_B^*$ に対し
+\[
+ j_A^*F\simeq j_A^*,\qquad j_B^*F\simeq j_B^*
+\]
+という自然同型がそれぞれ存在すれば、
+$F\simeq -\otimes\mathcal O_V(jZ)$ となる整数 $j$ がある。
+二つの自然同型の交叉上での一致は仮定しない。
+\end{lemma}
+\begin{proof}
+選んだ二つの自明化の差は $A\cap B$ への制限関手の自然自己同型である。
+開制限は台付き完全圏による dg 局所化の冪等完備化だから、
+その普遍性により制限関手の自然自己同型は
+$\operatorname{Perf}(A\cap B)$ の恒等関手の自然自己同型である。
+これは $HH^0(A\cap B)^\times=\Gamma(A\cap B,\mathcal O)^\times$ の元
+（滑らかな多様体についての次数零の Hochschild cohomology）、
+すなわち単元 $f$ の乗法である。
+完全圏の Zariski 降下では対象は二つの完全複体とその交叉上の同型で
+表される。$F$ は局所自明化によりそれぞれの複体には恒等を、
+貼り合わせ同型には $f$ の乗法を与える。
+これは $f$ を transition function とする線束 $\mathcal L$ による
+テンソル積と同じであり、射と高次同型についても降下の普遍性で従う。
+特に $\mathcal L|_A$ は自明である。
+$A$ 上のその自明化を $V$ 上の有理切断と見れば、
+その因子は $Z$ の整数倍である。$\mathcal L\simeq\mathcal O_V(jZ)$ を得る。
+\end{proof}
+
+\begin{theorem}[境界周回のミラーは Cartier 因子の twist：終点の比較を仮定]
 \label{th:one-corner-monodromy}
 実際の $s=0$ の周りの周回の自己同値 $T$ に対して、次の
-一つの追加条件を仮定する。
+終点での条件だけを仮定する。
 \begin{quote}
-\textbf{(C)} 命題\ref{prop:one-corner-two-trivializations}の
-二つの道が各 $\operatorname{Perf}\mathcal W$ に誘導する自然同型は、
-GPS の共通の余接核への Viterbo 制限の図式と coherent に両立する。
-余接束上の道の差は Oh--Tanaka の連続作用によって評価される。
+\textbf{(E)} 命題\ref{prop:one-corner-two-trivializations}の
+$g$ とその二つの制限について、GPS の Viterbo 制限 $r_i$ が
+$r_i g_*\simeq (g|_{W^{(i)}})_*r_i$ を満たす
+（$W^{(i)}=W^-,W^{(0)}$）。
 \end{quote}
 このとき定理\ref{th:one-real-relative-HMS}の同値を、周回の二つの向きが
 $-\otimes\mathcal O_{V_s}(Z)$ とその逆に対応するように選べる。
-従って向きを適切に選んだ一周は命題\ref{prop:one-marked-twist}の球面関手の twist となる。
-これは電荷格子における一致だけでなく、完全 dg 圏の自己同値の同型である。
+従って適切な向きの一周は命題\ref{prop:one-marked-twist}の
+球面関手の twist となる。これは完全 dg 圏の自己同値の同型である。
+道の自然変換を比較する coherence は仮定しない。
 \end{theorem}
 \begin{proof}
 \paragraph{幾何的な二つの局所化}
@@ -321,61 +423,57 @@ dg 森田自己同値はシフト、直線束の tensor、環の自己同型の�
 この議論により、局所化と周回を比較する HMS においても
 余芯の指定を維持できる。
 
-\paragraph{道の自然変換}
-上の fiber product は実際の制限から作るので $g$ の作用と両立する。
-用いた二つの Hamiltonian の道は、各核と共通の $D^*T^2$ を保つ。
-仮定 (C) はこれらの道の自然変換まで制限と両立する、という特定の
-coherence である。GPS の制限の構成 \cite[(11.4)--(11.5)]{gps}
-は二つの sector の包含と stop removal によって与えられるので、
-Lazarev--Sylvan--Tanaka \cite[Theorems 1.8, 1.23]{lst}
-の連続的な sectorial functoriality で示すのが自然である。
-ただし、非 strict な完全同相をそのまま
-$\mathbb C_{\operatorname{Re}\ge0}$ と積にすると原始形式の差の
-支持が非コンパクトになってしまう
-（同論文 Warning 1.4 と Remark 1.29）。
-積を strict な写像または適切な Liouville movie に置き換えて
-Oh--Tanaka の非安定化での道と照合する必要があり、この点を
-本稿では (C) として分離する。終点の関手の可換性だけで (C) を
-結論しない。
 
-従って $T$ の二つの制限は自然同型として恒等関手に自明化され、
-その二つの自明化の差は余接束の平行移動ループの自然自己同型になる。
-\cite[Theorem 1.0.12]{ohtan} が余接束上の action と
-零切断の微分同相の local system への action を比較する。
-$T^2$ の平行移動 $q\mapsto q+t e$ のループは local system の
-$e$ に沿うホロノミー、すなわち
-$\mathbb C[H_1(T^2;\mathbb Z)]$ の単項式 $\chi^e$ を与える。
-逆向きの action の規約では逆元になる。
-この単項式の判定は余接ファイバーという生成対象の
-自己射への評価でも確認できる。
-環は次数零の可換 Laurent 環だから自然自己同型は
-$HH^0$ の単元であり、高次の負次数 Hochschild cohomology による曖昧さはない。
+\paragraph{局所自明化から整数次の twist へ}
+命題\ref{prop:one-corner-two-trivializations}により
+$g|_{W^-}$ と $g|_{W^{(0)}}$ はそれぞれ恒等への graded exact isotopy
+を持つ。従ってそれぞれの wrapped 圏への作用は恒等と自然同型になる
+（\cite[Theorem 1.0.3]{ohtan}）。
+(E) により $T$ を上の降下 HMS で移した自己同値 $F$ は
+$j_A^*F\simeq j_A^*$、$j_{B_0}^*F\simeq j_{B_0}^*$ を満たす。
+補題\ref{lem:one-corner-local-id}を適用すると
+$F\simeq -\otimes\mathcal O_{V_s'}(jZ')$ となる。
+ここまででは $j$ の大きさも符号も決定していない。
 
-\paragraph{降下の単項式と因子}
-補題\ref{lem:one-corner-conormal}では $(P,Q)$ に双対な角度の
-$e$ は $(1,0)$ であり、基底変換 $B$ による新しい指標は
-$B^{-\mathsf T}e=(1,1)$ となる。
-従って $T^\vee$ 上の単項式は $XU$ またはその逆である。
-第四の開チャート $B_0$ 上では $X=z\eta-1$ は単元であり、
-$XU=(z\eta-1)/\eta$ は $Z'$ に沿う位数 $-1$ を持つ。
-よって二つの恒等関手を貼る単元は、$B_0$ から延びる単元を除いて
-$\eta^{\pm1}$ に一致する。
-
-一般に二開被覆の完全圏で、局所的には恒等で交叉上の
-二つの自然同型の差が単元 $f$ である自己同値は、
-transition function $f$ の直線束による tensor である。
-実際、fiber product の対象を二つの完全複体とその交叉上の同型として
-表示すると、上の局所自明化は二つの複体には恒等を与え、
-貼り合わせ同型だけを $f$ 倍する。射への作用も同じ降下に従う。
-この場合 $\eta^{\pm1}$ で貼る直線束は
-$\mathcal O_{V_s'}(\pm Z')$ である。
-符号は周回を反転すれば変わる。特に一周では
-真に原始的な一次の twist であって、その高い冪ではない。
+\paragraph{整数電荷で冪を決定する}
+Hacking--Keating \cite[Lemmas 4.18--4.19]{hkauto} により
+\[
+ K_0(\operatorname{Perf}(V_s'))=\mathbb Z\oplus\operatorname{Pic}(V_s'),
+ \qquad [E]\longmapsto(\operatorname{rk}E,c_1(E)).
+\]
+$V_s'$ は標準点の境界ブローアップで得られる有理曲面の開部分であり、
+同論文の仮定を満たす。
+$\mathcal O(Z')$ の自己同値の $j$ 乗はこの表示において
+\[
+ (a,b)\longmapsto(a,b+aj[Z'])
+\]
+と作用する。
+$[Z']$ は原始的である：対合で $Z$ に戻せば、
+第二列の二群（$p$ と $n=q-p$）を隔てる完備 $(-2)$ 曲線との
+交叉数が一になる（定理\ref{th:one-handle-B}の証明）。
+よってその曲線への制限の次数を取ると $[Z']\mapsto1$ である。
+従って $j\ne0$ のとき差の像 $\mathbb Z j[Z']$ の飽和指数は $|j|$ である。
+一方命題\ref{prop:one-corner-K0}により実際の $T_*-1$ の像は
+非零の原始部分群である。指数は HMS による整数群の同型で保たれるから
+$j=\pm1$ に限る。向きを逆転すると符号が変わる。
 最後に対合で $Z'$ を $Z$ に移す。
 \end{proof}
 
+\begin{remark}[二つの道のより強い比較]
+もし二つの Hamiltonian の道の自然同型そのものが
+共通の余接核への制限と coherent に両立すれば、冪を
+直接求める別証明がある。
+\cite[Theorem 1.0.12]{ohtan} が余接束上の action と零切断の微分同相の
+local system への action を比較する。
+二つの道の差 $q\mapsto q+te$ は $e$ のホロノミーの単項式 $\chi^e$
+（規約により逆元）を与える。基底変換 $B$ で $B^{-\mathsf T}e=(1,1)$
+ゆえこれは $XU=(z\eta-1)/\eta$ であり、$Z'$ での位数は $-1$。
+この道の比較は正の向きの符号の直接規格化には有用だが、
+今回の指数一の証明には必要ない。
+\end{remark}
+
 \begin{corollary}[実際の周回の固定固有台対象：条件付き]\label{cor:one-corner-fixed}
-定理\ref{th:one-corner-monodromy}の (C) の下で、
+定理\ref{th:one-corner-monodromy}の (E) の下で、
 定理\ref{th:one-real-relative-HMS}において実際の周回 $T$ に
 固定される固有台対象の充満完全部分圏は
 \[
@@ -393,18 +491,35 @@ $\mathcal O_{V_s'}(\pm Z')$ である。
 合成する。自己同値の逆は固定対象を変えない。
 \end{proof}
 
-\begin{remark}[証明の射程と次の課題]
-上記は一つの境界節点の周回についての研究草稿の証明であり、
+\begin{remark}[残る終点の比較と安定化の問題]
+(E) は二つの終点の関手の比較であり、道の自明化の比較より弱い。
+GPS \cite[(11.4)--(11.5)]{gps} の Viterbo 制限を作る
+二つの水平同値と stop removal に対する自然性で示すのが自然である。
+ただし、非 strict な完全同相をそのまま
+$\mathbb C_{\operatorname{Re}\ge0}$ と積に取ると原始形式の差の
+支持は非コンパクトになる（\cite[Warning 1.4, Remark 1.29]{lst}）。
+ここで $g^*\lambda-\lambda=df$ は共通の余接核の内部に支持を持つ：
+実際 $f=\langle\xi,dh\rangle-h$ であり外側の一次斉次領域では零である。
+そこで $\lambda_t=\lambda+t,df$ として全ての部分核の原始形式を同時に
+変更すれば、終点間の $g$ は strict となり、その積も strict となる。
+各核の境界襟は固定される。例えば丸めた積の平坦な面に
+$\lambda_t+c\,d\theta$ という contactization を取り、核の境界襟で
+切り取りを固定し、$f$ の支持上で平面方向だけの sector collar を取ると、
+変形の非コンパクト部分は平面 collar との積型である。
+これは LST の bordered deformation の条件
+（\cite[Definition 2.18, Theorem 1.23]{lst}）を使う候補になる。
+この構成を二つの stop の sector 模型について同時に実現し、安定化の
+水平同値を含む図式として deformation の同値が自然であること、
+および得られた終点の作用が元の exact $g$ の pushforward であることを
+確認する必要がある。ここではそれを (E) と分離し、
+strict 写像への置換だけで元の完全圏の図式の可換性を結論しない。
+
+定理\ref{th:one-corner-monodromy}およびその固定対象の系は (E) 付きだが、
+命題\ref{prop:one-corner-K0}の全 wrapped 電荷の命題は (E) に依存していない。
 全空間の三次元 HMS、他の臨界値の自己同値との braid 関係、
-相対 wrapped 圏の構成やホモトピー固定点圏の計算を含まない。
-また、正の周回と tensor の正負の対応を従前の根格子の向きで
-一意に規格化すること、A 側で twist の自然変換を独立に
-正則曲線または正の wrap から構成することは残る。
-球面関手の自然変換は上の HMS で移送すれば得られるが、
-幾何的に定義された別の自然変換との一致は未主張である。
-特に角の相対比較、パラメータ付きの付着の一意性、Pascaleff の
-射線ごとの降下の適用については
-独立の精査を要する。GPS--Oh--Tanaka の道に対する整合性は (C) として
-明示的に残しており、それなしに周回の定理・系を結論しない。絶対 HMS またはコンパクト台平行移動の既知定理
-だけから今回の結論が従うわけではない。
+相対 wrapped 圏の構成やホモトピー固定点圏の計算は含まない。
+正の周回と tensor の正負の対応を従前の根格子の向きで
+一意に規格化すること、twist の自然変換を正則曲線または正の wrap から
+独立に構成することは残る。特に角の相対比較、パラメータ付き付着の
+一意性、Pascaleff の射線ごとの降下の適用にも独立の精査を要する。
 \end{remark}

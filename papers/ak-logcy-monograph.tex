@@ -26,7 +26,7 @@
 \newcommand{\ord}{\operatorname{ord}}
 \title{\texorpdfstring{$A_k$}{A-k} 型 Milnor ファイバーの log Calabi--Yau 開部分\texorpdfstring{\\}{：}同じ開多様体を何通りに埋め戻せるか}
 \author{}
-\date{2026年12月21日\quad v0.9（研究モノグラフ）}
+\date{2026年12月21日\quad v0.10（研究モノグラフ）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -50,8 +50,9 @@ A 側にも無限遠へ逃げる一本のアフィン直線の除去模型を作
 半余法束に同定して特殊化の HMS の可換図式を与える。
 一周する第四の付着円に対する二つの Hamiltonian 自明化の差は
 余接トーラスの原始的な平行移動のループである。
-制限と道の自然変換の整合性を仮定して、Zariski 降下で Cartier 因子の
-直線束による tensor と比較する。Cartier 因子の球面関手と
+全 wrapped の整数 $K_0$ で周回と恒等との差の像が追加余芯の張る
+原始部分群であることを示す。終点の制限関手の可換性だけを仮定して、
+Zariski 降下とこの原始性で Cartier 因子の直線束による一次の tensor と比較する。Cartier 因子の球面関手と
 直線束の tensor に固定される固有台対象を全て記述する。
 三次元と四次元では、全ての法円の類と相対次数を固定しても、
 一つの因子を戻した空間の Betti 数が非有界になる。
@@ -131,8 +132,10 @@ B 側は第\ref{subsec:one-handle-open}節で elementary transformation と開�
 絶対比較を、保護された射線と角の germ の指定によって相対的にする。
 第\ref{subsec:one-corner-descent}節の降下は
 Pascaleff \cite[§5]{pascdescent} と Oh--Tanaka \cite{ohtan} に依存する。
-一周を直線束の貼り合わせに還元するが、制限の道の自然性 (C) は未確認である
-（\cite{lst} の sectorial functoriality との比較を残す）。
+Hacking--Keating \cite[Lemmas 4.18--4.20]{hkauto} の全 wrapped $K_0$ の
+同定により一周の冪を決め、道の自然変換の比較を避ける。
+終点での制限の可換性 (E) は未確認である
+（\cite{lst} の bordered deformation との比較を残す）。
 標識付きの閉対の比較には \cite{limak,mcops,var} を、
 B 側の球面関手の判定には \cite{anlog} を用いる。
 三次元の実現定理、鉛筆の群の比較、逆方向の復元、埋め戻しの諸構成、交叉形式の比較の初出性は未確定である。
@@ -789,7 +792,7 @@ $n$ & $k$ & 型 & 証明とミラーの範囲\\
 三次元の既約因子の場合の一般ファイバーのミラーは命題\ref{prop:one-generic}により知られているが、
 全空間のミラーとは区別する。特に第\ref{subsec:one-specialization}節の固定格子と
 固定対象との差を出発点に、実際の特殊化の核と第四射線の標準模型を相対的に比較した。
-一中心の周回と球面関手の twist の照合のために残る (C) を閉じ、
+一中心の周回と球面関手の twist の照合のために残る終点の比較 (E) を閉じ、
 他の臨界値の周回と合わせて、定理\ref{th:one-congruence}の指数を対象を指定した圏論的なモノドロミーで説明するのが次の課題である。
 
 \begin{thebibliography}{99}
