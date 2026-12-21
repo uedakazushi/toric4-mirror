@@ -20,7 +20,7 @@
 \newcommand{\ord}{\operatorname{ord}}
 \title{\texorpdfstring{$A_k$}{A-k} 型 Milnor ファイバーの log Calabi--Yau 開部分\texorpdfstring{\\}{：}同じ開多様体を何通りに埋め戻せるか}
 \author{}
-\date{2026年12月21日\quad v0.7（研究モノグラフ）}
+\date{2026年12月21日\quad v0.8（研究モノグラフ）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -39,6 +39,9 @@
 境界の節点一つを平滑化する操作は一つの Weinstein 二ハンドル付着であり、
 特殊化は一余芯による局所化となる。ミラー側でも $x+(1+u)^p=0$ という一本のアフィン直線を
 除くと特殊ミラーになることを示し、その層の dg 自己射環を決定する。
+A 側にも無限遠へ逃げる一本のアフィン直線の除去模型を作り、実際の特殊化の核を共通に取る。
+標準射線模型について局所化の HMS の可換図式を与える。
+Cartier 因子の球面関手と直線束の tensor に固定される固有台対象を全て記述する。
 三次元と四次元では、全ての法円の類と相対次数を固定しても、
 一つの因子を戻した空間の Betti 数が非有界になる。
 一方、格子単体型および底が二次元の円錐曲線束では、既知の Floer 理論の計算と中心の復元を組み合わせると、
@@ -71,7 +74,10 @@ $u\cdot v/(1+r)=1-r$ となり、右辺は $2$ という値だけを取らない
 後者は定理\ref{th:one-congruence}の合同条件と命題\ref{prop:one-BC}の代数的実現に至る。特殊値では定理\ref{th:one-specialization}の
 固定格子と定理\ref{th:one-special-mirror}の三列のミラーを比較する。
 定理\ref{th:one-handle-localization}の一余芯による局所化と
-定理\ref{th:one-handle-open}の一本の曲線による開埋め込みが今回の相対比較である。
+定理\ref{th:one-handle-open}の一本の曲線による開埋め込みを見比べる。
+さらに定理\ref{th:one-marked-opening}と命題\ref{prop:one-marked-common-core}で
+A 側にも同じ形の開部分を構成し、定理\ref{th:one-marked-ray-HMS}で標準模型の
+可換図式、定理\ref{th:one-marked-fixed-B}で固有台固定対象の圏を得る。
 \item 曲面から入るなら、定理\ref{th:surface}の境界グラフと定理\ref{th:surface-period}の周期積分を比べる。
 前者は個数を、後者は複素平面内の位置を制限する。
 \item 相対圏から入るなら、定理\ref{th:surface-shear}、\ref{th:ak-three}と
@@ -102,7 +108,12 @@ $u\cdot v/(1+r)=1-r$ となり、右辺は $2$ という値だけを取らない
 \cite{acug} と区別して、相対豊富束の計量を使い非トーリックなブローアップを含む族の
 Weinstein 付着を構成する。局所化そのものには \cite[Proposition 11.2]{gps} を使う。
 B 側は第\ref{subsec:one-handle-open}節で elementary transformation と開埋め込みを
-具体化し、\cite{ttloc} の局所化の核を決定する。両関手の HMS による一致は未完成である。
+具体化し、\cite{ttloc} の局所化の核を決定する。
+第\ref{subsec:one-marked-opening}節では衝突しない中心を先に移し A 側にも開埋め込みを作る。
+第\ref{subsec:one-marked-ray}節では \cite[Corollary 4.8, Proposition 6.3]{hk} と
+\cite{gps} によって標準模型の局所化を同定し、実際の Liouville 核との相対比較を残す。
+標識付きの閉対の比較には \cite{limak,mcops,var} を、
+B 側の球面関手の判定には \cite{anlog} を用いる。
 三次元の実現定理、鉛筆の群の比較、逆方向の復元、埋め戻しの諸構成、交叉形式の比較の初出性は未確定である。
 三次元の既約因子の全分類、四次元の一般の SNC 因子の構造分類と三因子の相対 HMS は未解決である。
 本書はこれらの問題を含む研究草稿である。
@@ -756,10 +767,13 @@ $n$ & $k$ & 型 & 証明とミラーの範囲\\
 三次元では既約因子の場合、四次元では一般の SNC 因子の場合に、次数の上限を仮定せずに網羅できる表示が未解決である。
 三次元の既約因子の場合の一般ファイバーのミラーは命題\ref{prop:one-generic}により知られているが、
 全空間のミラーとは区別する。特に第\ref{subsec:one-specialization}節の固定格子と
-固定対象との差を出発点に、境界節点の平滑化に対応する具体的な Weinstein 付着を
-構成し、定理\ref{th:one-congruence}の指数を対象を指定した圏論的なモノドロミーで説明するのが次の課題である。
+固定対象との差を出発点に、実際の特殊化の核と第四射線の標準模型を相対的に比較し、
+一中心の周回と球面関手の twist の照合を通して、定理\ref{th:one-congruence}の指数を対象を指定した圏論的なモノドロミーで説明するのが次の課題である。
 
 \begin{thebibliography}{99}
+\bibitem{limak} T.-J. Li, C.-Y. Mak, \emph{Symplectic log Calabi--Yau surface classification}, \href{https://arxiv.org/abs/1510.06131}{arXiv:1510.06131}, Theorem 1.4.
+\bibitem{mcops} D. McDuff, E. Opshtein, \emph{Nongeneric J-holomorphic curves and singular inflation}, \href{https://arxiv.org/abs/1309.6425}{arXiv:1309.6425}, Definition 1.2.4, Theorem 1.2.7, Proposition 3.1.6, Lemma 3.2.1.
+\bibitem{anlog} R. Anno, T. Logvinenko, \emph{Spherical DG-functors}, \href{https://arxiv.org/abs/1309.5035}{arXiv:1309.5035}, Theorem 5.1.
 \bibitem{acug} B. Acu, O. Capovilla--Searle, A. Gadbled, A. Marinkovi\'c, E. Murphy, L. Starkston, A. Wu, \emph{Weinstein handlebodies for complements of smoothed toric divisors}, \href{https://arxiv.org/abs/2012.08666}{arXiv:2012.08666}, Theorem 4.2 and §4.5.
 \bibitem{ttloc} R. W. Thomason, T. Trobaugh, \emph{Higher algebraic K-theory of schemes and of derived categories}, The Grothendieck Festschrift III (1990), \href{https://www.preschema.com/teaching/2020-ss/kdescent/refs/Thomason-Trobaugh%20-%20Higher%20algebraic%20K-theory%20of%20schemes.pdf}{§5}.
 \bibitem{ghkpositive} M. Gross, P. Hacking, S. Keel, \emph{Mirror symmetry for log Calabi--Yau surfaces I}, \href{https://arxiv.org/abs/1106.4977}{arXiv:1106.4977}, Lemma 6.9 (\href{https://webspace.science.uu.nl/~looij101/GHK23.pdf}{PDF 版}).

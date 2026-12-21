@@ -1,0 +1,485 @@
+% !TeX root = ../ak-logcy-monograph.tex
+\subsection{一般ファイバーの中で特殊ファイバーを開部分として追跡する}
+\label{subsec:one-marked-opening}
+前節では A 側と B 側でそれぞれ一対象による局所化を得た。
+しかし、曲面の絶対 HMS だけではこれらの関手の対応は決まらない。
+ここでは A 側にも実際の開埋め込みを作る。このためには前節の B 側の変換とは
+異なり、第二列の原点へ向かう $p$ 点ではなく、\emph{原点へ向かわない $n$ 点}
+を先に移すのが重要である。
+
+$S(s)=S_{s-s_0}$ と略記する。$s=0$ では $S(0)=S^\star$ である。
+第一列の根 $B(x)+s=0$ のうち原点へ向かう根を $c_s$、
+残りを $b_i(s)$ ($1\le i\le m$) とする。従って
+\[
+ B(x)+s=(x-c_s)C_s(x),\qquad c_0=0,\qquad
+ s=-c_s C_s(0).
+\]
+ここで $c_s$ は前の固定定数 $c$ とは異なる。
+第二列は $H_k(c+v,d+u)=0,\ uv=s$ の点である。
+原点に向かわない $u$ 座標を $t_i(s)$ ($1\le i\le n$)、
+残りを $h_j(s)$ ($1\le j\le p$) とする。後者に対応する $v$ 座標は
+$v_j(s)$ と書く。すべて円板上で正則な切断として追跡でき、
+$t_i(0),v_j(0)\ne0$、$h_j(s)=s/v_j(s)$ である。
+置換の曖昧さはラベルの選択だけである。
+
+\begin{theorem}[無限遠へ逃げる曲線]\label{th:one-marked-opening}
+円板を十分小さく取ると、$s\ne0$ の $S(s)$ に閉曲線 $Z_A(s)\simeq\mathbb A^1$ があり、
+ある滑らかな相対 SNC 射影対 $(\mathcal Y',\mathcal D')\to\Delta$ の内部
+$\mathcal U'=\mathcal Y'\setminus\mathcal D'$ に対し基底上の正則開埋め込み
+\[
+ J:\mathcal U'\longrightarrow\mathcal S
+\]
+が存在する。ここで $\mathcal S$ は命題\ref{prop:one-special-family}の
+滑らかな補空間の族である。
+$J_0$ は $S^\star$ への同型、$J_s$ の像は $S(s)\setminus Z_A(s)$ である。
+$\mathcal Y'_0$ とその境界は定理\ref{th:one-special}の五辺形対に同型に選べる。
+特に全ての $\mathcal U'_s$ はアファインで、標準の次数付き Liouville 完備化は
+$S^\star$ のそれと同じ型である。
+
+さらに $s\ne0$ では同じ四射線のトーリック開始模型により
+次の表で二つの曲面を記述できる。
+\[
+\begin{array}{c|cccc}
+ \text{射線}&(0,1)&(1,0)&(-1,1)&(0,-1)\\\hline
+ \mathcal U'_s&m&p&n&0\\
+ S(s)&m&p&n&1
+\end{array}
+\]
+すなわち後者は前者の射影対の最後の辺の開部分で一回の非トーリックな
+ブローアップを行い、境界の狭義変換を除いたものである。
+このとき $Z_A(s)$ はその新しい例外曲線の開部分である。
+\end{theorem}
+
+\begin{proof}
+\paragraph{三列と第四射線}
+$P_s(u)=\prod_{i=1}^n(1-u/t_i(s))$ と置く。$P_s(0)=1$ である。
+$s\ne0$ に対して
+\begin{equation}\label{eq:one-marked-change}
+ X=\frac{x}{P_s(u)},\qquad U=\frac{u}{X-c_s}
+\end{equation}
+と変換する。第一の変換は第二列の $n$ 点だけを
+$x=0$ から $X=\infty$ に移す elementary transformation の合成である。
+各点の近傍の標準ブローアップチャートは
+$z,\ (t-t_i)/z$ であり、$z/(t-t_i)$ を使うと反対側のチャートに
+移ることから確認できる。他の点において分母は単元なので他の
+ブローアップはそのまま残る。
+第二の変換は第一列の $c_s$ の点を $U=\infty$ に移す。
+残る点の新しい境界座標と個数は
+\[
+\begin{array}{c|c|c}
+ \text{射線}&\text{個数}&\text{境界座標の値}\\\hline
+ (0,1)&m& X=b_i(s)\\
+ (1,0)&p& U=-h_j(s)/c_s=C_s(0)/v_j(s)\\
+ (-1,1)&n& XU=t_i(s)\\
+ (0,-1)&1& X=c_s.
+\end{array}
+\]
+最後の辺は $w=1/U$、$X=c_s+uw$ というブローアップチャートであり、
+例外曲線 $w=0$ は $u$ を座標とするアフィン直線である。
+これは元のトーラスにおける $x=c_sP_s(u)$ の閉包である。
+四射線は滑らかな完備扇を成し、各トーリック角は内部から除かれる。
+従ってこのチャート計算はトーラス上の双有理変換ではなく
+ブローアップ後の補空間の同型を与える。
+
+最後の辺の点 $c_s$ は $s=0$ で境界の角へ退くが、他の三列は
+全て非零の相異なる点へ収束する。
+最後のブローアップを行わない三列の模型を全円板上で作り、
+その内部を一旦 $\mathcal U'$ と呼ぶ。
+この族は射影トーリック曲面と三列の互いに素な切断の
+ブローアップであり、境界は相対 SNC である。
+
+\paragraph{特殊ファイバーまで開埋め込みを延ばす}
+逆変換を
+\[
+ u=U(X-c_s),\qquad x=XP_s(u),\qquad
+ v=\frac{C_s(x)(1+XU Q_s(u))}{U},\qquad Q_s(u)=\frac{P_s(u)-1}{u}
+\]
+と書く。第三式は
+$x-c_s=(X-c_s)(1+XUQ_s(u))$ から従う。
+従って $uv=B(x)+s$ を満たす。
+残る座標は $xb=H_k(c+v,d+u)$ で決まる。
+これらが $s=0$ でも正則であることを確認する。
+
+トーラス上では $X,U$ が単元なので $u,v,x$ は正則。
+$x=0$ の可能性は $P_s(u)=0$ の場合だけであり、
+そのとき $u=t_i(s)\ne0$、$v=s/u$ となる。
+$H_k(c+s/u,d+u)$ は $u$ の局所函数として $P_s(u)$ で割り切れる。
+一方 $H_k(c+(B(x)+s)/u,d+u)-H_k(c+s/u,d+u)$ は $x$ で割り切れる。
+従って $b$ も正則となる。
+
+第一列では $U$ が法座標、$X=b_i(s)+U\eta$ がブローアップチャート。
+$C_s(x)$ は $U$ で割り切れ、$x$ は単元だから全座標は正則である。
+第二列では $X$ が法座標、$U=C_s(0)/v_j(s)+X\eta$ と書けるので
+$P_s(u)$ は単元、$v$ は正則である。
+$X=0$ において $u=-c_s U$, $v=C_s(0)/U$ であり、
+$H_k(c+v,d+u)=0$。これで $b$ の分子は $X$ で割り切れる。
+第三列では $z=1/X$、$t=XU$ と書き $t=t_i(s)+z\eta$ とする。
+このとき $u=t(1-c_s z)$、$x=P_s(u)/z$、$v=(B(x)+s)/u$ であり、
+$x,v$ は正則である。再び上の $H_k$ の差の割り切れ方と
+$P_s(u)=xz$ を使えば $b$ は正則である。
+いずれも $s$ を含む相対チャートでの計算であり、互いに貼り合う。
+
+$s=0$ における写像は $X=x/P_0(u),\ U=u/X$ の逆変換である。
+五辺形の特殊模型に対し $x=0$ の $n$ 点をまず反対側へ動かし、
+その後の $U=u/X$ はトーラスの単項式変換である。
+$(0,1),(1,1),(-1,0)$ の三射線は $(0,1),(1,0),(-1,1)$ となる。
+従ってこれは特殊ファイバーへの同型である。
+$s\ne0$ での記述と合わせると、全写像はファイバーごとに開埋め込み。
+両方は円板上滑らかなので相対微分と基底方向の微分から全微分は可逆であり、
+正則逆函数定理と単射性により全空間でも開埋め込みとなる。
+
+\paragraph{特殊対と同じ射影コンパクト化}
+三列の模型で $V=XU$ と置き、$x'=XP_s(V)$ とする。
+この変換は単項式変換の後、第三列の $n$ 点を
+$X=\infty$ から $x'=0$ へ戻す elementary transformation である。
+第一列の境界座標 $x'=b_i(s)$ は変わらず、
+斜めの射線 $(1,1)$ での $V/x'$ は $C_s(0)/v_j(s)$、
+$x'=0$ の $V$ は $t_i(s)$ となる。
+よって全円板上で五辺形のトーリック模型を選べる。
+$s=0$ は元の五辺形対そのものである。
+命題\ref{prop:one-handle}の豊富因子を同じ係数で全族に延ばす。
+特殊ファイバーで豊富なので近傍で相対豊富であり、内部はアファインとなる。
+相対 SNC 族の標準 Liouville 完備化の比較は \cite[Theorem 1.1]{var} による。
+\end{proof}
+
+\begin{remark}
+上の開埋め込みが全族に延びることは単なるファイバーごとの同型より強い。
+$Z_A(s)$ は円板上の補集合 $\mathcal S\setminus J(\mathcal U')$ を成し、
+その零ファイバーは空である。従って特殊ファイバー上の任意のコンパクト集合を
+少し拡げた相対コンパクト近傍は、円板を縮めれば $Z_A(s)$ と交わらない。
+この意味で曲線全体が無限遠へ逃げる。$Z_A(s)$ は複素曲線であり、
+Lagrange 余芯そのものではない。
+\end{remark}
+
+\begin{proposition}[実際の特殊化と開部分の共通核]\label{prop:one-marked-common-core}
+定理\ref{th:boundary-node-handle}で得た固定 regular level の核 $W_s$ を、
+$S(s)\setminus Z_A(s)$ の標準 Liouville 完備化の核にもできる。
+しかも $W_s\hookrightarrow S(s)$ の完全構造は前節の Weinstein 付着のものと同じでよい。
+従って局所化 $r$ は、この開部分の核からの Viterbo 制限として実現される。
+\end{proposition}
+\begin{proof}
+前節の $\phi_s$ と、その全内部臨界点を含む固定正則値 $R$ を用いる。
+$W_s=\{\phi_s\le R\}$ は円板上の固有の滑らかな族であり、
+少し大きい level も同様である。
+定理\ref{th:one-marked-opening}の開埋め込みは $s=0$ で同型なので、
+コンパクト性からこれらの領域はすべて小さい $s$ で開部分に入る。
+
+五辺形の新しい相対コンパクト化では $s=0$ における射影対が同じである。
+そこで $\phi_0$ に使った計量（とコンパクトな Morse 摂動）をこの族に延長し、
+対数ポテンシャル $\psi_s$ を作る。中央では $\psi_0=\phi_0$。
+相対 SNC の法座標の評価により全臨界点は一様にコンパクトな部分に入り、
+$R$ より下にある。固定した少し大きいコンパクト level の近傍で
+$\psi_s-\phi_s\circ J_s$ は全ての微分を含めて零に収束する。
+切断函数でこの差を修正して $W_s$ とその襟で $\psi_s=\phi_s\circ J_s$ とする。
+修正は $C^2$ で小さいので狭義 psh 性を保ち、$R$ 以上には臨界点を
+増やさない。より大きい共通 level と修正領域の補集合では
+元の $\psi_s$ のままなので、$R$ 以下に余計な成分も生じない。
+これで $W_s$ が標準完備化の核となり、その原始形式も実際の核と一致する。
+大きい側の Weinstein cobordism は変えていない。
+定理\ref{th:one-handle-localization}によって結論を得る。
+\end{proof}
+
+\begin{proposition}[三列を動かさない周回]\label{prop:one-marked-loop}
+十分小さい円 $|s|=\varepsilon$ に沿う一般曲面の族の幾何的周回は、
+四射線模型において最初の三列を固定し、第四の中心 $c_s$ だけを
+$X=0$ の周りに正に一周させる族の周回と、基点を保つ変形を除き一致する。
+ここで標準のアファイン Liouville 構造の変形の範囲で比較する。
+\end{proposition}
+\begin{proof}
+第四の中心を $c_*$、他の三列の中心を $b_i,d_j,t_i$ と書く。
+$b_i,d_j,t_i$ はそれぞれ相異なる非零の極限値の近くの小円板から選び、
+$c_*$ は十分小さい穿孔円板から選ぶ。全パラメータの積にわたって
+四射線模型はアファインである。実際、
+\[
+ u=U(X-c_*),\qquad P(u)=\prod_i(1-u/t_i),\qquad x=XP(u)
+\]
+により二列模型へ戻る。$u=0$ 上の中心は $b_i,c_*$、
+$x=0$ 上の中心は $-c_*d_j,t_i$ で、各列において相異なる非零点
+となるよう円板を選べる。逆 elementary transformation による
+この二列模型の内部は
+\[
+ uv=\prod_i(x-b_i)(x-c_*),\qquad
+ xb=\prod_j(u+c_*d_j)\prod_i(u-t_i)
+\]
+という滑らかなアファイン曲面である。例えば $u=0$ では $x$ は
+非零の単根、$x=0$ でも同様に $u$ は非零の単根で、通常の一回の
+ブローアップチャートを与える。$x=u=0$ の点はない。
+
+元の周回に対し $b_i(s),d_j(s)=C_s(0)/v_j(s),t_i(s)$ の三列の
+経路はそれぞれ小円板の中に入り、基点を固定して定値経路に縮められる。
+$c_s$ は原点で単純零を持つから第四の成分は正の生成元である。
+上のアファイン族内で経路のホモトピーを取れる。
+コンパクトなホモトピーのパラメータ上では相対 SNC の法座標の評価により
+一様なコンパクト核を取れ、対数 psh の計量の補間とその核上の Moser
+移送で比較できる。必要なら局所的な豊富係数を選び、
+共通分割の下で正の凸結合を取る。
+従って Liouville 変形を許した周回はこの一中心の周回に還元される。
+トーラス上では変換が相対二形式
+$d\log x\wedge d\log u=d\log X\wedge d\log U$ を保つので、
+同じ形式による次数付きの比較にも使える。
+\end{proof}
+
+この一中心の周回はコンパクト台の球面捻りではない。
+標準射線模型での局所化と整合する周回の関手を求める際には、
+三列の点の同時運動を扱う必要はなくなった。
+ただし、この点の周回がどの直線束の tensor になるかは別の問題である。
+
+\subsection{共通の射線模型に対する関手レベルの HMS}
+\label{subsec:one-marked-ray}
+\begin{proposition}[B 側の二つの曲線は反転で交換される]\label{prop:one-marked-Bflip}
+定理\ref{th:one-handle-open}の $Z$ に対し、
+一般ミラーの二列の模型には対合
+\[
+ \iota:(x,u)\longmapsto ((1+u)^q/x,u)
+\]
+が延びる。これは $Z$ を
+$Z'=\overline{\{x+(1+u)^n=0\}}$ へ送る。
+座標 $X=x/(1+u)^n,\ U=u/(1+X)$ によって
+$(V_s,V_s\setminus Z')$ は定理\ref{th:one-marked-opening}と同じ
+四射線・三射線（各中心を $-1$ にまとめたもの）の開埋め込み模型となる。
+\end{proposition}
+\begin{proof}
+$x=0$ の $q$ 回の列では式\eqref{eq:row-charts}の変換を $b=q$ として
+反対側へ移し、反転することで元の模型になる。$u=0$ の列では $1+u$ が単元で
+$x=-1$ を保つ。よって対合は全内部の自己同型である。
+曲線の式に代入すると $x+(1+u)^n=0$ を得る。
+$n$ 回の部分的変換の後に $u/(1+X)$ を使うと、前節と同じチャート計算により
+新しい四列は表の通りであり $U=\infty$ の一回の例外曲線が $Z'$ となる。
+$Z$ を除く前節の特殊ミラー座標を $(X_0,U_0)$ とすれば、対合を経由した
+$(X,U)$ は $X=X_0/(1+U_0)^n,\ U=U_0/X$ でも得られる。
+従って特殊ミラーも同じ二つの変換によって一致する。
+\end{proof}
+
+\begin{theorem}[射線模型の局所化の HMS]\label{th:one-marked-ray-HMS}
+三列 $(0,1),(1,0),(-1,1)$ に多重度 $m,p,n$ を付けた
+Hacking--Keating の Weinstein 模型を $W^-$、第四射線 $(0,-1)$ の
+多重度一を加えたものを $W^+$ とする。
+共通の $D^*T^2$ へのハンドル付着として作って $W^-$ を内側の核に取り、
+第四の余芯を $K'$ とすれば、縦の HMS を選んで
+\[
+\begin{array}{ccc}
+ \operatorname{Perf}\mathcal W(\widehat W^+)&\xrightarrow{\ r'\ }&
+ \operatorname{Perf}\mathcal W(\widehat W^-)\\
+ \downarrow\scriptstyle{\sim}&&\downarrow\scriptstyle{\sim}\\
+ \operatorname{Perf}(V_s)&\xrightarrow{\ j'^*\ }&\operatorname{Perf}(V_s\setminus Z')
+\end{array}
+\]
+を可換にできる。$K'$ の像はシフトと規格化を除き $\mathcal O_{Z'}$ である。
+この定理は標準射線模型の指定された付着についての主張であり、
+命題\ref{prop:one-marked-common-core}の実際の埋め込みとの同定を含まない。
+\end{theorem}
+\begin{proof}
+同じ滑らかな完備扇を選ぶ。四列の最後の一回のブローアップは
+他の三列の中心と互いに素である。Hacking--Keating
+\cite[Corollary 4.8]{hk} の例外対象はこの例外曲線 $E$ に対する
+$\mathcal O_E(E)$ である。第4.5節の stop removal の後もその像は同じ
+Lefschetz thimble の wrapped 化である。
+\cite[Proposition 6.3]{hk} ではこの thimble に対応するハンドルを
+$D^*T^2$ 上の指定した射線の半余法束に沿う付着として記述する。
+Lefschetz thimble の外向きの延長はその臨界ハンドルの余芯である
+（\cite[Example 1.19]{gps}）。
+ハンドルの付着 Legendrian は共通の余接束上で互いに素に取られるから
+第四の一つだけ最後に付着できる。
+その余芯の B 側の像は $\mathcal O_E(E)$ の内部への制限である。
+$E\setminus D=Z'\simeq\mathbb A^1$ でありその上では直線束は自明なので、
+これは $\mathcal O_{Z'}$ となる。
+
+GPS の命題11.2で $r'$ は $K'$ による商である。
+B 側でも定理\ref{th:one-handle-B}と対合により $j'^*$ はその像による商である。
+商の普遍性と冪等完備化で右の同値を選べば図式が可換となる。
+ここでは右の同値を独立な絶対 HMS の選択に固定していない。
+\end{proof}
+
+\begin{remark}[相対比較の残り]\label{rem:one-marked-relative}
+今や実際の A 側の開埋め込みと射線模型の包含は、
+同じ四射線のトーリック開始模型における「一回の非トーリックな
+ブローアップの有無」で記述されている。
+ただし代数的な全模型の同型と、その標準 Liouville 完備化の
+絶対同型だけでは、実際の核の包含を射線模型の包含へ送ることはできない。
+次節で閉じたシンプレクティック対における例外球面の標識を扱う。
+さらにその比較を両側の原始形式・核に対して相対的に行う必要がある。
+\end{remark}
+
+\subsection{閉じた対での例外球面の指定}
+\label{subsec:one-marked-sphere}
+Hacking--Keating の模型への絶対比較では、Varolg\"une\c{s}
+\cite[Theorem 2.10]{var} は射影コンパクト化と almost toric コンパクト化を
+シンプレクティック Torelli 定理で同定する。
+この同定は例外球面のホモロジー類を指定できるが、
+一般には埋め込みそのものを指定する議論が別に必要である。
+次の補題により、少なくとも一つの標識付きの球面についてはこの差を埋められる。
+
+\begin{lemma}[非トーリック例外球面の境界付き同位]\label{lem:one-marked-exceptional}
+閉じた有理シンプレクティック四次元多様体 $(Y,\omega)$ の
+$\omega$-直交な反標準 SNC 因子を $D$ とする。
+同じ例外類 $e$ を表す二つの埋め込みシンプレクティック $(-1)$-球面が、
+それぞれ $D$ の同じ成分の滑らかな点ただ一つで正に横断して交わるとする。
+交点近くの標準化の後、両者は同じ横断条件を満たす
+シンプレクティック球面の族で結べる。
+\end{lemma}
+\begin{proof}
+McDuff--Opshtein \cite[Definition 1.2.4, Theorem 1.2.7(iii)]{mcops} を用いる。
+$e$ は例外類なので Gromov invariant が非零であり、
+他の例外類との交叉は非負である（例外曲線の generic な $J$ での実現と
+正値性）。$e\cdot D_i$ も仮定から非負で、$e$ はその論文の $D$-good class である。
+特に負の自己交叉を持つ境界成分が何本あっても、
+同定に一般の非正則類の補題を使う必要はない。
+
+境界に適合する線束型の管状近傍を選び、各球面を交点近傍で
+法ファイバーに一致するよう局所摂動する。
+これは \cite[Lemma 3.2.1 の局所構成]{mcops} と同じ操作である。
+こうすると球面を正則にする $D$-adapted almost complex structure が選べる。
+埋め込み $(-1)$-球面の法 Cauchy--Riemann 作用素は自動正則性を持つ。
+従って十分小さい $J$ の摂動に対して球面が追跡でき、
+両端を同論文の residual subset $\mathcal J_{\mathrm{emb}}(D,e)$ に
+近づけることができる。延長する球面は境界と正に横断する。
+Theorem 1.2.7 の末尾（例外類の場合は Proposition 3.1.6）で
+その二つを一パラメータの埋め込み曲線の族で結べる。
+正値性と $e\cdot D_i=\delta_{ii_0}$ より、全過程で会う境界成分は一つ、
+交点は一つで横断的、節点に到達することもない。
+これと両端の小さい摂動を繋げて結論を得る。
+\end{proof}
+
+\begin{proposition}[標識付きの閉じた模型の比較]\label{prop:one-marked-pair}
+定理\ref{th:one-marked-opening}の四射線の一般曲面の射影対を
+Varolg\"une\c{s} の構成の almost toric 対へ比較するとき、
+第四の例外球面のホモロジー類を対応させるシンプレクティック対の同型を取れる。
+さらにその像と almost toric 側の第四の例外球面は
+境界と正に一回会うシンプレクティック球面の族で結べる
+（交点での局所標準化を許す）。
+\end{proposition}
+\begin{proof}
+新しい四射線の模型にはトーリック開始曲面に対する
+互いに素な中心の非トーリックなブローアップだけが存在する。
+全補空間はアファインだから境界を台とする豊富因子を選べる。
+\cite[Theorems 2.3, 2.10]{var} の構成で、トーリック開始曲面の
+クラスと各例外球面のクラスを標識付きで対応させる。
+各例外球面の面積も一致しており、境界成分のクラスと全シンプレクティック
+コホモロジー類を保つ。この標識は開始曲面の同一視と
+ブローアップした点のラベルから来る微分同相で実現される。
+Li--Mak \cite[Theorem 1.4]{limak} の定理は、対応する対の比較を
+このホモロジー作用を保って取れることも含む。
+したがって第四の例外球面の像は、第四の Symington triangle の
+例外球面と同じ例外類である。双方とも対応する境界の一成分とだけ
+正に一度交わるので補題\ref{lem:one-marked-exceptional}を適用する。
+\end{proof}
+
+\begin{remark}
+この命題は、第四の例外曲線のクラスを違う例外曲線へ送ってしまう
+問題を解消する。なお、例外球面に沿うシンプレクティックな管、
+部分補空間の原始形式、完備化における内側の核も同時に比較しなければ
+定理\ref{th:one-marked-ray-HMS}を実際の $r$ に適用できない。
+特に例外球面の開部分は面積を持つ複素曲線（A 側の symplectic disk）で、
+面積零の Lagrange 余芯と同一視できない。
+\cite[Theorem 2.10]{var} の最後の原始形式の補間で
+$Z_A(s)$ を除いた核の位置が保たれることは自動的ではない。
+これは閉じた対の Torelli 比較より細かい相対 Liouville 構造の問題である。
+\end{remark}
+
+\subsection{B 側の球面関手とコンパクトな固定対象の全分類}
+\label{subsec:one-marked-spherical}
+局所化の核の自己射の計算だけではモノドロミーは決まらない。
+ここで B 側には核を生成する圏からの球面関手があり、
+その twist は直線束によるテンソル積にほかならない。
+これは一般の滑らかな Cartier 因子についての基本的な事実であるが、
+今回の具体例では固定電荷と固定対象の差まで明示できる。
+
+\begin{proposition}[Cartier 因子の向き付き twist]\label{prop:one-marked-twist}
+$i:Z\hookrightarrow V_s$、$j:V_s\setminus Z\hookrightarrow V_s$、
+$L=\mathcal O_{V_s}(Z)$ とする。完全圏の関手 $F=i_*$ は
+右随伴 $R=i^!$ と左随伴 $P=Li^*$ を持つ。
+twist $\operatorname{Cone}(FR\to\mathrm{Id})$ は $-\otimes L$ であり、
+cotwist $\operatorname{Cone}(\mathrm{Id}\to RF)$ は
+$-\otimes i^*L[-1]$ である（cotwist をシフトして定義する流儀もある）。
+この関手は球面関手で、$i^*L$ は自明である。
+さらに標準の自然変換
+\[
+ \mathrm{Id}\xrightarrow{\sigma_Z}-\otimes L
+\]
+の cone が生成する厚い圏は $\ker j^*=\operatorname{thick}(\mathcal O_Z)$
+である。従って $j^*$ はこの自然変換の全成分を可逆化する局所化である。
+\end{proposition}
+\begin{proof}
+Cartier 因子の Koszul 分解から
+$i^!G\simeq Li^*G\otimes i^*L[-1]$ を得る。
+完全列 $0\to\mathcal O\to L\to i_*i^*L\to0$ を
+$G$ とテンソルし回転すれば
+\[
+ i_*i^!G\longrightarrow G\xrightarrow{\sigma_Z}G\otimes L
+ \longrightarrow i_*(Li^*G\otimes i^*L)
+\]
+となる。第一の写像は随伴の余単位である（局所一方程式の
+二項自由分解で評価写像として確認できる）。
+同じ Koszul 分解を $Z$ に制限した微分は零になる。
+従って $RF$ の単位の cone は $-\otimes i^*L[-1]$ である。
+twist と cotwist がともに自己同値であることから、
+球面関手の判定 \cite[Theorem 5.1]{anlog} を満たす。
+$Z\simeq\mathbb A^1$ だから $i^*L\simeq\mathcal O_Z$。
+自然変換の cone は $Z$ に台を持ち、とくに $G=\mathcal O$ では
+$i_*i^*L\simeq\mathcal O_Z$ となる。
+定理\ref{th:one-handle-B}による核の記述と完全圏の商から結論を得る。
+\end{proof}
+
+\begin{theorem}[固定された固有台対象の圏]\label{th:one-marked-fixed-B}
+$\operatorname{Perf}_c$ は cohomological support が $\C$ 上固有な完全複体の
+充満 dg 部分圏とする。$T_B=-\otimes L$ と置く。
+$T_B(G)\simeq G$ を満たす $\operatorname{Perf}_c(V_s)$ の対象からなる
+充満部分圏 $\mathcal F_c$ は thick であり、
+\[
+ \mathcal F_c\simeq
+ \operatorname{Perf}_c(V_s\setminus Z)\ \oplus\
+ \bigoplus_{z\in Z(\C)}
+       \operatorname{Perf}\bigl(\textstyle\bigwedge (\epsilon_1,\epsilon_2)\bigr),
+ \qquad |\epsilon_1|=|\epsilon_2|=1.
+\]
+右辺は有限個の直和のみを許す圏で、各外積代数の微分は零。
+制限 $j^*$ は第一因子への射影となる。
+ここでいう固定対象は自己同型 $G\simeq T_B(G)$ の選択を忘れた充満部分圏であり、
+ホモトピー固定点圏ではない。
+\end{theorem}
+\begin{proof}
+一般ミラーの完備既約曲線は二列の $(-2)$ 曲線
+$C_i^{(1)},C_j^{(2)}$ に限られることを
+定理\ref{th:one-special-mirror}のアフィン化の証明で確認した。
+定理\ref{th:one-handle-B}により $Z$ は、そのうち
+第一列の先頭（存在する場合）と第二列の $p$ 番目を一度ずつ横断し、
+他の完備曲線とは互いに素である。
+
+$G$ が固定されていれば各 coherent cohomology sheaf $M$ も
+$M\simeq M\otimes L$ を満たす。もしある $C$ が $M$ の台の一次元成分なら、
+$M|_C$ の torsion free quotient は階数 $r>0$ のベクトル束である。
+これは $C$ の一般点の Nakayama の補題による。
+テンソル積と同型はこの商にも誘導され、行列式の次数から
+$r\deg_C L=0$ となる。従って $Z$ と交わる二つの完備曲線の一般点に
+台を持つことはできない。残る固有台は、$Z$ と交わらない完備曲線と
+有限個の閉点の合併である。逆にこの条件は十分である。
+$Z$ と交わらない台では $L$ の標準切断が自明化を与え、
+$Z$ 上の閉点では定理\ref{th:one-handle-open}中の開チャート $W$ で
+$L$ が自明だからである。
+
+このような台を $Z$ と交わらない閉部分と $Z$ 上の有限点の部分に分ける。
+二つは互いに素な閉集合なので coherent sheaf の台による直和分解があり、
+異なる台の間の全 Ext は消える。
+同じ分解は複体に対しても自然に成立する。
+$Z$ と交わらない固有台の圏は $\operatorname{Perf}_c(V_s\setminus Z)$ と同値である。
+実際、開部分の固有台は分離的な $V_s$ への写像で閉かつ固有であり、
+台上の coherent sheaf は零延長で coherent、滑らかさから完全になる。
+逆方向は制限であり、全 Ext は台の近傍で計算して一致する。
+従ってこれは dg 圏としての直和分解で、thick 性も従う。
+
+各 $z\in Z(\C)$ で台を $z$ に持つ完全圏は
+$\mathcal O_z$ が生成する（有限長の組成列を使う）。
+開環 $\C[u,\eta,(1-u\eta)^{-1}]$ における正則列 $(u-u(z),\eta)$ の
+二変数 Koszul 分解により、その自己射の dg 代数は外積代数である。
+実際、二つの収縮作用素は次数一の閉自己射で、反交換し平方零、
+それらの積は Ext の基底を与える。
+これで主張の全 dg 同値となる。
+\end{proof}
+
+固有台の固定対象はこのように分類できるが、実際の A 側の
+モノドロミーとの同定にはまだ注意\ref{rem:one-marked-relative}の
+相対構造の比較と、幾何的周回に対応する自然変換の同定が必要である。
+もしその二つが成立すれば、特殊ファイバーの compact 部分に加えて、
+追加余芯のミラーのアフィン直線上の各点に由来する固有台対象まで
+一般ファイバーの固定対象として見えることになる。
+単に整数固定格子を求めるだけでは、これらの点の連続族は復元できない。

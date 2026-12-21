@@ -1,6 +1,6 @@
 # 四次元ミラーの研究ノート
 
-2026年12月21日 / 主稿 v0.19 / 研究ノート v0.26 / 別稿 v0.6 / モノグラフ v0.7
+2026年12月21日 / 主稿 v0.19 / 研究ノート v0.27 / 別稿 v0.6 / モノグラフ v0.8
 
 現在の集中課題は下記の三次元。別稿の主目標は一因子の相対 wrapped 圏の懸垂。幾何的な共通の brane の問題と、内端が因子に向かう余芯を含む形式変形を区別する。六射線では [五切断の解析的比較](notes/wrapped.md) を参照。主稿の定理17.4と系17.5に五切断での証明と係数の変形がある。
 
@@ -34,9 +34,11 @@
 - [境界節点の手術](papers/sections/ak-one-divisor-handle.tex) は相対豊富因子からの直接証明。節点の二次 jet を規格化した Fubini–Study 計量を切断函数で変更し、局所の psh を正確な |u|²+|v|²−e log|uv−s|² にする。SNC 部分の log 微分の一様評価と内部 Morse 摂動、全族の固有な固定 sublevel を使う。五辺形の係数は (1,1,p+1,(m+1)(p+1)+1,n+1) で交叉数の正性を検算する。標準 affine 構造との比較、相対 Moser と円筒端での完備性は独立点検を要する。Acu et al. [arXiv:2012.08666](https://arxiv.org/abs/2012.08666) Thm.4.2, §4.5 は centered な toric smoothing。今回の十分条件は異なる（新規性は未確認）。
 - [GPS, arXiv:1809.03427](https://arxiv.org/abs/1809.03427) §11.1 Prop.11.2 の Viterbo restriction は Weinstein inclusion に対する追加余芯による商（一次資料確認）。付着円の局所傾き (1,−1)、周回で linking torus を一度掃く。新余芯 K の交叉は ±λ、固定対象からの制限の核に非零の K がいる。この事実から抽象的な固定点圏の全構造を結論しない。
 - ミラーの変換は x₁=x/(1+u)^p, U=u/(1+x₁), X=(1+U)^n/x₁。反復ブローアップを z=ξ^iη^{i−1}, h=ξη のチャートで覆うと z/h^b は二列へ分割し、Z の近傍 W は C[u,η,(1−uη)^{-1}]。Z=(η=0) を除くだけで三列模型。残せば第四射線 (−n,−1) の一回の例外曲線になる。Thomason–Trobaugh §5.1–5.2 の局所化と W の Koszul 分解から核は Perf(C[u]⊗Λ(ε))。L=O(Z) は W 上主因子で、商と核では恒等。第一列の最初と第二列の p 番目の完備曲線を横断する。
-- Hacking–Keating [arXiv:2005.05010](https://arxiv.org/abs/2005.05010) Cor.4.8, Thm.4.9, Prop.6.3 は非トーリック blowup を vanishing cycle の追加と exceptional sheaf で比較する。HK [arXiv:2112.06797](https://arxiv.org/abs/2112.06797) §3.2 の elementary transformation/nodal slide を参照。今回の第四射線から候補 thimble が具体化した。ただし実際の A 側の attaching Legendrian は局所境界トーラスでの指定であり、HK 模型の中心のトーラス上の conormal と同じとは未証明。相対的な完全同相（内側核を保つ）を作り、二つの局所化の可換性と tensor の周回比較を閉じるのが次の核心。
-- B 側の指定テンサーパワーの固定固有台対象は次数非零の曲線の一般点に台を持てない。固定電荷に見える橋渡しを固定対象が自動的に実現するわけではない。A 側の埋め込み向き付け可能閉 Lagrange の類の障害も、冪等因子や immersed brane まで排除しない。全コンパクト圏の K₀ と比較することが次の課題。
-- [特殊化の検算](scripts/check_ak_one_divisor_special.py) は60例で格子の行列、判別式、境界の Smith 標準形、特殊化の原始性・交叉保存・λ の消滅を確認する。さらに豊富性、Hessian、座標変換と多次数の代数的検算を含む。幾何学的証明の独立検証と初出性の調査は未完。
+- [標識付きの開部分](papers/sections/ak-one-divisor-marked.tex) の変換は X=x/P_s(u), U=u/(X−c_s)、P_s は衝突しない n 点の積、c_s は第一列の原点へ向かう点。第四の例外直線 Z_A の閉包は x=c_s P_s(u)。他の三列の中心は非零の相異なる極限を持つ。逆写像は Q_s=(P_s−1)/u を使うと s=0 へ正則に延びる。三列だけの五辺形コンパクト化は中央で元の特殊対と一致するため、実際の境界手術の psh と C² 小さい切断函数で貼れる。第四中心だけの周回へ還元するためのホモトピーは、残り三列を小円板に動かし二列模型へ戻せば全ファイバーがアファインと確認できる。
+- B 側の対合 x↦(1+u)^q/x により Z と Z' を交換、四射線を A 側に揃える。Hacking–Keating [arXiv:2005.05010](https://arxiv.org/abs/2005.05010) Cor.4.8, §4.5, Prop.6.3、GPS Example1.19, Prop.11.2 の標準ハンドル模型を使うと、第四余芯 K' ↔ O_Z' の同定と局所化の可換図式が得られる。絶対 HMS の独立な二つの同値を任意に選んだ主張ではない。
+- [Li–Mak](https://arxiv.org/abs/1510.06131) Thm1.4 は strict homological equivalence のホモロジー作用を保つ。[Varolgüneş](https://arxiv.org/abs/2608.13779) Thm2.3,2.10 で第四例外類を標識し、[McDuff–Opshtein](https://arxiv.org/abs/1309.6425) Def1.2.4, Thm1.2.7(iii), Prop3.1.6, Lem3.2.1 を使う。例外類はすべての境界に非負の交叉なので D-good。局所標準化と正則 J の経路で第四例外球面は境界と正に一度会う球面の族で繋がる。ただし球面を除いたコンパクト核と原始形式の比較は従わない。Z_A 自身は Lagrange でない。次はこの相対変形か、指定された余芯の直接的な Floer 判定を調べる。
+- [球面関手と固定対象](papers/sections/ak-one-divisor-marked.tex)：滑らかな Cartier 因子 i の押し出しは両随伴を持つ。twist と cotwist は線束による tensor（後者はシフトも伴う）なので [Anno–Logvinenko](https://arxiv.org/abs/1309.5035) Thm5.1 の判定で球面関手。標準切断の cone の厚い生成圏が局所化の核。固定固有台対象は、L の正次数の完備曲線に一般点で台を持たず、開補集合上の固有台と Z 上の有限点に分かれる。二変数 Koszul の収縮作用素で点層の外積代数模型を得る。これは充満 dg 固定対象圏で、同型を選ぶホモトピー固定点圏とは違う。実際の周回との同定は未完で、A 側の閉埋め込み Lagrange の電荷障害も冪等因子や immersion に延長されていない。
+- [特殊化の検算](scripts/check_ak_one_divisor_special.py) は60例で格子の行列、判別式、境界の Smith 標準形、特殊化の原始性・交叉保存・λ の消滅を確認する。さらに豊富性、Hessian、座標変換と多次数、A 側の逆変換と射線の代数的検算を含む。幾何学的証明の独立検証と初出性の調査は未完。
 
 ### 低次元の入口と四次元への接続
 

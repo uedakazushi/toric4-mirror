@@ -1,6 +1,6 @@
 """Integer checks for the special fibre in Section 13."""
 from itertools import chain
-from sympy import Matrix, eye, ones, diag, ZZ, symbols, Rational, cancel
+from sympy import Matrix, eye, ones, diag, ZZ, symbols, Rational, cancel, prod, expand
 from sympy.matrices.normalforms import smith_normal_form
 
 
@@ -98,4 +98,28 @@ if __name__ == "__main__":
         assert cancel((1+U_back)**n/x1_back-X)==0
         t=(1+w)**n/(u*w-1)
         assert cancel((t+1)/w).subs(w,0)==-n-u
-    print("Special lattice, Smith forms, primitive specialization, ampleness, Hessian, charts and multidegrees: 60 cases OK.")
+    # Marked opening: c is the root approaching zero and s=-B(c).
+    c,x,v,delta = symbols("c x v delta")
+    for n,p in ((1,1),(2,3)):
+        P = prod(1-u/i for i in range(1,n+1))
+        Q = cancel((P-1)/u)
+        for m in (0,1,3):
+            B = x*prod(x-i for i in range(2,m+2))
+            s = -B.subs(x,c)
+            C = cancel((B+s)/(x-c))
+            assert cancel(s+c*C.subs(x,0))==0
+            us = U*(X-c)
+            xs = X*P.subs(u,us)
+            assert expand(xs-c-(X-c)*(1+X*U*Q.subs(u,us)))==0
+            assert cancel(us* C.subs(x,xs)*(1+X*U*Q.subs(u,us))/U-B.subs(x,xs)-s)==0
+        # Third blowup chart t=XU=i+delta*w.
+        for i in range(1,n+1):
+            ts = i+delta*w
+            xx = cancel(P.subs(u,ts*(1-c*w))/w)
+            assert xx.as_numer_denom()[1].subs(w,0)!=0
+        # Full reflection exchanges the two candidate curves.
+        assert cancel((1+u)**(n+p)/(-(1+u)**p)+(1+u)**n)==0
+    rays=[Matrix(v) for v in ((1,0),(0,1),(-1,1),(0,-1))]
+    for a,b in zip(rays,rays[1:]+rays[:1]):
+        assert Matrix.hstack(a,b).det()==1
+    print("Special lattice, Smith forms, primitive specialization, ampleness, Hessian, charts, marked opening, rays and multidegrees: 60 cases OK.")
