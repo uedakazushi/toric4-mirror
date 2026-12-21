@@ -26,7 +26,7 @@
 \newcommand{\ord}{\operatorname{ord}}
 \title{\texorpdfstring{$A_k$}{A-k} 型 Milnor ファイバーの log Calabi--Yau 開部分\texorpdfstring{\\}{：}同じ開多様体を何通りに埋め戻せるか}
 \author{}
-\date{2026年12月21日\quad v0.13（研究モノグラフ）}
+\date{2026年12月21日\quad v0.14（研究モノグラフ）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -69,7 +69,11 @@ Zariski 降下とこの原始性で Cartier 因子の直線束による一次の
 両方の無限族について正実 chamber を避ける二中心のトーリック模型を用い、
 homological section の構成と中心の有限表示を与える。
 零巻き数部分は四生成元二関係の完全交叉である。
-低い重みの構造定数と全圏生成の追加対象の決定は今後の課題である。
+二例外因子への交点数による積の support の制約から、解析条件付きで
+零巻き数の二関係を一変数多項式二つに還元する。
+各因子を除くと円錐曲線束になるが、$A_2$ では一方の判別曲線が Newton 退化し、
+二つの補空間の和集合では余次元二の層が抜け落ちることを示す。
+構造定数の計算、全圏生成の追加対象と交叉層の比較は今後の課題である。
 \end{abstract}
 \tableofcontents
 \clearpage
@@ -839,10 +843,11 @@ $n$ & $k$ & 型 & 証明とミラーの範囲\\
 \bibitem{daigle} D. Daigle, \emph{Locally nilpotent derivations and Danielewski surfaces}, Osaka J. Math. 41 (2004), 37--80, \href{https://doi.org/10.18910/7758}{Lemma 2.10}.
 \bibitem{toric} D. Cox, J. Little, H. Schenck, \emph{Toric Varieties}, Graduate Studies in Mathematics 124, AMS, 2011.
 \bibitem{ss} P. Seidel, I. Smith, \emph{The symplectic topology of Ramanujam's surface}, Comment. Math. Helv. 80 (2005), 859--881, \href{https://ems.press/content/serial-article-files/43066}{Lemma 7}.
-\bibitem{pom} D. Pomerleano, \emph{Intrinsic mirror symmetry and categorical crepant resolutions}, \href{https://arxiv.org/abs/2103.01200}{arXiv:2103.01200}, Theorems 1.2, 2.1, 2.3, Propositions 1.7, 5.18, 5.23, Lemma 5.25, Cor. 5.19, §5.2.1, Lemma 5.27, Proposition 5.30, Corollary 5.31, Example 5.1.
+\bibitem{pom} D. Pomerleano, \emph{Intrinsic mirror symmetry and categorical crepant resolutions}, \href{https://arxiv.org/abs/2103.01200}{arXiv:2103.01200}, Theorems 1.2, 2.1, 2.3, Definitions 4.3--4.4, Lemmas 4.5, 4.17, Remark 4.23, Propositions 1.7, 5.18, 5.23, Lemma 5.25, Cor. 5.19, §5.2.1, Lemma 5.27, Proposition 5.30, Corollary 5.31, Example 5.1.
 \bibitem{var} U. Varolg\"une\c{s}, \emph{Homological mirror symmetry for affine log Calabi--Yau surfaces}, \href{https://arxiv.org/abs/2608.13779}{arXiv:2608.13779} (2026), Thms. 1.1, 1.4, 1.12, 2.1.
 \bibitem{hk} P. Hacking, A. Keating, \emph{Homological mirror symmetry for log Calabi--Yau surfaces}, \href{https://arxiv.org/abs/2005.05010}{arXiv:2005.05010}.
 \bibitem{hkauto} P. Hacking, A. Keating, \emph{Symplectomorphisms of some Weinstein 4-manifolds}, Geom. Topol. 30 (2026), 645--699, \href{https://arxiv.org/abs/2112.06797}{arXiv:2112.06797}, Theorem 1.1 and §§4--5.
+\bibitem{fszconic} B. Fang, Y. Sun, P. Zhou, \emph{Homological Mirror Symmetry for Conic Bundle}, \href{https://arxiv.org/abs/2605.16040}{arXiv:2605.16040} (2026), Theorem 1.2 and §1.
 \bibitem{cpuconf} K. Chan, D. Pomerleano, K. Ueda, \emph{Lagrangian torus fibrations and homological mirror symmetry for the conifold}, Comm. Math. Phys. 341 (2016), 135--178, \href{https://arxiv.org/abs/1305.0968}{arXiv:1305.0968}, Theorem 1.2, §§5--6 and Appendix A.
 \bibitem{cpu} K. Chan, D. Pomerleano, K. Ueda, \emph{Lagrangian sections on mirrors of toric Calabi--Yau 3-folds}, \href{https://arxiv.org/abs/1602.07075}{arXiv:1602.07075}, Cor. 1.7 (arXiv v2).
 \bibitem{aak} M. Abouzaid, D. Auroux, L. Katzarkov, \emph{Lagrangian fibrations on blowups of toric varieties and mirror symmetry for hypersurfaces}, \href{https://arxiv.org/abs/1205.0053}{arXiv:1205.0053}.

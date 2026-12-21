@@ -1,6 +1,6 @@
 # トーリック四次元小解消の wrapped ミラー対称性と二系列の消滅球面
 
-2026年12月21日 / 主稿 v0.19 / 研究ノート v0.32 / 別稿 v0.6 / モノグラフ v0.13
+2026年12月21日 / 主稿 v0.19 / 研究ノート v0.33 / 別稿 v0.6 / モノグラフ v0.14
 
 [研究方針](00_research_plan.md) から再開する。[日本語の主稿](papers/toric4-mirror.tex) と [節ごとの原稿](papers/sections/) を参照。正本はこのリポジトリの main である。
 
@@ -8,9 +8,9 @@
 
 ## 研究モノグラフ：Milnor ファイバーの log CY 開部分
 
-[モノグラフ v0.13](papers/ak-logcy-monograph.tex) は全八例から四次元 A₂ へ進む独立の研究稿。三次元 A₁,A₂ を中心に次の順に読める。
+[モノグラフ v0.14](papers/ak-logcy-monograph.tex) は全八例から四次元 A₂ へ進む独立の研究稿。三次元 A₁,A₂ を中心に次の順に読める。
 
-まず [第13節末尾の絶対 HMS](papers/sections/ak-one-divisor-hms.tex) を読む。A₁ の既約因子 rz=α の補空間では CPU の二切断と Pomerleano の自動生成から全 wrapped HMS（conifold の小解消の開部分）を得る。無限族では正の豊富境界と全交叉の連結性、二中心を避ける正実 chamber を確認し homological section の構成を記述（相対正規化の独立点検は残る）。中心 R=SH⁰ の随伴次数を明示し、法円次数零部分 R₀ が四 theta 生成元・二関係の完全交叉、全 R が a+7 / a+10 生成元の有限表示となることを証明。具体的な低重み係数と R の滑らかさ、特異な場合の追加余芯・切断の射と生成が次の核心。既知の曲面 HMS や周回はその入力であり、全空間の同値とは別である。
+まず [第13節末尾の絶対 HMS](papers/sections/ak-one-divisor-hms.tex) を読む。A₁ の既約因子 rz=α の補空間では CPU の二切断と Pomerleano の自動生成から全 wrapped HMS（conifold の小解消の開部分）を得る。無限族では正の豊富境界と全交叉の連結性、二中心を避ける正実 chamber を確認し homological section の構成を記述（相対正規化の独立点検は残る）。中心 R=SH⁰ の随伴次数を明示し、法円次数零部分 R₀ が四 theta 生成元・二関係の完全交叉、全 R が a+7 / a+10 生成元の有限表示となることを証明。[交点数と二つの開集合](papers/sections/ak-one-divisor-center.tex) で解析条件付きに R₀ を pp′=P(q), qq′=Q(p) に還元し、二交点数による平坦環族を記す。Uₓ は既知の有限被覆 HMS により全圏が μₐ 商スタックの完全圏となり、k=1 の Uᵤ も中心 LM=WZ², WZ≠1 が決まる。二つの conic bundle 表示と A₂ の第二判別曲線の Newton 退化（実種数1、一般非退化種数4）、両開集合の和が余次元二の j=1,3 本の直線を欠くことは代数・位相の証明。具体的な係数と R の滑らかさ、交叉層近傍の追加余芯・切断の射と生成が次の核心。既知の曲面 HMS や周回はその入力であり、全空間の同値とは別である。
 
 1. [第11節](papers/sections/ak-threefold.tex) で、円錐曲線束が SNC 補空間となる必要十分条件を係数と相対次数まで決定する。種数一では 16 型のうち 5 型で j=0。面積四で交叉形式と圏が検出する情報の違いを比較する。
 2. [第12節](papers/sections/ak-intrinsic.tex) で、二成分なら円錐曲線束の仮定を外す。準 Albanese 写像の分裂、単元による方程式、固定曲線の端の分離により、厳密な log CY の二・三成分の場合の絶対分類を導く。
@@ -131,3 +131,5 @@ VS Code ではルートフォルダーを開き、LaTeX Workshop の既定レシ
 [モノグラフの検算](scripts/check_logcy_euler.py) は Python 3 と SymPy を使う。一般位置11型、台形の体積40例、三・四次元の穿孔数40例と41例、5以上199以下の素数44個の軌道数、面積7の格子点配置と平行移動の根数を検査する。第11節の五模型の j 条件・軸上の根・変数変換と第13節の判別式、符号付き置換の位数、同時反射の交換子等も検査する。[格子多角形の列挙](scripts/check_ak_polygons.py) は Python 3.9 以上の標準ライブラリのみで 16 型、指数、許される 5 型と実現図の一致を検査する。--tex は第11節の表本体を出力する。[既約因子の検算](scripts/check_ak_one_divisor.py) は SymPy を使い、二列の判別式、根の積、1≤a≤30 の Smith 標準形と根格子判別式、A₂ の巡回代表の安定化群と Euler 数（1≤a≤100）・自由商の格子を検査する。[特殊値の検算](scripts/check_ak_one_divisor_special.py) は1≤a≤30、k=1,2 の判別式、境界の Smith 標準形、特殊化の原始的な単射と等長性、相対豊富性の交叉数、局所 Hessian、ミラーのチャート変換と多次数、A 側の標識付き座標変換と射線、五辺形の三角形配置の有理不等式・保護された方向・原始指標の位数を検査する。組版には LuaLaTeX と TikZ を用いる。これらは証明の形式検証ではない。
 
 [三次元全 HMS の中心の fan の検算](scripts/check_ak_one_divisor_hms.py) は Python 3 標準ライブラリで両方の k、1≤a≤30 の滑らかさ・flag 性・零巻き数の四象限・非隣接対数を確認する。Floer 積の低い重みの項の計算ではない。
+
+[二つの判別式の検算](scripts/check_ak_one_divisor_center.py) は Python 3 + SymPy を用い、代表係数で Newton 多角形、辺の重根、Pick 種数、座標変換の割り切れを検査する。`python scripts/check_ak_one_divisor_center.py`。Floer 積の検算ではない。
