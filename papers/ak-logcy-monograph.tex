@@ -26,7 +26,7 @@
 \newcommand{\ord}{\operatorname{ord}}
 \title{\texorpdfstring{$A_k$}{A-k} 型 Milnor ファイバーの log Calabi--Yau 開部分\texorpdfstring{\\}{：}同じ開多様体を何通りに埋め戻せるか}
 \author{}
-\date{2026年12月21日\quad v0.12（研究モノグラフ）}
+\date{2026年12月21日\quad v0.13（研究モノグラフ）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -65,6 +65,11 @@ Zariski 降下とこの原始性で Cartier 因子の直線束による一次の
 整数次数付き wrapped 圏から Newton 多面体を取り戻せる。
 最後に、通常の整数コホモロジー環を共有する三つの四次元多様体について、
 交叉格子と埋め込み完全 Lagrange 球面を比較し、六射線模型の最小性を調べる。
+三次元の既約因子の絶対圏について、conifold の二切断に自動生成定理を適用した基準例を置く。
+両方の無限族について正実 chamber を避ける二中心のトーリック模型を用い、
+homological section の構成と中心の有限表示を与える。
+零巻き数部分は四生成元二関係の完全交叉である。
+低い重みの構造定数と全圏生成の追加対象の決定は今後の課題である。
 \end{abstract}
 \tableofcontents
 \clearpage
@@ -788,8 +793,8 @@ $n$ & $k$ & 型 & 証明とミラーの範囲\\
 1&2&0&既に種数一で一穿孔\\
 2&1&3&$V_0,V_1,V_2$。全ミラー、実現可能な配置を決定\\
 2&2&4&$V_0,\ldots,V_3$。三点に周期の制約\\
-3&1&無限&二成分以上は分類。一成分の無限族と曲面 HMS\\
-3&2&無限&二成分以上は分類。一成分の無限族と合同条件\\
+3&1&無限&二成分以上は分類。既約因子の conifold HMS\\
+3&2&無限&二成分以上は分類。既約因子の中心の有限表示\\
 4&1&無限&全格子多角形を実現。三角形で圏を分類\\
 4&2&無限&同上。六射線は定理\ref{th:shift-band}の等号例\\
 \bottomrule
@@ -802,8 +807,11 @@ $n$ & $k$ & 型 & 証明とミラーの範囲\\
 全空間のミラーとは区別する。特に第\ref{subsec:one-specialization}節の固定格子と
 固定対象との差を出発点に、実際の特殊化の核と第四射線の標準模型を相対的に比較した。
 一中心の周回と球面関手の twist を比較し、有限臨界値を含む全周回の関係式を得た。
-次は同一の HMS で有限臨界値の球面を指定し、符号も規格化して、
-定理\ref{th:one-congruence}の指数を圏論的なモノドロミーで説明する。
+今後は自己同値群の解明よりも三次元全体の wrapped HMS を優先する。
+定理\ref{th:one-conifold}の基準例を除き、無限族の全圏の同定は未完成である。
+定理\ref{th:one-homological-section}の homological section の構成を点検し、
+定理\ref{th:one-zero-ring}と命題\ref{prop:one-full-ring}の低い重みの係数を決定する。
+中心が特異な場合には追加 brane の構成とその準同型環の計算へ進む。
 
 \begin{thebibliography}{99}
 \bibitem{seidelpl} P. Seidel, \emph{Fukaya categories and Picard--Lefschetz theory}, Zurich Lectures in Advanced Mathematics, EMS, 2008, Part III, §16.
@@ -831,10 +839,11 @@ $n$ & $k$ & 型 & 証明とミラーの範囲\\
 \bibitem{daigle} D. Daigle, \emph{Locally nilpotent derivations and Danielewski surfaces}, Osaka J. Math. 41 (2004), 37--80, \href{https://doi.org/10.18910/7758}{Lemma 2.10}.
 \bibitem{toric} D. Cox, J. Little, H. Schenck, \emph{Toric Varieties}, Graduate Studies in Mathematics 124, AMS, 2011.
 \bibitem{ss} P. Seidel, I. Smith, \emph{The symplectic topology of Ramanujam's surface}, Comment. Math. Helv. 80 (2005), 859--881, \href{https://ems.press/content/serial-article-files/43066}{Lemma 7}.
-\bibitem{pom} D. Pomerleano, \emph{Intrinsic mirror symmetry and categorical crepant resolutions}, \href{https://arxiv.org/abs/2103.01200}{arXiv:2103.01200}, §5.2.1, Lemma 5.27, Proposition 5.30, Corollary 5.31, Example 5.1.
+\bibitem{pom} D. Pomerleano, \emph{Intrinsic mirror symmetry and categorical crepant resolutions}, \href{https://arxiv.org/abs/2103.01200}{arXiv:2103.01200}, Theorems 1.2, 2.1, 2.3, Propositions 1.7, 5.18, 5.23, Lemma 5.25, Cor. 5.19, §5.2.1, Lemma 5.27, Proposition 5.30, Corollary 5.31, Example 5.1.
 \bibitem{var} U. Varolg\"une\c{s}, \emph{Homological mirror symmetry for affine log Calabi--Yau surfaces}, \href{https://arxiv.org/abs/2608.13779}{arXiv:2608.13779} (2026), Thms. 1.1, 1.4, 1.12, 2.1.
 \bibitem{hk} P. Hacking, A. Keating, \emph{Homological mirror symmetry for log Calabi--Yau surfaces}, \href{https://arxiv.org/abs/2005.05010}{arXiv:2005.05010}.
 \bibitem{hkauto} P. Hacking, A. Keating, \emph{Symplectomorphisms of some Weinstein 4-manifolds}, Geom. Topol. 30 (2026), 645--699, \href{https://arxiv.org/abs/2112.06797}{arXiv:2112.06797}, Theorem 1.1 and §§4--5.
+\bibitem{cpuconf} K. Chan, D. Pomerleano, K. Ueda, \emph{Lagrangian torus fibrations and homological mirror symmetry for the conifold}, Comm. Math. Phys. 341 (2016), 135--178, \href{https://arxiv.org/abs/1305.0968}{arXiv:1305.0968}, Theorem 1.2, §§5--6 and Appendix A.
 \bibitem{cpu} K. Chan, D. Pomerleano, K. Ueda, \emph{Lagrangian sections on mirrors of toric Calabi--Yau 3-folds}, \href{https://arxiv.org/abs/1602.07075}{arXiv:1602.07075}, Cor. 1.7 (arXiv v2).
 \bibitem{aak} M. Abouzaid, D. Auroux, L. Katzarkov, \emph{Lagrangian fibrations on blowups of toric varieties and mirror symmetry for hypersurfaces}, \href{https://arxiv.org/abs/1205.0053}{arXiv:1205.0053}.
 \bibitem{as} M. Abouzaid, Z. Sylvan, \emph{Homological mirror symmetry for local SYZ singularities}, \href{https://arxiv.org/abs/2107.05068}{arXiv:2107.05068}, Theorem 1.2, Proposition 3.1, Lemma 3.11.\par
