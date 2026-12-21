@@ -1,6 +1,6 @@
 # トーリック四次元小解消の wrapped ミラー対称性と二系列の消滅球面
 
-2026年12月21日 / 主稿 v0.19 / 研究ノート v0.34 / 別稿 v0.6 / モノグラフ v0.15
+2026年12月21日 / 主稿 v0.19 / 研究ノート v0.35 / 別稿 v0.6 / モノグラフ v0.16
 
 [研究方針](00_research_plan.md) から再開する。[日本語の主稿](papers/toric4-mirror.tex) と [節ごとの原稿](papers/sections/) を参照。正本はこのリポジトリの main である。
 
@@ -8,7 +8,9 @@
 
 ## 研究モノグラフ：Milnor ファイバーの log CY 開部分
 
-[モノグラフ v0.15](papers/ak-logcy-monograph.tex) は全八例から四次元 A₂ へ進む独立の研究稿。三次元 A₁,A₂ を中心に次の順に読める。
+[モノグラフ v0.16](papers/ak-logcy-monograph.tex) は全八例から四次元 A₂ へ進む独立の研究稿。三次元 A₁,A₂ を中心に次の順に読める。
+
+**余芯電荷の整数障害。** [第13節の追加節](papers/sections/ak-one-divisor-a2-cocores.tex) は補助族 $xb=v^m+t-(y+s)^2$ ($m=1,5$) の退化で $H_2$ に二捩れが出ることを計算。相対 Weinstein 付着の研究草稿および Lazarev Thm.1.4 から、五余芯の非退化側 $K_0$ での Smith 標準形は $(1,1,1,1,2)$、元の二余芯は原始的な階数二の格子と示す。単一の矢の錐だけでは五余芯を実現できない。位相的な三トーラスへの評価により実際の余芯は階数零で、一重模型では電荷 ±2(P₁−P₀)、五重被覆では一余芯の各指標ブロック係数和は ∓2,±2 と決まる。これを満たす $2\times2$ の具体的な候補複体と、その類・原点試験だけでは対象を同定できない例を記す。実際の二余芯の個別指定、標識付き付着比較、全三次元 HMS は未完。
 
 まず [第13節末尾の絶対 HMS](papers/sections/ak-one-divisor-hms.tex) を読む。A₁ の既約因子 rz=α の補空間では CPU の二切断と Pomerleano の自動生成から全 wrapped HMS（conifold の小解消の開部分）を得る。無限族では正の豊富境界と全交叉の連結性、二中心を避ける正実 chamber を確認し homological section の構成を記述（相対正規化の独立点検は残る）。中心 R=SH⁰ の随伴次数を明示し、法円次数零部分 R₀ が四 theta 生成元・二関係の完全交叉、全 R が a+7 / a+10 生成元の有限表示となることを証明。[交点数と二つの開集合](papers/sections/ak-one-divisor-center.tex) で解析条件付きに R₀ を pp′=P(q), qq′=Q(p) に還元し、二交点数による平坦環族を記す。Uₓ は既知の有限被覆 HMS により全圏が μₐ 商スタックの完全圏となり、k=1 の Uᵤ も中心 LM=WZ², WZ≠1 が決まる。二つの conic bundle 表示と A₂ の第二判別曲線の Newton 退化（実種数1、一般非退化種数4）、両開集合の和が余次元二の j=1,3 本の直線を欠くことは代数・位相の証明。具体的な係数と R の滑らかさ、交叉層近傍の追加余芯・切断の射と生成が次の核心。既知の曲面 HMS や周回はその入力であり、全空間の同値とは別である。
 
@@ -137,3 +139,5 @@ VS Code ではルートフォルダーを開き、LaTeX Workshop の既定レシ
 [二つの判別式の検算](scripts/check_ak_one_divisor_center.py) は Python 3 + SymPy を用い、代表係数で Newton 多角形、辺の重根、Pick 種数、座標変換の割り切れを検査する。`python scripts/check_ak_one_divisor_center.py`。Floer 積の検算ではない。
 
 [第三チャートと A₂ の検算](scripts/check_ak_a2_localization.py) は Python 3 + SymPy。Newton 図形、二重根と平滑化の二根、頂点の Hessian の符号、座標変換・極小模型の次数条件を有限検算する。Weinstein/圏論の証明とは別。
+
+[余芯格子の検算](scripts/check_ak_a2_cocore_lattice.py) は Python 3 + SymPy で Smith 標準形、真部分集合の原始性、候補行列の指標を確認する。これは Floer 微分や付着の計量の検証ではない。
