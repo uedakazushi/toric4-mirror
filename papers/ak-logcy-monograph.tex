@@ -26,7 +26,7 @@
 \newcommand{\ord}{\operatorname{ord}}
 \title{\texorpdfstring{$A_k$}{A-k} 型 Milnor ファイバーの log Calabi--Yau 開部分\texorpdfstring{\\}{：}同じ開多様体を何通りに埋め戻せるか}
 \author{}
-\date{2026年12月21日\quad v0.11（研究モノグラフ）}
+\date{2026年12月21日\quad v0.12（研究モノグラフ）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -54,6 +54,11 @@ A 側にも無限遠へ逃げる一本のアフィン直線の除去模型を作
 原始部分群であることを示す。強完全な生成系上の Viterbo 制限の自然性を証明し、
 Zariski 降下とこの原始性で Cartier 因子の直線束による一次の tensor と比較する。Cartier 因子の球面関手と
 直線束の tensor に固定される固有台対象を全て記述する。
+さらに二列の配置空間における回転への変形により、$A_2$ の無限遠の周回が
+次数付き完全写像類と完全 wrapped 圏の双方で位数 $\operatorname{lcm}(a,5)$ を持つこと、
+その有限群の具体的な代表と商、および内部の Dehn twist と境界周回の関係式を得る。
+全モノドロミー像が内部の Dehn twist の正規閉包とこの有限巡回群との
+半直積になることまで、完全写像類と完全圏の双方で示す。
 三次元と四次元では、全ての法円の類と相対次数を固定しても、
 一つの因子を戻した空間の Betti 数が非有界になる。
 一方、格子単体型および底が二次元の円錐曲線束では、既知の Floer 理論の計算と中心の復元を組み合わせると、
@@ -137,6 +142,9 @@ Hacking--Keating \cite[Lemmas 4.18--4.20]{hkauto} の全 wrapped $K_0$ の
 終点での制限の可換性は、Sylvan \cite[§2.6]{sylvanv} の制限の比較と
 Abouzaid--Seidel \cite[§§4,5a]{asv} のデータの共役によって示す。
 同比較の略証への依存および角の幾何的比較を含め、独立精査は必要である。
+第\ref{subsec:one-global-monodromy}節では二列の配置空間の比較により、
+無限遠の周回を有限群作用として実現する（既知の絶対 HMS や非コンパクト台の
+平行移動の比較を周回の同定そのものには使わない）。
 標識付きの閉対の比較には \cite{limak,mcops,var} を、
 B 側の球面関手の判定には \cite{anlog} を用いる。
 三次元の実現定理、鉛筆の群の比較、逆方向の復元、埋め戻しの諸構成、交叉形式の比較の初出性は未確定である。
@@ -793,10 +801,12 @@ $n$ & $k$ & 型 & 証明とミラーの範囲\\
 三次元の既約因子の場合の一般ファイバーのミラーは命題\ref{prop:one-generic}により知られているが、
 全空間のミラーとは区別する。特に第\ref{subsec:one-specialization}節の固定格子と
 固定対象との差を出発点に、実際の特殊化の核と第四射線の標準模型を相対的に比較した。
-一中心の周回と球面関手の twist を比較した。符号を規格化し、
-他の臨界値の周回と合わせて、定理\ref{th:one-congruence}の指数を対象を指定した圏論的なモノドロミーで説明するのが次の課題である。
+一中心の周回と球面関手の twist を比較し、有限臨界値を含む全周回の関係式を得た。
+次は同一の HMS で有限臨界値の球面を指定し、符号も規格化して、
+定理\ref{th:one-congruence}の指数を圏論的なモノドロミーで説明する。
 
 \begin{thebibliography}{99}
+\bibitem{seidelpl} P. Seidel, \emph{Fukaya categories and Picard--Lefschetz theory}, Zurich Lectures in Advanced Mathematics, EMS, 2008, Part III, §16.
 \bibitem{sylvanv} Z. Sylvan, \emph{Orlov and Viterbo functors in partially wrapped Fukaya categories}, \href{https://arxiv.org/abs/1908.02317}{arXiv:1908.02317}, §§2.5--2.6.
 \bibitem{asv} M. Abouzaid, P. Seidel, \emph{An open string analogue of Viterbo functoriality}, Geom. Topol. 14 (2010), 627--718, \href{https://arxiv.org/abs/0712.3177}{arXiv:0712.3177}, §§4--5.
 \bibitem{pascdescent} J. Pascaleff, \emph{Examples of homological mirror symmetry via Zariski descent}, \href{https://arxiv.org/abs/2611.14310}{arXiv:2611.14310} (2026), Corollary 2.5, Theorem 5.1 and §§5.1--5.6.

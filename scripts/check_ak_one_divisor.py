@@ -49,3 +49,22 @@ for k,q,j,poly in [(1,2,1,u-(c*u+s)*(u+d)),
         if a in [1,2,5,10,30]:
             print(f'  a={a:2}: index {diag[-1]}, boundary order {a*q//gcd(a,q)}')
 print('one-divisor arithmetic checks passed')
+
+# Cyclic representatives R=(rotation by 1/a, rotation by 3/5).
+# Enumerate the stabilizers and fixed-point Euler contributions; this does not
+# check the geometric deformation to R or its Fukaya action.
+for a in range(1, 101):
+    d = gcd(a, 5)
+    ell = a * 5 // d
+    s_x = [b for b in range(ell) if b % a == 0]
+    s_u = [b for b in range(ell) if (3*b) % 5 == 0]
+    assert len(s_x) == 5//d and len(s_u) == a//d
+    assert set(s_x) & set(s_u) == {0}
+    assert (a*len(s_x) + 5*len(s_u)) == 2*ell
+    assert 2 + len(s_x)-1 + len(s_u)-1 == (a+5)//d
+    assert (len(s_x)==len(s_u)==1) == (a==5)
+# The two axis vectors are primitive in N'=Z^2+Z(1,3)/5.
+assert all((i % 5 != 0 and (3*i) % 5 != 0) for i in range(1,5))
+# In basis ((1,3)/5, (0,1)), the axis columns are (5,-3),(0,1).
+assert Matrix([[5,0],[-3,1]]).det() == 5
+print('Cyclic representatives, stabilizers, Euler numbers and quotient lattice: OK (a=1..100)')
