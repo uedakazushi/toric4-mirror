@@ -26,7 +26,7 @@
 \newcommand{\ord}{\operatorname{ord}}
 \title{\texorpdfstring{$A_k$}{A-k} 型 Milnor ファイバーの log Calabi--Yau 開部分\texorpdfstring{\\}{：}同じ開多様体を何通りに埋め戻せるか}
 \author{}
-\date{2026年12月21日\quad v0.10（研究モノグラフ）}
+\date{2026年12月21日\quad v0.11（研究モノグラフ）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -51,7 +51,7 @@ A 側にも無限遠へ逃げる一本のアフィン直線の除去模型を作
 一周する第四の付着円に対する二つの Hamiltonian 自明化の差は
 余接トーラスの原始的な平行移動のループである。
 全 wrapped の整数 $K_0$ で周回と恒等との差の像が追加余芯の張る
-原始部分群であることを示す。終点の制限関手の可換性だけを仮定して、
+原始部分群であることを示す。強完全な生成系上の Viterbo 制限の自然性を証明し、
 Zariski 降下とこの原始性で Cartier 因子の直線束による一次の tensor と比較する。Cartier 因子の球面関手と
 直線束の tensor に固定される固有台対象を全て記述する。
 三次元と四次元では、全ての法円の類と相対次数を固定しても、
@@ -134,8 +134,9 @@ B 側は第\ref{subsec:one-handle-open}節で elementary transformation と開�
 Pascaleff \cite[§5]{pascdescent} と Oh--Tanaka \cite{ohtan} に依存する。
 Hacking--Keating \cite[Lemmas 4.18--4.20]{hkauto} の全 wrapped $K_0$ の
 同定により一周の冪を決め、道の自然変換の比較を避ける。
-終点での制限の可換性 (E) は未確認である
-（\cite{lst} の bordered deformation との比較を残す）。
+終点での制限の可換性は、Sylvan \cite[§2.6]{sylvanv} の制限の比較と
+Abouzaid--Seidel \cite[§§4,5a]{asv} のデータの共役によって示す。
+同比較の略証への依存および角の幾何的比較を含め、独立精査は必要である。
 標識付きの閉対の比較には \cite{limak,mcops,var} を、
 B 側の球面関手の判定には \cite{anlog} を用いる。
 三次元の実現定理、鉛筆の群の比較、逆方向の復元、埋め戻しの諸構成、交叉形式の比較の初出性は未確定である。
@@ -792,10 +793,12 @@ $n$ & $k$ & 型 & 証明とミラーの範囲\\
 三次元の既約因子の場合の一般ファイバーのミラーは命題\ref{prop:one-generic}により知られているが、
 全空間のミラーとは区別する。特に第\ref{subsec:one-specialization}節の固定格子と
 固定対象との差を出発点に、実際の特殊化の核と第四射線の標準模型を相対的に比較した。
-一中心の周回と球面関手の twist の照合のために残る終点の比較 (E) を閉じ、
+一中心の周回と球面関手の twist を比較した。符号を規格化し、
 他の臨界値の周回と合わせて、定理\ref{th:one-congruence}の指数を対象を指定した圏論的なモノドロミーで説明するのが次の課題である。
 
 \begin{thebibliography}{99}
+\bibitem{sylvanv} Z. Sylvan, \emph{Orlov and Viterbo functors in partially wrapped Fukaya categories}, \href{https://arxiv.org/abs/1908.02317}{arXiv:1908.02317}, §§2.5--2.6.
+\bibitem{asv} M. Abouzaid, P. Seidel, \emph{An open string analogue of Viterbo functoriality}, Geom. Topol. 14 (2010), 627--718, \href{https://arxiv.org/abs/0712.3177}{arXiv:0712.3177}, §§4--5.
 \bibitem{pascdescent} J. Pascaleff, \emph{Examples of homological mirror symmetry via Zariski descent}, \href{https://arxiv.org/abs/2611.14310}{arXiv:2611.14310} (2026), Corollary 2.5, Theorem 5.1 and §§5.1--5.6.
 \bibitem{ohtan} Y.-G. Oh, H. L. Tanaka, \emph{Continuous and coherent actions on wrapped Fukaya categories}, \href{https://arxiv.org/abs/1911.00349}{arXiv:1911.00349}, Theorems 1.0.3, 1.0.12.
 \bibitem{lst} O. Lazarev, Z. Sylvan, H. L. Tanaka, \emph{The infinity-category of stabilized Liouville sectors}, \href{https://arxiv.org/abs/2110.11754}{arXiv:2110.11754}, Theorems 1.8, 1.23, Warning 1.4 and Remark 1.29.

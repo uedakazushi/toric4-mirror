@@ -362,17 +362,126 @@ $A$ 上のその自明化を $V$ 上の有理切断と見れば、
 その因子は $Z$ の整数倍である。$\mathcal L\simeq\mathcal O_V(jZ)$ を得る。
 \end{proof}
 
-\begin{theorem}[境界周回のミラーは Cartier 因子の twist：終点の比較を仮定]
+\begin{lemma}[強完全生成系上の終点自然性]\label{lem:one-corner-endpoint}
+$Y\subset\operatorname{int}X$ を Liouville 領域の包含とし、$Y$ は
+Weinstein（変形まで）とする。次数付き完全同相 $g$ が $Y$ を保ち、
+$g^*\lambda-\lambda=df$、$\operatorname{supp}f\Subset\operatorname{int}Y$
+とする。$\operatorname{Perf}\mathcal W(X)$ が以下の条件を満たす
+有限個の brane によって分裂生成されると仮定する：
+\begin{itemize}
+\item $L$ は $\partial Y$ の近傍で円錐的である（交わらなくてもよい）。
+\item $\lambda|_L=dF_L$ であり、$F_L$ を $\partial X$ と
+$\partial Y$ の近傍でともに零となるよう選べる。
+\end{itemize}
+このとき完全圏上の GPS の Viterbo 制限 $r$ について
+\[
+ r\circ g_*\simeq (g|_Y)_*\circ r
+\]
+が成り立つ。ここで二つの関手の自然同値を主張しており、
+自己同値の道に対する高次の自然性は主張していない。
+\end{lemma}
+\begin{proof}
+$g$ は両境界襟で strict であり、Liouville 流と可換である。
+従って円錐条件を保ち、$F_{gL}\circ g=F_L+f$ によって
+原始函数の零条件も保つ。
+強完全な対象の充満部分圏上では、Sylvan
+\cite[§2.6]{sylvanv} の比較（同節末尾の図式）により
+GPS/Sylvan の制限は Abouzaid--Seidel
+\cite[§§4,5a]{asv} の制限と、一時的な自明な襟の伸縮を除いて同じである。
+この比較の入力は $Y$ の stop removal であり、Weinstein という
+仮定で満たされる。自明な cobordism に対する制限は同値であり、
+以下のデータ移送では付加した襟についても同じ比較が働く。
+この文献の比較は強完全部分圏についてのものであり、
+任意の brane について Abouzaid--Seidel の制限を仮定してはいない。
+
+非 strict な $g$ について neck-stretching のデータを比較する際には、
+内側全体の rescaling を忘れてはならない。
+$\psi_\rho$ を Liouville 流の時刻 $\log\rho$、$0<\rho\le1$ とし、
+$Y_\rho=\psi_\rho(Y)$ とする。
+Abouzaid--Seidel の式 (4.13)--(4.17) に合わせて
+\[
+ g_\rho=\begin{cases}
+ \psi_\rho(g|_Y)\psi_\rho^{-1}&\text{on }Y_\rho,\\
+ (r,y)\longmapsto(r,g(y))&\text{on the inserted collar},\\
+ g&\text{on }X\setminus Y
+ \end{cases}
+\]
+とする。ただし中央の $r$ は襟の動径座標である。
+$g$ は境界襟で strict なので各式は襟で一致する。
+$\psi_\rho^*\omega=\rho\omega$ だから $g_\rho$ はシンプレクティックで、
+その原始形式の差は $d(\rho f\circ\psi_\rho^{-1})$（$Y_\rho$ の外で零）。
+特に $g_1=g$ であり、縮小を戻した内側では常に $g|_Y$ である。
+
+有限生成系とその $g$ 像のそれぞれの Floer データを比較する。
+$g_\rho$ は rescaled brane $L^\rho$ を $(gL)^\rho$ に送る。
+Hamiltonian を $H\circ g^{-1}$、その rescaling を
+$H_\rho\circ g_\rho^{-1}$ とすれば、後者は前者の
+Abouzaid--Seidel の rescaling と一致する。
+式 (4.9) の外側の不等式も $g$ が外側で strict なので保たれる。
+原始函数も上の規格化で移すため作用値は保存される。
+各 $\rho$ において $J^\rho$ および補助 Floer データを $g_\rho$ で
+移せば、解 $u$ は $g_\rho\circ u$ と一対一に対応する。
+$\rho$ は各曲線の定数パラメータ（同論文 (4.23)）なので
+曲線上の微分に $d\rho$ の項は出ない。
+線形化、brane の向きの線、popsicle の分解と貼り合わせも移される。
+$\rho\to0$ の内側の極限は rescaling を戻すと $g|_Y$ による移送である。
+従って大きな重みの部分圏への制限、続く continuation による延長
+（同論文 §5a）も両辺で同じである。有限族では襟幅・重みの下界を
+共通に取れる。$L\cap Y=\varnothing$ なら内側の chord はなく、
+制限は零対象であり同じ議論に含められる。
+これで強完全な生成系上の Abouzaid--Seidel 制限の自然性を得る。
+選択したデータの変更は continuation による同定であり、
+Sylvan の比較に現れる自明な cobordism の制限についても、
+襟の strict な写像で同様にデータを移送できる。
+従ってこれは GPS 制限についての自然同値を与える。
+
+生成系の充満部分圏から完全包絡への拡張の普遍性により、
+完全値関手の自然同値はその完全包絡へ延びる。
+分裂生成の仮定からこの包絡が $\operatorname{Perf}\mathcal W(X)$
+なので、求める二つの関手の同値を得る。
+\end{proof}
+
+\begin{proposition}[射線模型の終点比較]\label{prop:one-corner-endpoint}
+命題\ref{prop:one-corner-two-trivializations}の模型では
+$Y=W^-,W^{(0)}$ のそれぞれについて補題\ref{lem:one-corner-endpoint}
+が適用できる。従って双方の Viterbo 制限は $g$ の作用と自然に可換である。
+\end{proposition}
+\begin{proof}
+共通余接核の接触境界で、全ての付着 Legendrian は互いに素である。
+底 $T^2$ への射影は有限個の円の合併であるから、これらを除いた
+各連結領域から一点ずつ取って余接ファイバーを選ぶ。
+付着近傍を十分細くすると、これらのファイバーの境界は全ての
+付着近傍を避ける。ファイバーを円錐的に延ばしたものと、
+各二ハンドルの標準余芯が、GPS
+\cite[Theorem 1.14]{gps} の一般化された余芯の生成定理を満たす。
+実際、skeleton は零切断と付着円に沿う core 円板からなり、
+その滑らかな Lagrange 部分の各成分をこれらの横断円板で一度だけ切る。
+付着円で分かれた零切断の複数成分を全て含めておけば、
+単一の余接ファイバーによる生成を別に証明する必要はない。
+
+独立な付着を先に $Y$ のハンドル、その後に残りのハンドルの順に
+行うことができる。全ての余芯について、標準ハンドルの
+Liouville 不変な円板を出発点とし、その境界を残りの付着から離して
+積襟に沿い延長する。従って $Y$ に含まれるハンドルの余芯は
+$\partial Y$ の襟で円錐的、除いたハンドルの余芯は $Y$ に交わらない。
+余接ファイバーも外側へ積襟に沿って延長できる。
+丸めを円錐部分で取れば、これらの原始函数は
+$\partial Y$ と $\partial W^+$ の双方の近傍で零に取れる
+（標準円板と余接ファイバーでは原始形式の制限自体が零）。
+二つの $Y$ に対し、生成系の選択を同じものにする必要はない。
+共通余接核を内側に含むよう余分な襟を取って
+$Y\subset\operatorname{int}W^+$ とできる。
+
+最後に $g$ の原始形式の差 $df$ は
+$f=\langle\xi,dh\rangle-h$ であり、一次斉次領域で零、
+ハンドル上でも零である。すなわち $f$ は両 $Y$ の内部の
+共通核にコンパクト台を持つ。補題の全仮定が満たされる。
+\end{proof}
+
+\begin{theorem}[境界周回のミラーは Cartier 因子の twist]
 \label{th:one-corner-monodromy}
-実際の $s=0$ の周りの周回の自己同値 $T$ に対して、次の
-終点での条件だけを仮定する。
-\begin{quote}
-\textbf{(E)} 命題\ref{prop:one-corner-two-trivializations}の
-$g$ とその二つの制限について、GPS の Viterbo 制限 $r_i$ が
-$r_i g_*\simeq (g|_{W^{(i)}})_*r_i$ を満たす
-（$W^{(i)}=W^-,W^{(0)}$）。
-\end{quote}
-このとき定理\ref{th:one-real-relative-HMS}の同値を、周回の二つの向きが
+実際の $s=0$ の周りの周回の自己同値 $T$ に対し、
+定理\ref{th:one-real-relative-HMS}の同値を、周回の二つの向きが
 $-\otimes\mathcal O_{V_s}(Z)$ とその逆に対応するように選べる。
 従って適切な向きの一周は命題\ref{prop:one-marked-twist}の
 球面関手の twist となる。これは完全 dg 圏の自己同値の同型である。
@@ -429,7 +538,7 @@ dg 森田自己同値はシフト、直線束の tensor、環の自己同型の�
 $g|_{W^-}$ と $g|_{W^{(0)}}$ はそれぞれ恒等への graded exact isotopy
 を持つ。従ってそれぞれの wrapped 圏への作用は恒等と自然同型になる
 （\cite[Theorem 1.0.3]{ohtan}）。
-(E) により $T$ を上の降下 HMS で移した自己同値 $F$ は
+命題\ref{prop:one-corner-endpoint}により $T$ を上の降下 HMS で移した自己同値 $F$ は
 $j_A^*F\simeq j_A^*$、$j_{B_0}^*F\simeq j_{B_0}^*$ を満たす。
 補題\ref{lem:one-corner-local-id}を適用すると
 $F\simeq -\otimes\mathcal O_{V_s'}(jZ')$ となる。
@@ -472,8 +581,7 @@ local system への action を比較する。
 今回の指数一の証明には必要ない。
 \end{remark}
 
-\begin{corollary}[実際の周回の固定固有台対象：条件付き]\label{cor:one-corner-fixed}
-定理\ref{th:one-corner-monodromy}の (E) の下で、
+\begin{corollary}[実際の周回の固定固有台対象]\label{cor:one-corner-fixed}
 定理\ref{th:one-real-relative-HMS}において実際の周回 $T$ に
 固定される固有台対象の充満完全部分圏は
 \[
@@ -491,31 +599,12 @@ local system への action を比較する。
 合成する。自己同値の逆は固定対象を変えない。
 \end{proof}
 
-\begin{remark}[残る終点の比較と安定化の問題]
-(E) は二つの終点の関手の比較であり、道の自明化の比較より弱い。
-GPS \cite[(11.4)--(11.5)]{gps} の Viterbo 制限を作る
-二つの水平同値と stop removal に対する自然性で示すのが自然である。
-ただし、非 strict な完全同相をそのまま
-$\mathbb C_{\operatorname{Re}\ge0}$ と積に取ると原始形式の差の
-支持は非コンパクトになる（\cite[Warning 1.4, Remark 1.29]{lst}）。
-ここで $g^*\lambda-\lambda=df$ は共通の余接核の内部に支持を持つ：
-実際 $f=\langle\xi,dh\rangle-h$ であり外側の一次斉次領域では零である。
-そこで $\lambda_t=\lambda+t,df$ として全ての部分核の原始形式を同時に
-変更すれば、終点間の $g$ は strict となり、その積も strict となる。
-各核の境界襟は固定される。例えば丸めた積の平坦な面に
-$\lambda_t+c\,d\theta$ という contactization を取り、核の境界襟で
-切り取りを固定し、$f$ の支持上で平面方向だけの sector collar を取ると、
-変形の非コンパクト部分は平面 collar との積型である。
-これは LST の bordered deformation の条件
-（\cite[Definition 2.18, Theorem 1.23]{lst}）を使う候補になる。
-この構成を二つの stop の sector 模型について同時に実現し、安定化の
-水平同値を含む図式として deformation の同値が自然であること、
-および得られた終点の作用が元の exact $g$ の pushforward であることを
-確認する必要がある。ここではそれを (E) と分離し、
-strict 写像への置換だけで元の完全圏の図式の可換性を結論しない。
-
-定理\ref{th:one-corner-monodromy}およびその固定対象の系は (E) 付きだが、
-命題\ref{prop:one-corner-K0}の全 wrapped 電荷の命題は (E) に依存していない。
+\begin{remark}[証明の範囲と残る比較]
+補題\ref{lem:one-corner-endpoint}は Sylvan の比較の入力を明示して
+終点の自然性を示した。比較は同論文 §2.6 における Floer 理論による
+略証に依存するので、独立精査ではこの比較と自明な cobordism の同定を
+特に確認する。非 strict な完全同相の安定化
+（\cite[Warning 1.4, Remark 1.29]{lst}）は必要としない。
 全空間の三次元 HMS、他の臨界値の自己同値との braid 関係、
 相対 wrapped 圏の構成やホモトピー固定点圏の計算は含まない。
 正の周回と tensor の正負の対応を従前の根格子の向きで
