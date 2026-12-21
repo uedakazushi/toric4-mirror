@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Finite checks for the normal restriction tests, (N12)--(N15).
-Checks character/Koszul combinatorics and the integral tube-charge basis,
-not Viterbo adjunction, smoothness, or the geometric comparison.
+Checks character/Koszul combinatorics, the integral tube-charge basis,
+and cyclic arc/ray labels of (N16)--(N20), not Floer calculations,
+Viterbo adjunction, smoothness, or the geometric comparison.
 """
 from itertools import combinations
 from sympy import Matrix, eye, zeros
@@ -33,3 +34,22 @@ for m in range(2, 21):
         normal = diag(evaluation, eye(a)) if a else evaluation
         assert abs(normal.det()) == 1
 print("character/tube lattice checks passed (m=2..20, a=0..10)")
+
+# Cyclic sectors of unit circle in units of pi/m: root at 2j,
+# positive-section lift at 2i+1.  Exact angular combinatorics only.
+for m in range(3, 21):
+    E = eye(m)
+    hits = Matrix(m, m, lambda i, j: int(0 < ((2*int(i)+1)-2*int(j)) % (2*m) < 2))
+    assert hits == E
+    # In H_2, choose interior torus followed by consecutive differences.
+    # F_0,...,F_{m-2} are the consecutive spheres; F_{m-1} is
+    # the torus minus their sum (as in the annulus sweep).
+    from sympy import ones
+    cyclic = Matrix.hstack(*(E[:, j+1] for j in range(m-1)),
+                           E[:, 0]-sum((E[:, j+1] for j in range(m-1)), zeros(m, 1)))
+    assert abs(cyclic.det()) == 1
+    assert cyclic * ones(m, 1) == E[:, 0]
+    differences = Matrix.hstack(*(E[:, (j+1) % m]-E[:, j] for j in range(m)))
+    assert differences.rank() == m-1
+    assert differences * ones(m, 1) == zeros(m, 1)
+print("cyclic arc/ray labels and integral change of basis passed (m=3..20)")
