@@ -26,7 +26,7 @@
 \newcommand{\ord}{\operatorname{ord}}
 \title{\texorpdfstring{$A_k$}{A-k} 型 Milnor ファイバーの log Calabi--Yau 開部分\texorpdfstring{\\}{：}同じ開多様体を何通りに埋め戻せるか}
 \author{}
-\date{2026年12月21日\quad v0.20（研究モノグラフ）}
+\date{2026年12月21日\quad v0.21（研究モノグラフ）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -78,7 +78,7 @@ homological section の構成と中心の有限表示を与える。
 局所化へ還元する（研究草稿の証明）。
 全空間に残る二つの三球面の形式的な次数三の zigzag 環と
 非零の Euler pairing から、可換アフィンミラーおよび曲線だけの小解消を排除する。
-五重被覆の補助退化で整数コホモロジーの二捩れを計算し、付着比較の下で五余芯電荷の Smith 標準形が $1,1,1,1,2$ となることを示す。元の二余芯電荷の格子は原始的である。判別曲線上の弧と切断の掃引によって対称模型の各余芯の電荷、および元の二余芯の張る格子を指定する。特異軸の Koszul 層は同じ電荷を持ち、円筒端と混合 Floer の比較の下では実際の対称余芯を指定できる。全五軸層を消す代数的な商は特異な $A_1$ 曲面型の有界連接層導来圏である。さらに $\mathrm{SO}(3)$ の moment map と底の一変数勾配流の評価で余芯の偏角を制御し、標識付き完全移送により二重根の二余芯を偶 parity の二つの軸層に指定する条件付き HMS を得る。二層のみを消す代数的な商から全軸商への局所化の核は原点に限られ、三つの独立な $K_0$ 類を持つ。さらに三重交叉は二次元 pants の巡回被覆と円周余接束の積であり、標準の次数付けとの差を指定して stop 除去の dg 模型を得る。二つのトーラス交叉と共通の完全余接核を構成し、三つの座標的局所化の中で整数次数付きトーラスになるものを指定する。さらに任意次元の区間対象について、stop の三角から中心局所化を対象による商として特徴付ける。同次元 Laurent 完全圏間の局所化の認識補題と、相対完全構造・弧の積の比較の研究草稿を組み合わせ、三重交叉の実制限を三種の区間対象による商と同定する（標的の座標変換まで）。全交叉の整数ホモロジーを計算し、三開集合の整数 Čech 複体の完全性を証明する。大域の相対 Liouville 型・切断の標識の独立検証、sectorial 降下の幾何、構造定数、全圏生成は残る。
+五重被覆の補助退化で整数コホモロジーの二捩れを計算し、付着比較の下で五余芯電荷の Smith 標準形が $1,1,1,1,2$ となることを示す。元の二余芯電荷の格子は原始的である。判別曲線上の弧と切断の掃引によって対称模型の各余芯の電荷、および元の二余芯の張る格子を指定する。特異軸の Koszul 層は同じ電荷を持ち、円筒端と混合 Floer の比較の下では実際の対称余芯を指定できる。全五軸層を消す代数的な商は特異な $A_1$ 曲面型の有界連接層導来圏である。さらに $\mathrm{SO}(3)$ の moment map と底の一変数勾配流の評価で余芯の偏角を制御し、標識付き完全移送により二重根の二余芯を偶 parity の二つの軸層に指定する条件付き HMS を得る。二層のみを消す代数的な商から全軸商への局所化の核は原点に限られ、三つの独立な $K_0$ 類を持つ。さらに三重交叉は二次元 pants の巡回被覆と円周余接束の積であり、標準の次数付けとの差を指定して stop 除去の dg 模型を得る。二つのトーラス交叉と共通の完全余接核を構成し、三つの座標的局所化の中で整数次数付きトーラスになるものを指定する。さらに任意次元の区間対象について、stop の三角から中心局所化を対象による商として特徴付ける。同次元 Laurent 完全圏間の局所化の認識補題と、相対完全構造・弧の積の比較の研究草稿を組み合わせ、三重交叉の実制限を三種の区間対象による商と同定する（標的の座標変換まで）。全交叉の整数ホモロジーを計算し、三開集合の整数 Čech 複体の完全性を証明する。二重交叉から Milnor ファイバーへの二段階の実 Viterbo 局所化を構成する。保護核の外の滑らかな因子を除く対数 Morse 模型では指数が一増える。中間の六重被覆の再次数付き環について、全次数零の Hochschild 環が $A_4$ 型局所化の一般点で階数三の平方零拡大となることを計算する（代数計算は独立、幾何比較は巻き標識付き）。大域の相対 Liouville 型・切断の標識の独立検証、sectorial 降下の幾何、構造定数、全圏生成は残る。
 \end{abstract}
 \tableofcontents
 \clearpage
@@ -842,6 +842,8 @@ $n$ & $k$ & 型 & 証明とミラーの範囲\\
 \bibitem{km3} Y. Konishi, S. Minabe, \emph{Local B-model and Mixed Hodge Structure}, \href{https://arxiv.org/abs/0907.4108}{arXiv:0907.4108}, Theorem 5.1.
 \bibitem{fhkv} B. Feng, Y.-H. He, K. D. Kennaway, C. Vafa, \emph{Dimer Models from Mirror Symmetry and Quivering Amoeb\ae}, \href{https://arxiv.org/abs/hep-th/0511287}{arXiv:hep-th/0511287}, §2.
 \bibitem{prv} B. Poonen, F. Rodriguez-Villegas, \emph{Lattice polygons and the number 12}, Amer. Math. Monthly 107 (2000), 238--250, \href{https://math.mit.edu/~poonen/papers/lattice12.pdf}{Theorem 1 and Fig.\ 2}.
+\bibitem{lu-simple} Y. Lekili, K. Ueda, \emph{Homological mirror symmetry for Milnor fibers of simple singularities}, \href{https://arxiv.org/abs/2004.07374}{arXiv:2004.07374}.
+\bibitem{shepler-witherspoon} A. V. Shepler, S. Witherspoon, \emph{Finite groups acting linearly: Hochschild cohomology and the cup product}, \href{https://arxiv.org/abs/0911.0920}{arXiv:0911.0920}.
 \bibitem{gana} S. Ganatra, \emph{Symplectic cohomology and duality for the wrapped Fukaya category}, \href{https://arxiv.org/abs/1304.7312}{arXiv:1304.7312}, Theorem 1.1.
 \bibitem{cdgg} B. Chantraine, G. Dimitroglou Rizell, P. Ghiggini, R. Golovko, \emph{Geometric generation of the wrapped Fukaya category of Weinstein manifolds and sectors}, \href{https://arxiv.org/abs/1712.09126}{arXiv:1712.09126}, Theorem 1.4.
 \bibitem{milnor} J. Milnor, \emph{Singular Points of Complex Hypersurfaces}, Annals of Mathematics Studies 61, Princeton University Press, 1968.
