@@ -12,6 +12,7 @@
 \newtheorem{theorem}{定理}[section]
 \newtheorem{lemma}[theorem]{補題}
 \newtheorem{proposition}[theorem]{命題}
+\newtheorem{corollary}[theorem]{系}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{注意}
 \renewcommand{\proofname}{証明}
@@ -25,7 +26,7 @@
 \newcommand{\ord}{\operatorname{ord}}
 \title{\texorpdfstring{$A_k$}{A-k} 型 Milnor ファイバーの log Calabi--Yau 開部分\texorpdfstring{\\}{：}同じ開多様体を何通りに埋め戻せるか}
 \author{}
-\date{2026年12月21日\quad v0.8.1（研究モノグラフ）}
+\date{2026年12月21日\quad v0.9（研究モノグラフ）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -45,8 +46,13 @@
 特殊化は一余芯による局所化となる。ミラー側でも $x+(1+u)^p=0$ という一本のアフィン直線を
 除くと特殊ミラーになることを示し、その層の dg 自己射環を決定する。
 A 側にも無限遠へ逃げる一本のアフィン直線の除去模型を作り、実際の特殊化の核を共通に取る。
-標準射線模型について局所化の HMS の可換図式を与える。
-Cartier 因子の球面関手と直線束の tensor に固定される固有台対象を全て記述する。
+五辺形の三列の手術を指定した角への経路から避けて配置し、実際の付着円を
+半余法束に同定して特殊化の HMS の可換図式を与える。
+一周する第四の付着円に対する二つの Hamiltonian 自明化の差は
+余接トーラスの原始的な平行移動のループである。
+制限と道の自然変換の整合性を仮定して、Zariski 降下で Cartier 因子の
+直線束による tensor と比較する。Cartier 因子の球面関手と
+直線束の tensor に固定される固有台対象を全て記述する。
 三次元と四次元では、全ての法円の類と相対次数を固定しても、
 一つの因子を戻した空間の Betti 数が非有界になる。
 一方、格子単体型および底が二次元の円錐曲線束では、既知の Floer 理論の計算と中心の復元を組み合わせると、
@@ -83,6 +89,10 @@ $u\cdot v/(1+r)=1-r$ となり、右辺は $2$ という値だけを取らない
 さらに定理\ref{th:one-marked-opening}と命題\ref{prop:one-marked-common-core}で
 A 側にも同じ形の開部分を構成し、定理\ref{th:one-marked-ray-HMS}で標準模型の
 可換図式、定理\ref{th:one-marked-fixed-B}で固有台固定対象の圏を得る。
+定理\ref{th:one-real-relative-HMS}では角の相対比較により
+実際の特殊化の HMS を構成する。命題\ref{prop:one-corner-two-trivializations}は
+周回を共通余接束上のループに還元し、定理\ref{th:one-corner-monodromy}は
+道と制限の整合性を仮定した twist の同定である。
 \item 曲面から入るなら、定理\ref{th:surface}の境界グラフと定理\ref{th:surface-period}の周期積分を比べる。
 前者は個数を、後者は複素平面内の位置を制限する。
 \item 相対圏から入るなら、定理\ref{th:surface-shear}、\ref{th:ak-three}と
@@ -116,7 +126,13 @@ B 側は第\ref{subsec:one-handle-open}節で elementary transformation と開�
 具体化し、\cite{ttloc} の局所化の核を決定する。
 第\ref{subsec:one-marked-opening}節では衝突しない中心を先に移し A 側にも開埋め込みを作る。
 第\ref{subsec:one-marked-ray}節では \cite[Corollary 4.8, Proposition 6.3]{hk} と
-\cite{gps} によって標準模型の局所化を同定し、実際の Liouville 核との相対比較を残す。
+\cite{gps} によって標準模型の局所化を同定する。
+第\ref{subsec:one-marked-corner}節では \cite[§2.3, Theorem 2.10]{var} の
+絶対比較を、保護された射線と角の germ の指定によって相対的にする。
+第\ref{subsec:one-corner-descent}節の降下は
+Pascaleff \cite[§5]{pascdescent} と Oh--Tanaka \cite{ohtan} に依存する。
+一周を直線束の貼り合わせに還元するが、制限の道の自然性 (C) は未確認である
+（\cite{lst} の sectorial functoriality との比較を残す）。
 標識付きの閉対の比較には \cite{limak,mcops,var} を、
 B 側の球面関手の判定には \cite{anlog} を用いる。
 三次元の実現定理、鉛筆の群の比較、逆方向の復元、埋め戻しの諸構成、交叉形式の比較の初出性は未確定である。
@@ -772,10 +788,14 @@ $n$ & $k$ & 型 & 証明とミラーの範囲\\
 三次元では既約因子の場合、四次元では一般の SNC 因子の場合に、次数の上限を仮定せずに網羅できる表示が未解決である。
 三次元の既約因子の場合の一般ファイバーのミラーは命題\ref{prop:one-generic}により知られているが、
 全空間のミラーとは区別する。特に第\ref{subsec:one-specialization}節の固定格子と
-固定対象との差を出発点に、実際の特殊化の核と第四射線の標準模型を相対的に比較し、
-一中心の周回と球面関手の twist の照合を通して、定理\ref{th:one-congruence}の指数を対象を指定した圏論的なモノドロミーで説明するのが次の課題である。
+固定対象との差を出発点に、実際の特殊化の核と第四射線の標準模型を相対的に比較した。
+一中心の周回と球面関手の twist の照合のために残る (C) を閉じ、
+他の臨界値の周回と合わせて、定理\ref{th:one-congruence}の指数を対象を指定した圏論的なモノドロミーで説明するのが次の課題である。
 
 \begin{thebibliography}{99}
+\bibitem{pascdescent} J. Pascaleff, \emph{Examples of homological mirror symmetry via Zariski descent}, \href{https://arxiv.org/abs/2611.14310}{arXiv:2611.14310} (2026), Corollary 2.5, Theorem 5.1 and §§5.1--5.6.
+\bibitem{ohtan} Y.-G. Oh, H. L. Tanaka, \emph{Continuous and coherent actions on wrapped Fukaya categories}, \href{https://arxiv.org/abs/1911.00349}{arXiv:1911.00349}, Theorems 1.0.3, 1.0.12.
+\bibitem{lst} O. Lazarev, Z. Sylvan, H. L. Tanaka, \emph{The infinity-category of stabilized Liouville sectors}, \href{https://arxiv.org/abs/2110.11754}{arXiv:2110.11754}, Theorems 1.8, 1.23, Warning 1.4 and Remark 1.29.
 \bibitem{limak} T.-J. Li, C.-Y. Mak, \emph{Symplectic log Calabi--Yau surface classification}, \href{https://arxiv.org/abs/1510.06131}{arXiv:1510.06131}, Theorem 1.4.
 \bibitem{mcops} D. McDuff, E. Opshtein, \emph{Nongeneric J-holomorphic curves and singular inflation}, \href{https://arxiv.org/abs/1309.6425}{arXiv:1309.6425}, Definition 1.2.4, Theorem 1.2.7, Proposition 3.1.6, Lemma 3.2.1.
 \bibitem{anlog} R. Anno, T. Logvinenko, \emph{Spherical DG-functors}, \href{https://arxiv.org/abs/1309.5035}{arXiv:1309.5035}, Theorem 5.1.

@@ -1,0 +1,410 @@
+% !TeX root = ../ak-logcy-monograph.tex
+\subsection{標識付きの角からの相対 HMS}
+\label{subsec:one-marked-corner}
+一般ファイバーの例外球面を標識して相対構造を比較する代わりに、特殊ファイバーの
+\emph{平滑化する角}を標識する。角への到達経路に他のハンドルがないよう
+almost toric 模型を選べば、実際の付着円は余接トーラスへの半余法束として追跡できる。
+この方法では相対的な例外球面の一意性は必要ない。
+
+\begin{lemma}[保護された射線を持つ五辺形]\label{lem:one-protected-ray}
+$m\ge0$、$(n,p)=(1,1),(2,3)$ とし、$d=p+1$ とする。
+定理\ref{th:one-special}の五辺形のトーリック開始模型に対し、命題\ref{prop:one-handle}の
+豊富因子（共通倍数による規格化を許す）を用いる。
+モーメント座標 $(P,Q)$ において
+\[
+ \Delta=\{P\ge-1,\ P+Q\ge-1,\ Q\ge-d,               P\le(m+1)d+1,\ Q\le n+1\}
+\]
+とし、中心を $(0,0)$ とする。角 $(-1,0)$ と中心を結ぶ線分
+$\Gamma=[-1,0]\times\{0\}$ を一点も変えずに、三列の Symington triangle の
+手術を行うことができる。中心から見た三列の節点の方向は
+\[
+ (0,1),\quad (1,-1),\quad (1,0)
+\]
+で、多重度はそれぞれ $n,p,m$ である。特に第四の方向 $(-1,0)$
+には節点も branch cut もなく、中心から標識した角の近傍まで
+共通の action--angle 座標がある。
+\end{lemma}
+\begin{proof}
+実際の三列の配置を次のように取る（第三列は $m=0$ なら空）。
+\[
+\begin{array}{c|c|c}
+ &\text{頂点}&\text{範囲}\\\hline
+T_i&(0,t_i),(-1,t_i),(-1,t_i+1)
+    &t_i=i-1+i/(n+1),\ 1\le i\le n\\
+T'_j&(t'_j,-t'_j),(t'_j-1,-t'_j),(t'_j,-t'_j-1)
+    &t'_j=j-1+j/(p+1),\ 1\le j\le p\\
+T''_l&(a_l,0),(a_l,-d),(a_l+d,-d)
+    &a_l=p+(l-1)d+l/(m+1),\ 1\le l\le m .
+\end{array}
+\]
+各頂点から対応する辺までのアフィン距離はそれぞれ $1,1,d$、
+底辺の整数アフィン長も $1,1,d$ である。
+両斜辺の原始方向から張る行列式の絶対値は一。
+全ての底辺の両端は対応する開辺にある。
+例えば第三列の左端は $a_1>p=d-1$、最後の右端は
+$a_m+d<(m+1)d+1$。同じ列の隣り合う三角形の区間には正の隙間がある。
+異なる列については第一列が $Q>0$、第二列が $Q<0,P<p$、
+第三列が $P>p$ にあり、完全に互いに素である。第一列の点を
+通常の反時計回りではなく上に置いたのが重要である。
+
+\cite[Definition 2.4, §2.3]{var} の Symington triangle の手術を用い、
+各 apex から中心と反対向きの eigenray に cut を移す。
+第一列では上半平面、第二列では下半平面の右下方向
+（縦下方の斜辺と右下への eigenray の間）、第三列では右半平面の右下方向
+（右下への斜辺と右への eigenray の間）で cut を移せる。
+これらの sector は $\Gamma\setminus\{0\}$ に達しない。
+gluing shear は各 apex の eigenline を恒等に保ち、その直線は原点を通るので
+平行移動項を持たず、同じ列の apex の位置も変えない。
+同じ方向の shear の合成もこの性質を持つ。
+異なる列の cut と頂点はこれらの sector の移動に巻き込まれない。
+従って完成した base の reference chart は $\Gamma$ の近傍で元のチャートと一致する。
+この構成は \cite[§2.3.1]{var} の三角形配置を、指定した角を残すように選び直したものである。
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\draw[thick] (-1,3)--(-1,0)--(3,-4)--(9,-4)--(9,3)--cycle;
+\fill[inkblue!20] (0,.67)--(-1,.67)--(-1,1.67)--cycle;
+\fill[inkblue!20] (0,1.85)--(-1,1.85)--(-1,2.85)--cycle;
+\fill[vermilion!20] (.6,-.6)--(-.4,-.6)--(.6,-1.6)--cycle;
+\fill[vermilion!20] (1.7,-1.7)--(.7,-1.7)--(1.7,-2.7)--cycle;
+\fill[vermilion!20] (2.8,-2.8)--(1.8,-2.8)--(2.8,-3.8)--cycle;
+\fill[orange!23] (4,0)--(4,-4)--(8,-4)--cycle;
+\draw[dashed,thick,->] (0,0)--(0,2.9);
+\draw[dashed,thick,->] (0,0)--(3,-3);
+\draw[dashed,thick,->] (0,0)--(8.8,0);
+\draw[very thick,green!50!black,->] (0,0)--(-1,0);
+\fill (0,0) circle (.08) node[above right] {$0$};
+\fill (-1,0) circle (.07) node[left] {$C$};
+\node[above] at (0,3) {$n$};
+\node[below] at (2,-3.7) {$p$};
+\node at (6,-1.5) {$m$};
+\end{tikzpicture}
+
+{\small 三列の手術と保護する左向きの射線（模式図、長さの厳密な値は補題の表）。}
+\end{center}
+
+\begin{lemma}[実際の付着円と半余法束の比較]\label{lem:one-corner-conormal}
+命題\ref{prop:one-handle}の $W_s$ の付着円の一周の族は、
+補題\ref{lem:one-protected-ray}の三列の射線模型において、
+中心トーラス $T$ の半余法束の族
+\[
+ \{\theta_x=\varphi+\theta_0\},\qquad
+ (P,Q)\in\mathbb R_{>0}(-1,0),\qquad
+ s=\rho e^{\mathrm i\varphi}
+\]
+への付着に移せる。ここで角度は周期 $2\pi$ とし、$\theta_0$ は定数である。
+他の三列の付着は固定できる。次数付き Weinstein 付着の比較であり、
+円周に沿う変形も含む。
+\end{lemma}
+\begin{proof}
+\paragraph{閉じた対の比較と角の標準化}
+定理\ref{th:boundary-node-handle}の二次 jet の規格化を
+特殊ファイバーの全ての角で行う。これにより境界がシンプレクティックに
+直交する K\"ahler 形式を、豊富因子の指定したクラス内で選べる。
+平滑化する角では式\eqref{eq:node-potential}を保つ。
+他の角は相対 SNC なので全族への延長に問題はない。
+
+補題\ref{lem:one-protected-ray}の手術を用いると、\cite[Theorem 2.10]{var}
+の証明と同様に、トーリック開始模型のクラスと各非トーリック例外類の
+面積が一致する。従って \cite[Theorem 1.4]{limak} により、境界を標識した
+閉じたシンプレクティック対の同型を取れる。指定した角は $x=0$ と $E_0$ の
+唯一の交点なので、この同型で指定した角へ移る。
+次数付けについても \cite[Lemma 2.9]{var} が適用できる。
+
+この同型の角での germ は、二つの標準 Darboux チャートを同一視する
+germ に変えてよい。実際、両座標平面を保つ局所シンプレクティック同相
+$F$ に対して $z\mapsto t^{-1}F(tz)$ は $dF_0$ までの同位を与える。
+$dF_0$ は $\operatorname{Sp}(2,\mathbb R)^2$ に入り、これは連結である。
+この germ の同位はベクトル場の Hamilton 函数の局所切断で延長できる。
+切断函数を座標の絶対値の函数に取れば各座標平面上で法方向の微分が零なので、
+全同位が両境界成分を保つ。従って標識付きの同型を角の標準座標に一致させられる。
+
+\paragraph{原始形式を角の近傍で固定する}
+トーリックな角の二つの action 座標は
+$\rho_1=P+Q+1$ と $\rho_2=P+1$ である。
+角の座標は $u,w=x/u$ に対応する。特殊対の座標では $v=C(x)w$ であるが、
+上で選んだ Darboux 同型を用いるので $C(x)$ の絶対値が一定という仮定は不要である。
+各角度を $\theta_1,\theta_2$ とすれば、両枝の係数が等しいことから
+共通の面積単位で二つの原始形式は角でともに
+\[
+ (\rho_1-1)d\theta_1+(\rho_2-1)d\theta_2
+ \ =\ P\,d\theta_x+Q\,d\theta_u,
+ \qquad
+ \theta_x=\theta_1+\theta_2,\quad \theta_u=\theta_1
+\]
+となる（角度と action の共通の $2\pi$ 規格化を省略した）。
+ここで $\rho_1,\rho_2$ は同じ定数倍の $|u|^2,|v|^2$ に対応する。
+$\lambda_{\rm AT}$ と移した $\lambda_{\rm alg}$ は同じ外微分を持つ。
+\cite[Theorem 2.10 の末尾]{var} の境界での評価を使えば、
+$R$ を十分大きく取ると $W_0=\{\phi_0\le R\}$ は両原始形式に
+共通の Liouville 領域となり、凸結合も同じ境界で外を向く。
+角のチャートでは原始形式自体が一致するので、このコンパクトな Liouville
+変形と完備化の同型を角の付着円の近傍で固定して取れる。
+実際、境界の Gray 移送および内部の Moser 方程式では
+原始形式の時間微分が零の領域で零のベクトル場を選べる。
+
+\paragraph{保護された射線を下る}
+式\eqref{eq:node-disks}の $s\to0$ の付着円では $|u|=|v|$、
+$\arg(uv)=\varphi+\pi$ である。従って上の同一視の後、
+$Q=0,P<0,\theta_x=\varphi+\theta_0$ となる。
+補題\ref{lem:one-protected-ray}により角から中心の余接近傍までの
+この経路には cut も節点もない。
+原始形式 $P\,d\theta_x+Q\,d\theta_u$ の Liouville 流は
+$(P,Q)\mapsto e^t(P,Q)$、角度は定値である。
+中心の小さい $D^*T$ に入る境界でこの円は主張した半余法束の Legendrian となる。
+
+ここで用いる射線ごとの handlebody は \cite[§§5.1--5.3, 5.5]{pascdescent}
+（および \cite[Proposition 6.3]{hk}）の模型である。
+中心の余接近傍は共通とし、各射線に沿う細い sector 内で focus--focus の
+標準ハンドルと必要な Liouville 摂動を取る。
+特に中心の外では異なる射線の摂動領域を互いに素にでき、
+既存の三列に付ける core と cocore をその sector 内に置く。
+保護された方向にはそのような領域がないので、そこは余接束の
+放射的な襟のままである。このことが単なる絶対 Weinstein 同値
+ではなく付着円を追跡できる理由である。
+同じ射線の複数節点の分離はその射線の近傍内の摂動で行う。
+
+\paragraph{一周との両立性}
+$W_s$ の Stein 族は円板上で滑らかで、固定 level の接触境界を
+$W_0$ と同一視できる。付着円の $r_\rho$ は固定 $R$ に対して
+$\rho\to0$ で正の極限を持ち、式\eqref{eq:node-disks}とその境界は
+全ての $\varphi$ について滑らかに極限を持つ。
+従って小さい $\rho$ の Legendrian のループは、
+この極限のループとパラメータ付き Legendrian 同位で結べる。
+ハンドルの局所モデルは $u$ を核円板の実パラメータに取り、
+$v$ の位相だけを $\varphi$ に従って回す。
+これは一周すると元の同じハンドル座標に戻る。
+接触法 framing は Legendrian の Weinstein 付着の framing である。
+ハンドル近傍以外の臨界点のない cobordism は Liouville 流で襟にできる。
+したがってこの同位をパラメータ付きのハンドル付着に延ばすとき
+独立なハンドル内の周回を加える必要はない。
+式\eqref{eq:node-disks}の後の対数体積形式の計算により grading も一周して戻る。
+\end{proof}
+
+\begin{theorem}[実際の特殊化の可換 HMS]\label{th:one-real-relative-HMS}
+命題\ref{prop:one-handle}で構成した実際の特殊化に対し、
+縦の次数付き完全圏の同値を選んで次の図式を可換にできる。
+\[
+\begin{array}{ccc}
+ \mathcal C_s&\xrightarrow{r}&\mathcal C^\star\\
+ \downarrow\scriptstyle\sim&&\downarrow\scriptstyle\sim\\
+ \operatorname{Perf}(V_s)&\xrightarrow{j^*}&
+ \operatorname{Perf}(V_s\setminus Z).
+\end{array}
+\]
+特に追加余芯 $\mathsf K_s$ の像は、適切なシフトの規格化で $\mathcal O_Z$ である。
+よって実際の余芯の自己射 dg 代数は
+$\mathbb C[u]\otimes\bigwedge(\epsilon)$、$|\epsilon|=1$ に擬同型である。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:one-corner-conormal}により実際の付着は標準射線模型の
+第四ハンドルの付着である。アフィン座標の基底変換を
+\[
+ B=\begin{pmatrix}0&-1\\1&1\end{pmatrix}
+\]
+と取ると、$B(0,1)=(-1,1)$、$B(1,-1)=(1,0)$、
+$B(1,0)=(0,1)$、$B(-1,0)=(0,-1)$ となり、
+定理\ref{th:one-marked-ray-HMS}の射線と多重度に一致する。
+半余法束の横方向への定値の角度の平行移動は、当該射線の襟内に支持を
+持つ Hamiltonian 同位で行えるので、付着の定数 $\theta_0$ は型を変えない。
+同定は共通の内側核への Viterbo 制限を含む。
+同定した余芯と局所化について定理\ref{th:one-marked-ray-HMS}を用い、
+対合（命題\ref{prop:one-marked-Bflip}）を最後に合成することで $Z'$ を $Z$ に戻す。
+自己射は定理\ref{th:one-handle-B}の Koszul 計算による。
+\end{proof}
+
+\subsection{一周する付着円と直線束の降下}
+\label{subsec:one-corner-descent}
+Pascaleff \cite[§5]{pascdescent} の射線ごとの Zariski descent は、
+絶対 HMS だけでなく、共通の余接束への制限を含む可換図式を与える。
+これを用いると定理\ref{th:one-real-relative-HMS}の同値を、
+次の周回の判定にも適したものに選び直せる。
+
+\begin{proposition}[射線に沿う付着円の一周の二つの自明化]
+\label{prop:one-corner-two-trivializations}
+$D^*T^2$ に有限個の相異なる方向の半余法束に沿って Weinstein 二ハンドルを
+付ける。ある一方向 $v_0$ にある一個のハンドルだけについて、
+付着円を原始横方向 $e\in H_1(T^2;\mathbb Z)$ に一周させる
+（$\langle v_0,e\rangle=\pm1$）。
+このハンドルを含まない核を $W^-$、これだけを含む核を $W^{(0)}$ とする。
+全空間の周回を表す次数付き完全同相 $g$ は
+両方の核と共通の $D^*T^2$ を保つよう選べる。
+$g|_{W^-}$ および $g|_{W^{(0)}}$ は、それぞれ恒等からの
+完全同相の道を持ち、共通の余接束上の二つの道の差は
+$e$ による平行移動のループである。
+\end{proposition}
+\begin{proof}
+角度を周期一に規格化し、余接座標を $(q,\xi)$、原始形式を
+$\xi\,dq$ とする。$\ell(\xi)=\langle\xi,e\rangle$ と置く。
+$\xi$ だけの滑らかな Hamilton 函数 $h$ を、第四射線の襟では
+$\ell$、他の全ての付着の襟では零になるよう取る。
+小さい $|\xi|$ では切断函数を使い、
+余接球面の近傍とその外では一次斉次に取る。
+これは各方向が相異なるので可能であり、
+Hamilton 流は $(q,\xi)\mapsto(q+t\,dh(\xi),\xi)$
+（この流の符号に合わせて Hamiltonian の符号を規約する）。
+一次斉次領域で原始形式を保存し、内側でも完全である。
+
+この流は第四の半余法束をちょうど $t e$ だけ平行移動し、他の付着は固定する。
+動くハンドル自身は元のハンドル座標で運ぶと、
+時刻一では付着の近傍で整数平行移動、すなわち恒等となり、
+ハンドル上の恒等写像へ延長する。
+これが $g$ である。
+
+$W^-$ では $h$ の流が全ての付着領域で恒等なので、そのまま延びる。
+$W^{(0)}$ では $h-\ell$ の流が唯一の付着領域で恒等なので、そのまま延びる。
+$\ell$ の時刻一の流は恒等だから後者の終点も $g$ の制限となる。
+二つの道はどの時刻も共通の余接核を保ち、差は $\ell$ の流で、
+それが原始元 $e$ の平行移動のループである。
+全過程で余接座標の基底の微分はシフトを生じず、
+ハンドルでは恒等の grading を延ばすことができる。
+\end{proof}
+
+\begin{theorem}[境界周回のミラーは Cartier 因子の twist：道の自然性を仮定]
+\label{th:one-corner-monodromy}
+実際の $s=0$ の周りの周回の自己同値 $T$ に対して、次の
+一つの追加条件を仮定する。
+\begin{quote}
+\textbf{(C)} 命題\ref{prop:one-corner-two-trivializations}の
+二つの道が各 $\operatorname{Perf}\mathcal W$ に誘導する自然同型は、
+GPS の共通の余接核への Viterbo 制限の図式と coherent に両立する。
+余接束上の道の差は Oh--Tanaka の連続作用によって評価される。
+\end{quote}
+このとき定理\ref{th:one-real-relative-HMS}の同値を、周回の二つの向きが
+$-\otimes\mathcal O_{V_s}(Z)$ とその逆に対応するように選べる。
+従って向きを適切に選んだ一周は命題\ref{prop:one-marked-twist}の球面関手の twist となる。
+これは電荷格子における一致だけでなく、完全 dg 圏の自己同値の同型である。
+\end{theorem}
+\begin{proof}
+\paragraph{幾何的な二つの局所化}
+補題\ref{lem:one-corner-conormal}で与えたループに
+命題\ref{prop:one-corner-two-trivializations}を適用する。
+$W^-$ は特殊側の三射線、$W^{(0)}$ は第四だけの一射線模型である。
+\cite[Theorem 5.1, §§5.5--5.6]{pascdescent} により完全圏の
+homotopy fiber product
+\[
+ \operatorname{Perf}\mathcal W(W^+)
+ \simeq
+ \operatorname{Perf}\mathcal W(W^-)
+ \mathop{\times}_{\operatorname{Perf}\mathcal W(T^*T^2)}
+ \operatorname{Perf}\mathcal W(W^{(0)})
+\]
+を得る。二つの矢は Viterbo 制限である。
+これは他方向の余芯の生成する厚い部分圏が互いに直交することから従う
+（同論文 Corollary 2.5 と §5.5）。
+一列の内部での余芯の直交性は使わない。
+対応するミラーは $V_s' = V_s$（$Z'$ を標識した座標）で、
+開被覆は $A=V_s'\setminus Z'$ と一射線の開部分
+\[
+ B_0=\operatorname{Spec}\mathbb C[z,\eta,(1-z\eta)^{-1}],
+ \qquad X=z\eta-1,\quad U=\eta^{-1}
+\]
+である。$B_0$ は第四の開例外曲線 $Z'=(\eta=0)$ 全体を含み、
+交叉 $A\cap B_0$ は共通の代数トーラス $T^\vee$ である。
+同論文の HMS はこの fiber product を
+$\operatorname{Perf}(A)\times_{\operatorname{Perf}(T^\vee)}
+\operatorname{Perf}(B_0)$ と同定する。
+この HMS での余芯の像も $\mathcal O_{Z'}$ のシフトである：
+一射線については定理\ref{th:one-marked-ray-HMS}と同じ HK の議論により
+局所化と整合する、余芯を $\mathcal O_{Z'}$ に送る別の HMS もある。
+この二つの同値の差は $\operatorname{Perf}(B_0)$ の自己同値であり、
+局所化核を保つ。連結な滑らかなアファイン可換環 $R$ に対する
+dg 森田自己同値はシフト、直線束の tensor、環の自己同型の合成である。
+実際 $R$ の像 $P$ は生成対象で全非零次数の自己 Ext が消える。
+各局所環上の極小自由複体の最低項と最高項の次数が異なれば、
+最高次数の自己射複体の余核が Nakayama の補題で非零となるので矛盾する。
+従って局所的に自由加群のシフトであり、生成性と自己射環の可換性から
+階数が一となる。シフトは連結性から定値。残る環への作用は自己同型である。
+ここでは $B_0$ は factorial なので直線束は自明、局所化核を保つ
+自己同型は $Z'$ を保つ。よって $\mathcal O_{Z'}$ の像はシフトだけ異なる。
+この議論により、局所化と周回を比較する HMS においても
+余芯の指定を維持できる。
+
+\paragraph{道の自然変換}
+上の fiber product は実際の制限から作るので $g$ の作用と両立する。
+用いた二つの Hamiltonian の道は、各核と共通の $D^*T^2$ を保つ。
+仮定 (C) はこれらの道の自然変換まで制限と両立する、という特定の
+coherence である。GPS の制限の構成 \cite[(11.4)--(11.5)]{gps}
+は二つの sector の包含と stop removal によって与えられるので、
+Lazarev--Sylvan--Tanaka \cite[Theorems 1.8, 1.23]{lst}
+の連続的な sectorial functoriality で示すのが自然である。
+ただし、非 strict な完全同相をそのまま
+$\mathbb C_{\operatorname{Re}\ge0}$ と積にすると原始形式の差の
+支持が非コンパクトになってしまう
+（同論文 Warning 1.4 と Remark 1.29）。
+積を strict な写像または適切な Liouville movie に置き換えて
+Oh--Tanaka の非安定化での道と照合する必要があり、この点を
+本稿では (C) として分離する。終点の関手の可換性だけで (C) を
+結論しない。
+
+従って $T$ の二つの制限は自然同型として恒等関手に自明化され、
+その二つの自明化の差は余接束の平行移動ループの自然自己同型になる。
+\cite[Theorem 1.0.12]{ohtan} が余接束上の action と
+零切断の微分同相の local system への action を比較する。
+$T^2$ の平行移動 $q\mapsto q+t e$ のループは local system の
+$e$ に沿うホロノミー、すなわち
+$\mathbb C[H_1(T^2;\mathbb Z)]$ の単項式 $\chi^e$ を与える。
+逆向きの action の規約では逆元になる。
+この単項式の判定は余接ファイバーという生成対象の
+自己射への評価でも確認できる。
+環は次数零の可換 Laurent 環だから自然自己同型は
+$HH^0$ の単元であり、高次の負次数 Hochschild cohomology による曖昧さはない。
+
+\paragraph{降下の単項式と因子}
+補題\ref{lem:one-corner-conormal}では $(P,Q)$ に双対な角度の
+$e$ は $(1,0)$ であり、基底変換 $B$ による新しい指標は
+$B^{-\mathsf T}e=(1,1)$ となる。
+従って $T^\vee$ 上の単項式は $XU$ またはその逆である。
+第四の開チャート $B_0$ 上では $X=z\eta-1$ は単元であり、
+$XU=(z\eta-1)/\eta$ は $Z'$ に沿う位数 $-1$ を持つ。
+よって二つの恒等関手を貼る単元は、$B_0$ から延びる単元を除いて
+$\eta^{\pm1}$ に一致する。
+
+一般に二開被覆の完全圏で、局所的には恒等で交叉上の
+二つの自然同型の差が単元 $f$ である自己同値は、
+transition function $f$ の直線束による tensor である。
+実際、fiber product の対象を二つの完全複体とその交叉上の同型として
+表示すると、上の局所自明化は二つの複体には恒等を与え、
+貼り合わせ同型だけを $f$ 倍する。射への作用も同じ降下に従う。
+この場合 $\eta^{\pm1}$ で貼る直線束は
+$\mathcal O_{V_s'}(\pm Z')$ である。
+符号は周回を反転すれば変わる。特に一周では
+真に原始的な一次の twist であって、その高い冪ではない。
+最後に対合で $Z'$ を $Z$ に移す。
+\end{proof}
+
+\begin{corollary}[実際の周回の固定固有台対象：条件付き]\label{cor:one-corner-fixed}
+定理\ref{th:one-corner-monodromy}の (C) の下で、
+定理\ref{th:one-real-relative-HMS}において実際の周回 $T$ に
+固定される固有台対象の充満完全部分圏は
+\[
+ \operatorname{Perf}_c(V_s\setminus Z)\ \oplus\
+ \bigoplus_{z\in Z(\mathbb C)}
+ \operatorname{Perf}\bigl(\textstyle\bigwedge(\epsilon_1,\epsilon_2)\bigr),
+ \qquad |\epsilon_1|=|\epsilon_2|=1
+\]
+となり、特殊化の制限は第一因子への射影である。
+ここで「固有台」は HMS で指定した B 側での意味であり、A 側で全ての
+幾何的コンパクト brane と一致することを別途主張していない。
+\end{corollary}
+\begin{proof}
+定理\ref{th:one-corner-monodromy}と定理\ref{th:one-marked-fixed-B}を
+合成する。自己同値の逆は固定対象を変えない。
+\end{proof}
+
+\begin{remark}[証明の射程と次の課題]
+上記は一つの境界節点の周回についての研究草稿の証明であり、
+全空間の三次元 HMS、他の臨界値の自己同値との braid 関係、
+相対 wrapped 圏の構成やホモトピー固定点圏の計算を含まない。
+また、正の周回と tensor の正負の対応を従前の根格子の向きで
+一意に規格化すること、A 側で twist の自然変換を独立に
+正則曲線または正の wrap から構成することは残る。
+球面関手の自然変換は上の HMS で移送すれば得られるが、
+幾何的に定義された別の自然変換との一致は未主張である。
+特に角の相対比較、パラメータ付きの付着の一意性、Pascaleff の
+射線ごとの降下の適用については
+独立の精査を要する。GPS--Oh--Tanaka の道に対する整合性は (C) として
+明示的に残しており、それなしに周回の定理・系を結論しない。絶対 HMS またはコンパクト台平行移動の既知定理
+だけから今回の結論が従うわけではない。
+\end{remark}

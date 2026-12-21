@@ -81,11 +81,61 @@ def check(a, k):
     assert H.eigenvals() == {1+t:2,1-t:2}
 
 
+def check_protected_ray(m, n, p):
+    """Rational triangle packing and primitive valuation (Section 13, corner)."""
+    d = p+1
+    R = (m+1)*d+1
+    rows = [[], [], []]
+    for i in range(1, n+1):
+        t = i-1+Rational(i,n+1)
+        rows[0].append(((0,t),(-1,t),(-1,t+1)))
+    for j in range(1, p+1):
+        t = j-1+Rational(j,p+1)
+        rows[1].append(((t,-t),(t-1,-t),(t,-t-1)))
+    for l in range(1, m+1):
+        a = p+(l-1)*d+Rational(l,m+1)
+        rows[2].append(((a,0),(a,-d),(a+d,-d)))
+    ell = (lambda x,y: x+1, lambda x,y: x+y+1, lambda x,y: y+d)
+    lens = [1,1,d]
+    for i,row in enumerate(rows):
+        for A,B,C in row:
+            for x,y in (A,B,C):
+                assert min(x+1,x+y+1,y+d,R-x,n+1-y)>=0
+                if i==0:
+                    assert y>0
+                elif i==1:
+                    assert y<0 and x<p
+                else:
+                    assert x>p
+            assert ell[i](*A)==lens[i]
+            for x,y in (B,C):
+                inequalities=[x+1,x+y+1,y+d,R-x,n+1-y]
+                assert inequalities[i]==0
+                assert all(val>0 for j,val in enumerate(inequalities) if i!=j)
+            assert abs(Matrix.hstack(Matrix(B)-Matrix(A),Matrix(C)-Matrix(A)).det()) == lens[i]**2
+        # Separating projections give disjointness without numerical tolerance.
+        coordinate = 1 if i==0 else 0 if i==2 else 1
+        intervals=sorted((min(v[coordinate] for v in T),max(v[coordinate] for v in T)) for T in row)
+        assert all(intervals[j][1]<intervals[j+1][0] for j in range(len(intervals)-1))
+    # The exact action-coordinate change and the dual character of the loop.
+    B=Matrix([[0,-1],[1,1]])
+    assert B.det()==1
+    for v,w in zip(((0,1),(1,-1),(1,0),(-1,0)),((-1,1),(1,0),(0,1),(0,-1))):
+        assert B*Matrix(v)==Matrix(w)
+    e=B.inv().T*Matrix([1,0])
+    assert e==Matrix([1,1])
+    assert e.dot(Matrix([0,-1]))==-1
+    z,eta=symbols("z eta")
+    # X U = (z eta - 1)/eta, where X is invertible in the fourth chart.
+    assert cancel(eta*(z*eta-1)/eta).subs(eta,0)==-1
+
+
 
 if __name__ == "__main__":
     for k in (1,2):
         for a in range(1,31):
             check(a,k)
+            check_protected_ray(a-1, *((1,1) if k==1 else (2,3)))
     # Rational inverse, and the extra ray blowup chart, for the two families.
     X,U,w,u=symbols("X U w u")
     for n,p in ((1,1),(2,3)):
@@ -122,4 +172,4 @@ if __name__ == "__main__":
     rays=[Matrix(v) for v in ((1,0),(0,1),(-1,1),(0,-1))]
     for a,b in zip(rays,rays[1:]+rays[:1]):
         assert Matrix.hstack(a,b).det()==1
-    print("Special lattice, Smith forms, primitive specialization, ampleness, Hessian, charts, marked opening, rays and multidegrees: 60 cases OK.")
+    print("Special lattice, Smith forms, primitive specialization, ampleness, Hessian, charts, marked opening, rays, multidegrees, protected ray and primitive character: 60 cases OK.")
