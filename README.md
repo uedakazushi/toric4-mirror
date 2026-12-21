@@ -1,6 +1,6 @@
 # トーリック四次元小解消の wrapped ミラー対称性と二系列の消滅球面
 
-2026年12月21日 / 主稿 v0.19 / 研究ノート v0.33 / 別稿 v0.6 / モノグラフ v0.14
+2026年12月21日 / 主稿 v0.19 / 研究ノート v0.34 / 別稿 v0.6 / モノグラフ v0.15
 
 [研究方針](00_research_plan.md) から再開する。[日本語の主稿](papers/toric4-mirror.tex) と [節ごとの原稿](papers/sections/) を参照。正本はこのリポジトリの main である。
 
@@ -8,9 +8,11 @@
 
 ## 研究モノグラフ：Milnor ファイバーの log CY 開部分
 
-[モノグラフ v0.14](papers/ak-logcy-monograph.tex) は全八例から四次元 A₂ へ進む独立の研究稿。三次元 A₁,A₂ を中心に次の順に読める。
+[モノグラフ v0.15](papers/ak-logcy-monograph.tex) は全八例から四次元 A₂ へ進む独立の研究稿。三次元 A₁,A₂ を中心に次の順に読める。
 
 まず [第13節末尾の絶対 HMS](papers/sections/ak-one-divisor-hms.tex) を読む。A₁ の既約因子 rz=α の補空間では CPU の二切断と Pomerleano の自動生成から全 wrapped HMS（conifold の小解消の開部分）を得る。無限族では正の豊富境界と全交叉の連結性、二中心を避ける正実 chamber を確認し homological section の構成を記述（相対正規化の独立点検は残る）。中心 R=SH⁰ の随伴次数を明示し、法円次数零部分 R₀ が四 theta 生成元・二関係の完全交叉、全 R が a+7 / a+10 生成元の有限表示となることを証明。[交点数と二つの開集合](papers/sections/ak-one-divisor-center.tex) で解析条件付きに R₀ を pp′=P(q), qq′=Q(p) に還元し、二交点数による平坦環族を記す。Uₓ は既知の有限被覆 HMS により全圏が μₐ 商スタックの完全圏となり、k=1 の Uᵤ も中心 LM=WZ², WZ≠1 が決まる。二つの conic bundle 表示と A₂ の第二判別曲線の Newton 退化（実種数1、一般非退化種数4）、両開集合の和が余次元二の j=1,3 本の直線を欠くことは代数・位相の証明。具体的な係数と R の滑らかさ、交叉層近傍の追加余芯・切断の射と生成が次の核心。既知の曲面 HMS や周回はその入力であり、全空間の同値とは別である。
+
+**三次元 A₂ の優先課題**　[第三チャートと三球面](papers/sections/ak-one-divisor-a2.tex) で、u に代わり v=r−c を非零とした円錐曲線束 Uᵥ の Newton 退化は二重根一つとなる。h(v)→h(v)+ε の平滑化は二つの指数3の Weinstein handle の付着という証明草稿を収録し、非退化側は μ₅×μ₂ 商スタックの既知 HMS、Uᵥ は二余芯による dg 商に還元（代数像は未指定、計量/標準型比較の独立点検は残る）。三開集合は全 Xₐ を Zariski 被覆するが sectorial 性未証明。全 Xₐ に残る二三球面の形式的 A₂ zigzag 環と非零 Euler pairing は独立な結果。可換アフィン環の Perf および全ファイバー次元≦1 の半射影滑らかな三次元スキームを排除し、homological section が成立するなら中心は特異。幾何ミラーなら固有曲面が必要。次は二余芯と十切断の Yoneda 加群、交叉層の局所模型の関手比較。
 
 1. [第11節](papers/sections/ak-threefold.tex) で、円錐曲線束が SNC 補空間となる必要十分条件を係数と相対次数まで決定する。種数一では 16 型のうち 5 型で j=0。面積四で交叉形式と圏が検出する情報の違いを比較する。
 2. [第12節](papers/sections/ak-intrinsic.tex) で、二成分なら円錐曲線束の仮定を外す。準 Albanese 写像の分裂、単元による方程式、固定曲線の端の分離により、厳密な log CY の二・三成分の場合の絶対分類を導く。
@@ -133,3 +135,5 @@ VS Code ではルートフォルダーを開き、LaTeX Workshop の既定レシ
 [三次元全 HMS の中心の fan の検算](scripts/check_ak_one_divisor_hms.py) は Python 3 標準ライブラリで両方の k、1≤a≤30 の滑らかさ・flag 性・零巻き数の四象限・非隣接対数を確認する。Floer 積の低い重みの項の計算ではない。
 
 [二つの判別式の検算](scripts/check_ak_one_divisor_center.py) は Python 3 + SymPy を用い、代表係数で Newton 多角形、辺の重根、Pick 種数、座標変換の割り切れを検査する。`python scripts/check_ak_one_divisor_center.py`。Floer 積の検算ではない。
+
+[第三チャートと A₂ の検算](scripts/check_ak_a2_localization.py) は Python 3 + SymPy。Newton 図形、二重根と平滑化の二根、頂点の Hessian の符号、座標変換・極小模型の次数条件を有限検算する。Weinstein/圏論の証明とは別。
