@@ -1,6 +1,6 @@
 # トーリック四次元小解消の wrapped ミラー対称性と二系列の消滅球面
 
-2026年12月21日 / 主稿 v0.19 / 研究ノート v0.27 / 別稿 v0.6 / モノグラフ v0.8
+2026年12月21日 / 主稿 v0.19 / 研究ノート v0.27 / 別稿 v0.6 / モノグラフ v0.8.1
 
 [研究方針](00_research_plan.md) から再開する。[日本語の主稿](papers/toric4-mirror.tex) と [節ごとの原稿](papers/sections/) を参照。正本はこのリポジトリの main である。
 
@@ -8,7 +8,7 @@
 
 ## 研究モノグラフ：Milnor ファイバーの log CY 開部分
 
-[モノグラフ v0.8](papers/ak-logcy-monograph.tex) は全八例から四次元 A₂ へ進む独立の研究稿。三次元 A₁,A₂ を中心に次の順に読める。
+[モノグラフ v0.8.1](papers/ak-logcy-monograph.tex) は全八例から四次元 A₂ へ進む独立の研究稿。三次元 A₁,A₂ を中心に次の順に読める。
 
 1. [第11節](papers/sections/ak-threefold.tex) で、円錐曲線束が SNC 補空間となる必要十分条件を係数と相対次数まで決定する。種数一では 16 型のうち 5 型で j=0。面積四で交叉形式と圏が検出する情報の違いを比較する。
 2. [第12節](papers/sections/ak-intrinsic.tex) で、二成分なら円錐曲線束の仮定を外す。準 Albanese 写像の分裂、単元による方程式、固定曲線の端の分離により、厳密な log CY の二・三成分の場合の絶対分類を導く。
@@ -101,6 +101,7 @@ $M_n=\{\sum z_j^2=1-r^m\},\ D_n=\{r=0\},\ m\ge3,\ n\ge2$。定義10.4の両側�
 ## 再現
 
 リポジトリ直下で LuaLaTeX、LuaTeX-ja、latexmk のある TeX Live と Python 3、SymPy を使う。外部データや認証は不要である。
+モノグラフの短い段落見出しは、証明環境内の list 処理との衝突を避けるため、主ファイルで `\paragraph` を番号なしの太字の段落見出しとして定義する。文献参照は複数回組版する latexmk で解決する。
 
 ```sh
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/toric4-mirror.tex"

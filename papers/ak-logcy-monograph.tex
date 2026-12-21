@@ -15,12 +15,17 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{注意}
 \renewcommand{\proofname}{証明}
+% この原稿の \paragraph はすべて番号なしの短い段落見出し。
+% ltjsarticle の sectioning と amsthm の trivlist を入れ子にしない。
+\renewcommand{\paragraph}[1]{%
+  \par\medskip\noindent\textbf{#1}\enspace\ignorespaces}
+
 \newcommand{\C}{\mathbb C}
 \newcommand{\T}{(\mathbb C^*)}
 \newcommand{\ord}{\operatorname{ord}}
 \title{\texorpdfstring{$A_k$}{A-k} 型 Milnor ファイバーの log Calabi--Yau 開部分\texorpdfstring{\\}{：}同じ開多様体を何通りに埋め戻せるか}
 \author{}
-\date{2026年12月21日\quad v0.8（研究モノグラフ）}
+\date{2026年12月21日\quad v0.8.1（研究モノグラフ）}
 \begin{document}
 \maketitle
 \begin{abstract}
