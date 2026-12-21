@@ -26,7 +26,7 @@
 \newcommand{\ord}{\operatorname{ord}}
 \title{\texorpdfstring{$A_k$}{A-k} 型 Milnor ファイバーの log Calabi--Yau 開部分\texorpdfstring{\\}{：}同じ開多様体を何通りに埋め戻せるか}
 \author{}
-\date{2026年12月21日\quad v0.22（研究モノグラフ）}
+\date{2026年12月21日\quad v0.23（研究モノグラフ）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -161,6 +161,22 @@ Abouzaid--Seidel \cite[§§4,5a]{asv} のデータの共役によって示す。
 平行移動の比較を周回の同定そのものには使わない）。
 標識付きの閉対の比較には \cite{limak,mcops,var} を、
 B 側の球面関手の判定には \cite{anlog} を用いる。
+三次元 $A_2$ の全 wrapped HMS については
+第\ref{subsec:one-a2-intermediate}節以下で、三チャートを一度に
+貼り合わせず中間の充填 $V\to J\to M$ を経由する。
+第\ref{subsec:one-a2-fill-chain}節の McKay 箙の導来商は
+Ginzburg と Keller の構成を具体化し、四余芯の幾何的認識とは
+区別する。第\ref{subsec:one-a2-normal}節では
+除去因子の有限核を法円の小さい完全積領域として埋め込み、
+Sylvan \cite[Theorem 1.8]{sylvanv} の加群圏での局所化を
+充填核自身へ制限する（定理\ref{th:one-normal-quotients}）。
+ここでは Biran--Khanevsky \cite{biran-khanevsky} の
+Floer--Gysin 列ではなく、法束が自明な完全模型と
+GPS の K\"unneth を使う。Lazarev \cite[Theorem 1.4]{lazarev-k0}
+の全射に対し二周期のコンパクトな試験対象を構成して
+逆を得る（定理\ref{th:one-normal-kzero}）。
+完全核の相対比較を用いる研究草稿であり、
+余芯の個別像および三開集合の降下は未完成である。
 三次元の実現定理、鉛筆の群の比較、逆方向の復元、埋め戻しの諸構成、交叉形式の比較の初出性は未確定である。
 三次元の既約因子の全分類、四次元の一般の SNC 因子の構造分類と三因子の相対 HMS は未解決である。
 本書はこれらの問題を含む研究草稿である。
@@ -824,11 +840,11 @@ $n$ & $k$ & 型 & 証明とミラーの範囲\\
 
 \begin{thebibliography}{99}
 \bibitem{seidelpl} P. Seidel, \emph{Fukaya categories and Picard--Lefschetz theory}, Zurich Lectures in Advanced Mathematics, EMS, 2008, Part III, §16.
-\bibitem{sylvanv} Z. Sylvan, \emph{Orlov and Viterbo functors in partially wrapped Fukaya categories}, \href{https://arxiv.org/abs/1908.02317}{arXiv:1908.02317}, §§2.5--2.6.
+\bibitem{sylvanv} Z. Sylvan, \emph{Orlov and Viterbo functors in partially wrapped Fukaya categories}, \href{https://arxiv.org/abs/1908.02317}{arXiv:1908.02317}, Theorem 1.8, §§2.4--2.6, Definition 3.2, Lemma 3.4.
 \bibitem{asv} M. Abouzaid, P. Seidel, \emph{An open string analogue of Viterbo functoriality}, Geom. Topol. 14 (2010), 627--718, \href{https://arxiv.org/abs/0712.3177}{arXiv:0712.3177}, §§4--5.
 \bibitem{pascdescent} J. Pascaleff, \emph{Examples of homological mirror symmetry via Zariski descent}, \href{https://arxiv.org/abs/2611.14310}{arXiv:2611.14310} (2026), Corollary 2.5, Theorem 5.1 and §§5.1--5.6.
 \bibitem{ohtan} Y.-G. Oh, H. L. Tanaka, \emph{Continuous and coherent actions on wrapped Fukaya categories}, \href{https://arxiv.org/abs/1911.00349}{arXiv:1911.00349}, Theorems 1.0.3, 1.0.12.
-\bibitem{lazarev-k0} O. Lazarev, \emph{Lagrangian cobordisms and K-theory of Weinstein manifolds}, \href{https://arxiv.org/abs/1910.01101}{arXiv:1910.01101}, Theorem 1.4.
+\bibitem{lazarev-k0} O. Lazarev, \emph{Lagrangian cobordisms and K-theory of Weinstein manifolds}, \href{https://arxiv.org/abs/1910.01101}{arXiv:1910.01101}, Theorem 1.4, Proposition 2.13.
 \bibitem{lst} O. Lazarev, Z. Sylvan, H. L. Tanaka, \emph{The infinity-category of stabilized Liouville sectors}, \href{https://arxiv.org/abs/2110.11754}{arXiv:2110.11754}, Theorems 1.8, 1.23, Warning 1.4 and Remark 1.29.
 \bibitem{limak} T.-J. Li, C.-Y. Mak, \emph{Symplectic log Calabi--Yau surface classification}, \href{https://arxiv.org/abs/1510.06131}{arXiv:1510.06131}, Theorem 1.4.
 \bibitem{mcops} D. McDuff, E. Opshtein, \emph{Nongeneric J-holomorphic curves and singular inflation}, \href{https://arxiv.org/abs/1309.6425}{arXiv:1309.6425}, Definition 1.2.4, Theorem 1.2.7, Proposition 3.1.6, Lemma 3.2.1.
@@ -846,6 +862,8 @@ $n$ & $k$ & 型 & 証明とミラーの範囲\\
 \bibitem{ginzburg} V. Ginzburg, \emph{Calabi--Yau algebras}, \href{https://arxiv.org/abs/math/0612139}{arXiv:math/0612139}, §6.
 \bibitem{keller-cy} B. Keller, \emph{Deformed Calabi--Yau completions}, \href{https://arxiv.org/abs/0908.3499}{arXiv:0908.3499}, Theorem 6.10 and §7.4.
 \bibitem{bcl-local} C. Braun, J. Chuang, A. Lazarev, \emph{Derived localisation of algebras and modules}, \href{https://arxiv.org/abs/1505.01146}{arXiv:1505.01146}, Theorem 5.3.
+\bibitem{seidel-thomas} P. Seidel, R. Thomas, \emph{Braid group actions on derived categories of coherent sheaves}, Duke Math. J. 108 (2001), 37--108, \href{https://arxiv.org/abs/math/0001043}{arXiv:math/0001043}, Lemma 4.21.
+\bibitem{biran-khanevsky} P. Biran, M. Khanevsky, \emph{A Floer--Gysin exact sequence for Lagrangian submanifolds}, Comment. Math. Helv. 88 (2013), 899--952, \href{https://arxiv.org/abs/1101.0946}{arXiv:1101.0946}.
 \bibitem{lu-simple} Y. Lekili, K. Ueda, \emph{Homological mirror symmetry for Milnor fibers of simple singularities}, \href{https://arxiv.org/abs/2004.07374}{arXiv:2004.07374}.
 \bibitem{shepler-witherspoon} A. V. Shepler, S. Witherspoon, \emph{Finite groups acting linearly: Hochschild cohomology and the cup product}, \href{https://arxiv.org/abs/0911.0920}{arXiv:0911.0920}.
 \bibitem{gana} S. Ganatra, \emph{Symplectic cohomology and duality for the wrapped Fukaya category}, \href{https://arxiv.org/abs/1304.7312}{arXiv:1304.7312}, Theorem 1.1.

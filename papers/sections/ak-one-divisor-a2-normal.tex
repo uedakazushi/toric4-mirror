@@ -1,0 +1,437 @@
+% !TeX root = ../ak-logcy-monograph.tex
+\subsection{法円の完全部分領域と充填核の明示的な商}
+\label{subsec:one-a2-normal}
+
+前節の $V\to J$ の核の全圏を同定するには混合射が必要である。
+その前に、除去曲面の圏がこの核にどのように現れるかを調べる。
+単に全 wrapped 圏を一回懸垂するのではなく、法円の積型
+\emph{Liouville 部分領域への制限}を用いる。
+さらにここでは整数次数付き圏の $K_0$ を、二周期の
+コンパクトな試験対象を使って求める。
+標識付き六切断の HMS はこの整数計算に不要である。
+以下の幾何は命題\ref{prop:one-intermediate-removal}の
+相対対数模型を用いる研究草稿である。とりわけ一般の
+係数への標識付き移送を仮定せず、同命題の保護核を避ける
+係数に限る。加群圏の議論は幾何とは独立である。
+
+\paragraph{コンパクトな法円近傍}
+\begin{lemma}[法円の積型部分領域]
+\label{lem:one-normal-domain}
+$Y,D=(f=0),K_Y$ は命題\ref{prop:one-intermediate-removal}の
+条件を満たし、$f$ は大域的な正則定義関数とする。
+$K_D$ を $D$ の誘導された完全構造のコンパクトな
+Liouville 部分領域とする。
+除去パラメータを十分小さく選べば $Y-D$ に
+$K_Y$ と互いに素な、丸められた積型 Liouville 部分領域
+\[
+                 K_D\times D^*S^1
+\tag{N1}
+\]
+を取れる。半径は小さくてよい。
+$K_D$ が全臨界点を含む場合、その完成は
+$D\times T^*S^1$ の完全型である。
+体積形式が $\Omega_Y/f^\nu$ なら、$D$ の次数付けは
+$\operatorname{Res}_D(\Omega_Y/f)$、法円の零切断の
+Maslov 数は $2(1-\nu)$（正向き）である。
+ここで $\Omega_Y$ は $D$ の近傍で零も極もないとする。
+\end{lemma}
+\begin{proof}
+$K_D$ より少し大きいコンパクト域で、
+法束を $df$ により自明化する。複素法線の
+向きを保つ symplectic frame を選ぶと symplectic
+neighborhood theorem により十分小さい円板束で
+\[
+ \Psi^*\omega_Y=\omega_D+d\bigl(\tfrac12 r^2d\theta\bigr).
+\]
+原始形式の差は閉じ、零切断上で零だから
+円板束上で完全である。$\Psi$ は零切断で恒等、
+法方向の微分は $df$ と向きを合わせてある。
+$K_D$ 上で一様に円板を小さくすると
+$\arg(f\circ\Psi)-\theta$ は実数へ持ち上がる。
+これは法方向の一次項で比を正に規格化し、
+その後の $O(r)$ の誤差を小さくすることによる。
+
+除去の対数ポテンシャルの計量をこの近傍で
+$f$ の自明化に関して平坦にする。
+計量変更の支持は保護核を避けるコンパクト域に
+取れるので、十分小さい正の除去係数で強 psh 性と
+標準の完成型を保つ。対数項が原始形式に加えるものは
+$-\delta d\arg f$（$\delta>0$、規格化の定数を含む）。
+従って原始形式の引き戻しは
+\[
+ \lambda_D+(r^2/2-\delta)d\theta+dG .
+\]
+$G$ は小さい穿孔円板束上の一価関数。
+$\delta/2\le r^2/2\le3\delta/2$ の環帯で
+$p=r^2/2-\delta$ とすると標準余接束の原始形式
+$p\,d\theta$ である。少し大きな積領域で
+$G$ を cutoff して完全項を取り除く。
+これはシンプレクティック形式を変えず、
+無限遠にも保護核にも影響しない。
+両側の $p$ 境界で Liouville 場は外向き、
+$K_D$ の境界でも外向きだから積の角を丸められる。
+$\delta$ を小さくして全体を保護核の外に取る。
+同じ議論は有限個の互いに素な $K_D$ に同時に適用できる。
+
+零切断での法方向の一次近似は上の自明化で
+$\Omega_Y/f^\nu$ を
+$\operatorname{Res}_D(\Omega_Y/f)\wedge dz/z^\nu$
+と比較する。比の位相は環帯を小さくすると
+ホモトピーで定数にできる。円の接ベクトル $iz$
+に評価した位相の巻きが $1-\nu$ なので最後の主張を得る。
+\end{proof}
+
+この補題は無限の法円束全体を $Y-D$ に
+完全に埋め込む主張ではない。
+有限核を取ってから環帯を選ぶという量化順が重要である。
+完成間には Viterbo 制限があり、Weinstein の円板束積には
+GPS の K\"unneth 定理が適用される。
+Sylvan \cite[Theorem 1.8]{sylvanv} によれば、
+両者が独立に Weinstein 型ならこの制限は
+加群圏レベルの局所化（homological epimorphism）である。
+補 cobordism の Weinstein 性をまだ示していないので、
+完全圏の Verdier 商であるとは主張しない。
+また $\mathcal W(D)$ を充填核そのものと同一視しない。
+
+\begin{lemma}[素な核への局所化の制限：加群圏の補題]
+\label{lem:one-normal-epi}
+小さな dg 圏の完全包を $C,A,B$ とする。
+$F=(F_A,F_B):C\to A\oplus B$ が homological
+epimorphism、$F_A$ が完全圏の局所化で
+その核を $E$ とする。このとき $F_B|_E:E\to B$ も
+homological epimorphism であり、その像は $B$ を分裂生成する。
+\end{lemma}
+\begin{proof}
+加群圏への制限を $F^*$、その左随伴を $F_!$ と書く。
+$F^*$ の完全忠実性から $F_A^*N$ と $F_B^*P$ は
+両方向に直交する。従って随伴で
+$(F_A)_!F_B^*P=0$。
+$C\to A$ が完全圏の局所化だからこの左随伴の核は
+$E$ の表現可能加群で生成される局所化部分圏
+$\operatorname{Loc}(E)$ である。
+充満埋め込み $i:E\hookrightarrow C$ に対して
+$i_!:\operatorname{Mod}(E)\to\operatorname{Loc}(E)$
+は同値（生成対象の Hom を保つ）。
+その逆の $i^*$ を $F_B^*$ に合成しても完全忠実である。
+これは $(F_B i)^*$ である。
+Sylvan \cite[Definition 3.2 and Lemma 3.4]{sylvanv} の
+判定を使えばよい。
+\end{proof}
+
+互いに素な有限個の Weinstein 部分領域への
+同時制限にこの補題を使える。
+実際、その非連結和も Weinstein 部分領域であり、
+Sylvan の stop は非連結でもよい
+（\cite[\S2.4, Theorem 1.8]{sylvanv}）。
+和への制限の各成分は個別の制限になる：
+GPS の (11.4) の停止模型で和の核のうち他成分を
+除くと該当する停止模型になる。標的での
+局所化は成分への射影であり、
+同じ積型安定化を使って図式を比較する。
+特に $K_Y$ と (N1) の和への制限に
+補題\ref{lem:one-normal-epi}を適用すれば、
+$Y\setminus D\to Y$ の核は
+$\operatorname{Perf}\mathcal W(D\times T^*S^1)$
+へ homological epimorphism を持つ。
+これは法円方向の次数を指定した、余芯側の
+生成についての結果である。全圏の同値ではない。
+
+\paragraph{五退化点と追加穿孔の分離}
+$D_J$ の residue は（符号を除いて）
+\[
+ \Omega_{D_J}=\operatorname{Res}_{f=0}\frac{\Omega_M}{f}
+                  =\frac{dx}{x}\wedge\frac{du}{u},
+ \qquad f=uv-A(x).
+\tag{N2}
+\]
+$x\ne0$ の座標で計算してから全体に延長する。
+前節の $b'$ に $u^3$ を掛けた変数を $\beta$ とすれば
+\[
+ D_J=\{x\beta=P(u),\ u\ne0,\ A(x)\ne0\},
+ \qquad P(u)=u^3H(0,u).
+\]
+一般の記法で
+$S_m(P)=\{x\beta=P(u),u\ne0\}$、
+$P$ は $m$ 個の相異なる非零根を持つ次数 $m$ の多項式とする。
+この曲面は $\mathbb P^1_x\times\mathbb P^1_u$ の同一辺上の
+$m$ 点ブローアップから厳密変換の四トーリック境界を除いたもの。
+根を動かすとコンパクト化は滑らかな対の族であり、
+同じ有理係数の境界豊富因子を取れる
+（両方のファイバー類を十分大、多数の中心の例外補正を小に取る）。
+正曲率計量を局所的に選び道の上で補間し、境界で
+一様に正の係数を持つ対数 exhaustion を得る。
+境界動径微分は一様に非零、共通核を取って
+標準 Liouville 型と (N2) の grading を移送できる。
+従って $S_m(P)$ は $S_m(1-u^m)$ と同じ型を持つ。
+Pomerleano \cite[Proposition 5.30, Corollary 5.31]{pom}
+の有限被覆 HMS の $n=2$ の場合から
+\[
+ \operatorname{Perf}\mathcal W(S_m(P);\Omega_{D_J})
+ \simeq\operatorname{Perf} B_m,qquad
+ B_m=\C[s,t,(st-1)^{-1}]\rtimes\mu_m ,
+\tag{N3}
+\]
+全変数は次数零、二重みは $1,-1$ である。
+これは既知の HMS の適用であって新しい曲面 HMS ではない。
+
+$D_J$ で除いた残りの $a$ 本のファイバーは $x=\alpha_i$、
+$\alpha_i$ は $A$ の根である。
+$x,\beta$ を逆に拡大縮小する代数的同型により、
+$\alpha_i$ を全て $S_5(P)$ の選んだ保護核の外に置ける。
+この同型は (N2) を保つ。各ファイバーは $\C^*_u$。
+命題\ref{prop:one-intermediate-removal}を適用して
+$S_5(P)$ の核と各ファイバーの核を保ち、
+その小さい法円積を補題\ref{lem:one-normal-domain}で作る。
+相異なるファイバーの近傍は互いに素に取れる。
+他の因子の対数項はそれらの近傍では滑らかで、
+自明な計量で巻き零の完全項になるので
+有限個の同時構成に障害はない。
+$D_J$ の標準 Liouville 型の比較をしてから
+十分大きい共通核へこれらを入れる。
+全体を $D_J$ に対応する (N1) に入れると、
+$V$ には $K_J$ と互いに素な
+一個の $S_5$ の核と一法円の積、および
+$a$ 個の二重円筒の核と一法円の積が得られる。
+つまり全て六実次元の互いに素な部分領域である。
+
+$x=\alpha_i$ の法円には (N2) が極を持たないので
+Maslov 数は $2$。$f=0$ の法円には
+$\Omega_M/f$ が極を持つので零である。
+この差を残した Laurent 環を
+\[
+ L=\C[\tau^{\pm1}],\quad |\tau|=0,\qquad
+ T=\C[\xi^{\pm1},\eta^{\pm1},\tau^{\pm1}],
+ \quad |\xi|=2,\ |\eta|=|\tau|=0
+\tag{N4}
+\]
+と書く。巻き生成元の反転で $|\xi|=-2$ としても同じ。
+Abouzaid の余接ファイバーの計算 \cite{abocot} を
+整数巻き次数で用いる。$\eta$ は $u$ の円である。
+
+\begin{theorem}[最後の充填核の明示的な wrapped 制限先]
+\label{th:one-normal-quotients}
+$E=\ker(\operatorname{Perf}\mathcal W(V)\to
+\operatorname{Perf}\mathcal W(J))$ とする。
+保護核の対数模型の下で、実部分領域への制限から
+\[
+ E\longrightarrow
+ \operatorname{Perf}(B_5\otimes L)\ \oplus\
+             \bigoplus_{i=1}^a\operatorname{Perf}(T)
+\tag{N5}
+\]
+という homological epimorphism が得られる。
+特に $V\to J$ で消える余芯の像はこの右辺を分裂生成する。
+さらに分解前の法円部分領域への制限
+$E\to\operatorname{Perf}(\mathcal W(D_J)\otimes L)$
+も homological epimorphism である。
+\end{theorem}
+\begin{proof}
+互いに素な上記部分領域と $K_J$ の和への
+Sylvan の制限を使う。標的はそれらの圏の直和、
+GPS の K\"unneth 公式と (N3),(N4) が
+$K_J$ 以外の成分を同定する。
+$K_J$ 成分は前の Weinstein 局所化 (J2) そのもの。
+補題\ref{lem:one-normal-epi}から (N5) を得る。
+$K_D\times D^*S^1$ を分解せずに使っても同じ議論である。
+\end{proof}
+
+\begin{remark}
+(N5) は全核の計算を四次元の曲面の HMS だけへ
+還元するものではない。特に消える余芯の個別の像、
+異なる成分をつなぐ混合射、制限の核のさらなる生成は未解決。
+$T$ には次数二の可逆元があり、非零の proper dg
+加群は存在しない（有界な非零コホモロジーが周期を持つ
+ことはできない）。この成分は普通の零次数 Laurent
+ミラーで置き換えてはいけない。次の二周期試験は
+まさにこの部分も検出する。
+\end{remark}
+
+\paragraph{整数格子を検出するコンパクト対象}
+以下は分裂生成と異なる整数の結果を与える。
+$S_m(P)$ の $x\ne0$ は $(\C^*)^2$、
+$x=0$ は $m$ 本の互いに素なアフィン直線。
+さらに $x=\alpha_i$ を除いた場合の $x\ne0$ は
+$(\C^*\setminus\{\alpha_i\})\times\C^*$。
+Thom 同型で相対 $H_2$ は $\mathbb Z^m$、
+相対 $H_3=0$。境界写像は各基底を $x=0$ の
+同じ法円に送る。従って
+\[
+ 0\longrightarrow\mathbb Z^{a+1}\longrightarrow
+ H_2(D_J;\mathbb Z)\longrightarrow
+ \ker(\mathbb Z^5\xrightarrow{\sum}\mathbb Z)
+ \longrightarrow0 .
+\tag{N6}
+\]
+ここで最初の基底は $x=0,\alpha_1,\dots,\alpha_a$ の
+各周回と $u$ の周回との積である。
+
+この基底を完全 Lagrangian で実現する。
+まず $S_m(P)$ の $S^1$ 作用
+$(x,\beta)\mapsto(e^{i\theta}x,e^{-i\theta}\beta)$
+に不変な標準強 psh ポテンシャル
+$|x|^2+|\beta|^2+F(|u|)$ を取る。
+零 moment の曲線束（$|x|=|\beta|$）で
+根を連結する $m-1$ 本の鎖の弧に沿い
+matching sphere を作る。端では単根なので
+二円錐曲線座標でこれは滑らかな円板。
+重なりは連続する弧が共有する根の一交点だけとできる。
+球面は単連結なので完全。
+また全根の内側に円 $|u|=\rho$ を取り、
+零 moment の円束として二トーラスを作る。
+縮約の原始形式は $2|P(u)|+F(|u|)$ の
+$d^c$ によるもの。$F(s)=As^2+Bs^{-2}$、$A,B>0$
+なら十分小さい $s$ で円に沿う作用は負、
+根を避けた固定の小半径で $A/B$ を大きくして正にできる。
+中間半径で作用が零。軌道方向の作用も零なので完全。
+零切断の phase は (N2) に関して一定でこのトーラスは
+整数次数付け可能。弧をこの円の外に取れば互いに素。
+球面は相対群で $e_i-e_{i+1}$ を与え、
+トーラスは最初の項の $x=0$ の法円と $u$ の周回の積。
+従って (N6) の対応する部分の整数基底になる。
+
+残る $a$ 本のファイバーについては
+上で構成した法円積内の二つの零切断の積を取る。
+これらも完全トーラスで、(N6) の残りの法円基底を表す。
+ただし $x=\alpha_i$ の周回の Maslov 数は二で、
+整数 grading は無い。向きと spin は存在し、
+二周期深谷圏の対象になる。従って $H_2(D_J)$ の
+全基底をコンパクトな向き付けられた完全 Lagrangian で
+実現した。うち五個は整数 grading 付きである。
+同じ議論は $S_m(P)$ で追加穿孔が無い場合にも適用される。
+
+これらを (N1) の法円零切断と積にして $V$ に持ち上げる。
+Thom 境界写像
+$H_2(D_J)\to H_3(V)$ はこの円束の fundamental class
+への写像である。$H_4(J)=0$、また保護核により
+$H_3(V)\to H_3(J)$ は分裂全射なので
+\[
+ H_3(V)=H_3(K_J)\oplus
+          \operatorname{tube}H_2(D_J)
+\tag{N7}
+\]
+が整数上成立する。同様に $M\subset N_c\subset J$
+の保護核の入れ子で、$D_c=\{r=c\}$ は
+$A_1$ 曲面の平滑化なので一球面、
+$D_u=N_c\cap\{z=d\}$ は $S_3(P)$ なので
+二球面と一トーラスを持つ。
+各々の法円リフトで追加の $1,3$ 個の基底を実現する。
+$M$ の二消滅球面から始めて、(N7) と同じ分裂を反復すれば
+$H_3(J)$ の六個、$H_3(V)$ の $a+11$ 個の全整数基底が
+向き付けられた spin 完全コンパクト brane となる。
+三次元の体積形式の正則性により前二段階の
+法円リフトも一般には整数 grading を持たないが、
+二周期の試験対象には使える。
+
+\begin{theorem}[wrapped $K_0$ と充填電荷の完全な検出]
+\label{th:one-normal-kzero}
+上記の完全核の模型に対し、$Y=M,N_c,J,V$ について
+整数 grading の twisted-complex 包（冪等完備化の前）では
+\[
+ H^3(Y;\mathbb Z)\xrightarrow{\sim}
+ K_0(\operatorname{Tw}\mathcal W(Y)).
+\tag{N8}
+\]
+階数はそれぞれ $2,3,6,a+11$ である。
+冪等完備化後にもこの自由群は分裂単射する。
+$V\to J$ の $K_0$ の核は (N8) の下で
+$H^3(V,K_J;\mathbb Z)$ の像、すなわち
+原始的な階数 $a+5$ の部分群である。
+特にコンパクトな二周期試験対象との Euler 数を全て
+計算すれば、追加余芯の整数電荷を完全に認識できる。
+\end{theorem}
+\begin{proof}
+Lazarev \cite[Theorem 1.4, Proposition 2.13]{lazarev-k0}
+によるコホモロジーからの全射を使う。
+ここで grading は整数であり、すべての余芯は
+向きと次数を持つ。異なる正則体積形式の grading の差も
+二倍の巻きなので向きの局所系は自明。
+臨界余芯の電荷はその Poincar\'e 双対である。
+整数 grading を二周期へ忘却する dg 関手で
+上のコンパクト試験対象 $Q$ との Euler pairing
+$\chi(HW^*( -,Q))$ を考える。
+一方がコンパクトなら全 Floer 群は有限で、
+twisted complexes とその冪等因子に対しても加法性を持つ。
+交点公式により余芯上の値は（向きの規約を合わせて）
+相対基本類と $[Q]$ の整数交叉数。
+従って全試験対象で評価する写像と Lazarev の
+写像の合成は $H^3(Y)\to\operatorname{Hom}(H_3(Y),\mathbb Z)$
+そのものである。それが同型であるのは
+上の整数基底と一つ下の次数の整数群の自由性（(J3)）による。
+これで全射の逆が得られ (N8) が成立する。
+冪等因子にも Euler 評価が定義されるので分裂単射も従う。
+冪等完備化後の全射はここからは従わない。
+
+$V\to J$ の GPS の局所化の核を生成する余芯は
+相対 handle cochain の生成元であり、
+その電荷は $H^3(V,K_J)\to H^3(V)$ の像を生成する。
+実際、相対 handle complex の最高次数の cochain を
+相対余芯で表してから絶対電荷へ写す。
+(GPS Prop.11.2 の twisted-complex 局所化の)
+$K_0$ の商により (N8) の下でちょうどこの像が核。
+分裂と階数は (N7) の双対である。
+従って全 Euler 形式が退化していても追加余芯の電荷を
+失わない。整数 grading を持つ余芯同士を
+二周期試験対象によって同型と結論するのではない。
+\end{proof}
+
+\paragraph{充填で消える非零コンパクト対象の代数}
+特に $D_J$ の四球面の法円リフト $Q_i$ ($1\le i\le4$)
+は整数次数付きの $S^2\times S^1$。
+$K_J$ を避け、完全であり、
+Sylvan \cite[\S2.6]{sylvanv} の strongly exact な
+制限比較で $J$ への像は零（空の制限）である。
+コンパクトな積 brane は (N1) の境界の内側にある。
+その有限 Liouville 領域の境界で接触型の Floer データを
+選ぶ。外へ出る曲線の部分は Stokes によるエネルギー
+不等式（外部の境界の向きが逆）で排除できる。
+従ってコンパクト brane 間の全演算はこの積内で計算できる。
+K\"unneth と $A_4$ の二次元球面鎖の形式性
+（Seidel--Thomas \cite[Lemma 4.21]{seidel-thomas}）より
+\[
+ \operatorname{hom}\Bigl(\bigoplus_iQ_i,
+                                  \bigoplus_iQ_i\Bigr)
+ \simeq Z(A_4)\otimes_\C\Lambda(\theta),
+                    \qquad |\theta|=1
+\tag{N9}
+\]
+という $A_\infty$ 擬同型を得る（右辺は微分零）。
+$Z(A_4)$ は各頂点の単位、次数一の両向き矢、
+次数二の頂点 loop を持つ二次元 zigzag 環。
+球面間の射は単交点と Poincar\'e 双対性により決まり、
+鎖なので矢の規格化で戻る積を一致させられる。
+法円の零切断の自己射は $H^*(S^1)$。
+元の球面と互いに素な中央二トーラスからも
+$T^3$ 型の整数次数付き対象が一個得られ、
+その自己射のコホモロジーは $H^*(T^3)$。
+$M$ の二球面とはどちら向きの Floer 群も零である。
+
+さらにこれら五つのコンパクト対象は $K_0$ 上では零になる。
+(N7) の tube 部分は絶対中間交叉形式の根基に含まれる：
+相異なる法半径に代表を移せば tube 同士は交わらず、
+$K_J$ の類とも交わらない。
+従って $H_3(V)\to H_3(V,\partial K_V)$ で零であり、
+Lazarev の写像からその wrapped 電荷は零である。
+しかし自己 Floer 群は非零で、(N9) の混合射も非零。
+これは電荷が零という情報だけから核の対象を指定できない
+ことを示す具体的な例である。
+逆にこれらの対象への Euler pairing は余芯の相対電荷を
+検出するので、対象自身の wrapped 電荷とその試験関数は
+区別しなければならない。
+
+\paragraph{全 HMS への利用と残る問題}
+(N5),(N8),(N9) は最後の充填核を制約する三つの
+異なる情報である。六重被覆の巻き標識に頼らず、
+どの相対余芯の模型も全整数電荷を再現し、既知の代数
+$B_5\otimes L$ と $a$ 個の次数付き Laurent 成分を
+分裂生成し、コンパクト $A_4$ の円方向の積を含まねばならない。
+次はそれぞれの制限先での余芯の像を標識付きで求め、
+分離した核をつなぐ混合射（および $K_J$ の六切断への射）を
+計算する。特に (N5) が完全圏の商か、その核をどう生成するか
+は残る。$D_J$ の全 HMS、V の全 HMS、三開集合の
+sectorial descent はいずれも未完成。法円の完全積
+部分領域を使ったこの構成は、以前の相対 wrapped
+懸垂別稿の全余芯・曲率付き延長問題と区別する。
+先行する circle-bundle の Floer 計算には
+Biran--Khanevsky \cite{biran-khanevsky} があるが、
+その Gysin 列をここで入力としているのではない。
+初出性は引き続き確認する。
