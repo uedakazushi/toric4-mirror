@@ -1,6 +1,6 @@
 # 研究ノートの索引
 
-2026年12月23日
+2026年12月23日 / 研究一式 v0.21
 
 論文ごとのノートに分けた。証明の点検箇所、文献の適用範囲、次の計算の着想を置く。
 
@@ -10,8 +10,7 @@
 | toric4-spheres | [座標・評価積・文献](notes/toric4-spheres.md)、[巡回極小模型の比較](notes/toric4-spheres-cyclic.md) |
 | toric4-points | [Yoneda 判定・局所系・immersed 模型](notes/toric4-points.md) |
 | toric4-filling | [相対充填と曲率](notes/toric4-filling.md) |
-| cyclic-filling | [懸垂・全余芯の延長・閉弦入力](notes/cyclic-filling.md) |
-| 複数の論文にまたがる予想 | [相対懸垂と特異値での同変深谷圏、半球面的捻り](notes/equivariant-suspension.md) |
+| 一因子の懸垂（外部） | [全余芯の延長、閉弦入力、二枝と半球面的捻り](https://github.com/uedakazushi/relative-wrapped-suspension/blob/main/01_research_notes.md) |
 | ak-logcy | [分類と既存結果](notes/ak-logcy.md) |
 | ak-pencil | [曲面族・特殊値・周回](notes/ak-pencil.md) |
 | ak-a2-hms | [局所チャートと充填核](notes/ak-a2-hms.md) |

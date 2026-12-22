@@ -1,5 +1,7 @@
 # 作業指示
 
+2026年12月23日 / 研究一式 v0.21
+
 ## 始めるとき
 - research-hub の該当項目、[研究方針](00_research_plan.md)、対象の論文の [ノート](01_research_notes.md) の順に読む。
 - この公開リポジトリの main が正本。主たる公表用原稿は `papers/toric4-mirror.tex` に固定する。
@@ -13,6 +15,8 @@
 - 他の論文の結果は `\cite[定理\xr{論文}{ラベル}]{鍵}` で引く。番号を手で書かない。
 - 新しい結果は、どの論文に属するかを先に決める。属する先がなければ短い独立の論文にする。一本に積み増さない。
 - ノートには、使える補題、点検箇所、未解決点、着想を置く。作業の履歴にしない。証明を写さない。
+
+- 一因子の懸垂は [relative-wrapped-suspension](https://github.com/uedakazushi/relative-wrapped-suspension) が正本。外部の引用版と番号の変更時は README の SUSPENSION_AUX の手順を使う。
 
 ## 保存するとき
 - push の前に `sh scripts/check_all.sh` を通す。TeX が使えない環境では、組版が未確認であることをコミットの説明に書く。

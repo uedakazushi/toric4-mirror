@@ -6,6 +6,7 @@
     python3 scripts/xref.py --check [ディレクトリ]      # 書き換えず、ずれがあれば失敗
 番号が変わった論文があれば、もう一度全体を組版する。
 """
+import os
 import pathlib
 import re
 import sys
@@ -22,9 +23,20 @@ def main(argv):
     for f in list(PAPERS.glob("*.tex")) + list((PAPERS / "sections").glob("*.tex")):
         used |= set(re.findall(r"\\xr\{([^}]+)\}\{([^}]+)\}", f.read_text()))
     lines, bad = [], []
+    # 外部論文の引用は固定版。通常は確認済みの11個の番号を使う。
+    # SUSPENSION_AUX を与えれば、外部の組版結果から読み直せる。
+    external = "relative-wrapped-suspension"
+    out = PAPERS / "common" / "xref-data.tex"
+    old = out.read_text() if out.exists() else ""
     labels = {}
     for paper in sorted({p for p, _ in used}):
         path = aux / f"{paper}.aux"
+        if paper == external:
+            if not os.getenv("SUSPENSION_AUX"):
+                pattern = r"\\@namedef\{xr@" + re.escape(external) + r"@([^}]+)\}\{([^}]+)\}"
+                labels[paper] = dict(re.findall(pattern, old))
+                continue
+            path = pathlib.Path(os.environ["SUSPENSION_AUX"])
         if not path.exists():
             bad.append(f"{path} がない")
             continue
@@ -39,8 +51,6 @@ def main(argv):
         sys.exit("\n".join(bad))
     text = ("% scripts/xref.py が生成。手で編集しない。\n\\makeatletter\n"
             + "\n".join(lines) + "\n\\makeatother\n")
-    out = PAPERS / "common" / "xref-data.tex"
-    old = out.read_text() if out.exists() else ""
     if check:
         if old != text:
             sys.exit("xref-data.tex が最新でない")

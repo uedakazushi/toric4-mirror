@@ -10,9 +10,9 @@ typeset_all() {
   for f in papers/*.tex; do
     p=$(basename "$f" .tex)
     (cd papers && for i in 1 2 3; do
-       lualatex -interaction=nonstopmode -halt-on-error -file-line-error \
-         -output-directory=../build "$p.tex" >"../build/$p.out" 2>&1 || exit 1
-     done) || { echo "NG   $p"; grep -E '^(!|[^ ]+\.tex:[0-9]+:)' "build/$p.out" | head -5; status=1; }
+       lualatex -synctex=1 -interaction=nonstopmode -halt-on-error -file-line-error \
+         -output-directory=../build "$p.tex" >"../build/$p.console" 2>&1 || exit 1
+     done) || { echo "NG   $p"; grep -E '^(!|[^ ]+\.tex:[0-9]+:)' "build/$p.console" | head -5; status=1; }
   done
 }
 typeset_all

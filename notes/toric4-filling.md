@@ -19,7 +19,15 @@
 
 ## 二通りの部分充填と次の比較
 
-[第2節](../papers/sections/relative-filling.tex) の $M$ から $b_1,b_2,b_3$ を除いたものが $W$。$b_1$ だけは選んだ体積形式の極でない。以下の結果をtoric4-mirror 第3–6節の証明に使わない。主稿の四対象から作る錐と別稿の環状の三対象の対応は B 側で窓を指定して得た。A 側で同じ対象を指定する幾何的な充填関手は未確認。
+[第2節](../papers/sections/relative-filling.tex) の $M$ から $b_1,b_2,b_3$ を除いたものが $W$。$b_1$ だけは選んだ体積形式の極でない。以下の結果を toric4-mirror 第3–6節の証明に使わない。主稿の四対象から作る錐と別稿の環状の三対象の対応は B 側で窓を指定して得た。A 側で同じ対象を指定する幾何的な充填関手は未確認。
+
+## 二極を先に戻す場合
+
+最後の充填 $M^\times=M\setminus b_1\to M$ は[一因子の懸垂論文](https://github.com/uedakazushi/relative-wrapped-suspension/blob/c2d210fe8e0ad874501203066b52f5412cae8dc5/papers/relative-wrapped-suspension.tex)を使う。
+
+- [toric4-filling 定理3.7](../papers/sections/graded-filling.tex) は $Q_2$ だけを可逆化し $t=Q_3Q_1$ とする。$Q_3=0$ でも $F_*=0$ から $f=0$ で臨界点上 $w=Q_1 K=0$。$t=0$ では双曲因子の自己射と $V(bF_*)$ の二成分を使い $\operatorname{MF}(S_*,0)$ を特異圏で置き換えない。
+- [toric4-filling 第3節末](../papers/sections/filling-windows.tex) では加群の枠で $p=1,2$、$p+2l=1,2,3$ の窓を使う。共通の $D_3+D_5$ 捻り後に $K_2,K_3$ は $A_1,D'_1[1]$。$K_1$ は $U,V$ のどちらにも対応する。$Z$ は $U$ の射に $c$ を掛けた錐で、$Q_2\ne0$ では $\operatorname{Cone}(c:D'_0\to D'_1)[1]$ が $\mathcal V_1$ に対応する。評価三角の射の一意性には $\operatorname{Hom}(K_1,K_3[j])=0$（$j=1,2$）を使う。$Q_2=0$ での固定点の次数分布は $U,V,Z$ の順に相対差 $0,4,8$。原点で $d,e$ を読むには補助次数付きの有限 Koszul 複体を使う。一般の因子化から通常の複体への忘却は使わない。
+- 幾何側の判定には同系列の隣接対の三つの次数零射のうち、平面の交点で消えない $c$ に対応するものの選択が要る。まず交点対象を経由する積で消える二次元の核を調べ、次に巻き数と指標で基底を分ける。交点での非消滅だけでは一つの直線を決められない。
 
 ## 極でない因子だけを戻す場合
 

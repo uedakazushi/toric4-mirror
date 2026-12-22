@@ -1,6 +1,6 @@
 # 研究方針
 
-2026年12月23日
+2026年12月23日 / 研究一式 v0.21
 
 ## 到達点
 
@@ -8,7 +8,7 @@
 
 **三次元の余芯。** [ak-cocores](papers/ak-cocores.tex) は $X_{a,\kappa}=\{xb=H\}\setminus\{uv=S+\kappa x^a\}$ の余芯を、正実切断の完全三角 $L_{j+1}\to L_j\to K_j$ として決定した。大域の余芯と $x\ne0$ の余芯は同じ部分多様体で、後者の像は座標平面の構造層である。余芯の寄与は切断だけで尽きるので、全圏の生成の問題は $a$ によらない空間 $X_{\lim}$ に移った。
 
-**一因子の懸垂。** [cyclic-filling](papers/cyclic-filling.tex) の定理11.7。標準の対の共通 brane について、相対 wrapped 圏の懸垂を多項式環上で決定した。
+**一因子の懸垂。** [標準対の論文](https://github.com/uedakazushi/relative-wrapped-suspension/blob/c2d210fe8e0ad874501203066b52f5412cae8dc5/papers/relative-wrapped-suspension.tex)の定理11.7は共通 brane の相対 wrapped 圏を多項式環上で扱う。一因子の構成の点検と二枝への一般化は [独立の研究方針](https://github.com/uedakazushi/relative-wrapped-suspension/blob/main/00_research_plan.md) に従う。
 
 ## 証明の状態と依存
 
@@ -17,12 +17,11 @@
 | toric4-mirror | なし | 二因子の同時円錐化（補題4.3）、二つの放射座標の比較（命題5.6）、有限段階の正則化（命題5.1） |
 | toric4-spheres | なし | 仮定11.2、12.1（一般の次数差と二項積だけに使う） |
 | toric4-points | toric4-mirror, spheres（ホモロジーと次数） | 混合積の台、完全構造の移送。網羅性には局所系の圏論的入力 |
-| toric4-filling | toric4-mirror, points, spheres, cyclic-filling | 相対 wrapped 圏の存在（曲率の同定だけに使う） |
-| cyclic-filling | なし | 共終性と継続元（命題10.3、補題10.6）、二重中心化 |
-| ak-logcy | なし | 三次元の実現定理の幾何 |
+| toric4-filling | toric4-mirror, points, spheres, relative-wrapped-suspension（外部） | 相対 wrapped 圏の存在（曲率の同定だけに使う） |
+| ak-logcy | relative-wrapped-suspension（比較のみ） | 三次元の実現定理の幾何 |
 | ak-pencil | ak-logcy | 角の相対比較、Sylvan の制限の比較 |
 | ak-cocores | ak-pencil, ak-a2-hms（log CY 性と、系5.1の適用例） | 内側の臨界点の一様性（補題2.3）、付着球面との横断性（補題3.3） |
-| ak-a2-hms | ak-pencil, ak-logcy, cyclic-filling | 下記の三種の比較 |
+| ak-a2-hms | ak-pencil, ak-logcy, relative-wrapped-suspension（外部） | 下記の三種の比較 |
 
 ak-a2-hms の対象の指定は、次の三つに繰り返し依存する。どれかが崩れると、充填核の節は連鎖して見直しになる。
 
@@ -40,7 +39,7 @@ ak-a2-hms の対象の指定は、次の三つに繰り返し依存する。ど�
 2. **ak-cocores を独立に点検する。** 点検の順は [ノート](notes/ak-cocores.md) にある。
 3. **$X_{\lim}$ の全圏。** $X_{\lim}=\{xb=H,\ uv\ne S\}$ の余芯は、曲面 $D_0=\{uv=S\}$ の臨界点に対応する。円周作用で $\mathbb C[\ell^{\pm1}]$ 上の圏と見て、特殊値での振る舞いを求める。ここで生成元が分かれば、全ての $a$ の生成元が揃う。全 HMS には、さらに切断の間の射 $HW^*(L_i,L_j)$ と、持ち上げた生成元との混合積が要る。
 4. **$r$ と theta 元の照合。** $SH^0(X_1)$ の $p_+p_-=F_x$ の定数項を求め、$\mathcal A/(r)$ を決める。
-5. **二枝の相対懸垂の予想。** $uv=f$ の二枝への交点変数を $a,b$ と分け、曲率を解消する前に $h=a+bs$ を代入した圏を、特異値での同変深谷圏と比べる（[予想と検査](notes/equivariant-suspension.md)）。まず節点模型の随伴と混合交点の符号を確かめ、次に $n=2,m=3$ で別の因子への交点変数を保った二重懸垂を試す。二節点の鎖と局所射影平面では、次数二の作用に関する評価の錐を Arai の相対核と比較する。固定点局所化、全圏の生成、一次式の大域化はそれぞれ未証明で、cyclic-filling の定理とは区別する。$X_{\lim}$ の円周作用（3）にも使える可能性がある。
+5. **円周作用と二枝の比較。** [相対懸垂の予想](https://github.com/uedakazushi/relative-wrapped-suspension/blob/main/01_research_notes.md#相対懸垂と特異値での同変深谷圏) の特異値での定式化を $X_{\lim}$ の円周作用（3）で調べる。全圏の生成、固定点局所化、一次式の大域化は未証明。
 6. **固有 Euler 形式の上界。** 階数二の上界が示せれば、滑らかな双有理ミラー候補の固有素因子は一つに絞れる（[案](notes/ak-cocores.md)）。
 
 ak-a2-hms の二重交叉 $V$ の計算（充填核、六切断）は、3 で必要になるまで広げない。全空間に効くのは $X_{\lim}$ の余芯に関わる部分だけだからである。
@@ -53,9 +52,8 @@ ak-a2-hms の二重交叉 $V$ の計算（充填核、六切断）は、3 で必
 |---|---|---|
 | 1 | toric4-mirror | 解析の独立検証、初出性の調査 |
 | 2 | ak-cocores | 独立検証。英語版は短く作れる |
-| 3 | cyclic-filling | 命題10.3と補題10.6の点検。長いので、形式変形の節（第7–9節）を分けるか検討する |
-| 4 | toric4-spheres | 仮定付きの第11–12節を短くするか検討する |
-| 5 | ak-logcy | 分類の初出性の調査 |
+| 3 | toric4-spheres | 仮定付きの第11–12節を短くするか検討する |
+| 4 | ak-logcy | 分類の初出性の調査 |
 | — | toric4-points, toric4-filling, ak-pencil, ak-a2-hms | 未完成の比較が片付くまでは研究草稿として置く |
 
 toric4-points が引用する非 splitting NCCR の結果は、非公開の toric4-splitting-nccr にある。公表時には参照できる版が必要。

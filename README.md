@@ -1,8 +1,8 @@
 # トーリック四次元小解消と Milnor ファイバーのミラー対称性
 
-2026年12月23日
+2026年12月23日 / 研究一式 v0.21
 
-wrapped 深谷圏のミラー対称性を、二つの方向から調べる研究草稿です。一つは六本の射線の四次元トーリック Calabi–Yau 小解消、もう一つは $A_k$ 型 Milnor ファイバーから因子を除いた log Calabi–Yau 多様体です。九本の論文（日本語 LuaLaTeX）、研究ノート、有限検算からなります。
+wrapped 深谷圏のミラー対称性を、二つの方向から調べる研究草稿です。一つは六本の射線の四次元トーリック Calabi–Yau 小解消、もう一つは $A_k$ 型 Milnor ファイバーから因子を除いた log Calabi–Yau 多様体です。八本の論文（日本語 LuaLaTeX）、研究ノート、有限検算からなります。
 
 どの原稿も査読と独立検証を経ていません。何が証明済みで何が仮定付きかは、下の表と [研究方針](00_research_plan.md) に示します。
 
@@ -21,7 +21,6 @@ wrapped 深谷圏のミラー対称性を、二つの方向から調べる研究
 
 | 原稿 | 内容 | 状態 |
 |---|---|---|
-| [cyclic-filling](papers/cyclic-filling.tex)（72） | 一因子の相対 wrapped 圏と懸垂定理 | 標準の対で証明あり |
 | [ak-logcy](papers/ak-logcy.tex)（52） | log CY 開部分の分類、Newton 多面体の復元 | 三次元は二成分以上を分類 |
 | [ak-pencil](papers/ak-pencil.tex)（46） | 既約因子の鉛筆、境界節点の平滑化、モノドロミー | 整数格子は無条件。圏の比較は相対構造の点検が残る |
 | [ak-cocores](papers/ak-cocores.tex)（9） | 三次元の余芯は正実切断の錐。$K_0$ で見えない余芯 | 証明あり |
@@ -33,7 +32,7 @@ wrapped 深谷圏のミラー対称性を、二つの方向から調べる研究
 - 短く読めるのは **ak-cocores**。
 - 四次元の小解消のコンパクトな対象に興味があれば toric4-spheres、次に toric4-points。
 
-論文にする前の予想は [ノート](01_research_notes.md) にあります。二枝の相対懸垂と特異値での同変深谷圏の比較は [こちら](notes/equivariant-suspension.md) です。
+一因子の充填と懸垂は [relative-wrapped-suspension](https://github.com/uedakazushi/relative-wrapped-suspension) が正本です。[標準対の論文](https://github.com/uedakazushi/relative-wrapped-suspension/blob/c2d210fe8e0ad874501203066b52f5412cae8dc5/papers/relative-wrapped-suspension.tex)の第4–6節を toric4-filling と ak-a2-hms で使います。特異値での同変深谷圏との比較は [二枝の予想](https://github.com/uedakazushi/relative-wrapped-suspension/blob/main/01_research_notes.md#相対懸垂と特異値での同変深谷圏) を参照してください。
 
 ## 構成
 
@@ -61,3 +60,5 @@ PDF は `build/` にできます（追跡しません）。VS Code では LaTeX 
 他の論文の定理は `\cite[定理\xr{論文}{ラベル}]{…}` と書き、番号は `scripts/xref.py` が埋めます。定理を増減したら `check_all.sh` を実行してください。
 
 `scripts/` の検算は、格子、Smith 標準形、指標、座標変換、不等式の代表値などを有限の範囲で確かめるものです。解析や圏論の証明を検証するものではありません。各スクリプトの冒頭に対象を書いています。
+
+外部の懸垂論文は引用した版の番号を `papers/common/xref-data.tex` に保存してあるため、このリポジトリ単独で組版できます。引用版を変えるときは先に外部の主稿を組版し、文献の固定リンクを直してから `SUSPENSION_AUX=/path/to/relative-wrapped-suspension.aux sh scripts/check_all.sh` で外部の番号も再生成します。
