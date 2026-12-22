@@ -1,6 +1,6 @@
 # トーリック四次元小解消の wrapped ミラー対称性と二系列の消滅球面
 
-2026年12月22日 / 主稿 v0.19 / 研究ノート v0.47 / 別稿 v0.6 / モノグラフ v0.28
+2026年12月23日 / 主稿 v0.19 / 研究ノート v0.48 / 別稿 v0.6 / モノグラフ v0.29
 
 [研究方針](00_research_plan.md) から再開する。[日本語の主稿](papers/toric4-mirror.tex) と [節ごとの原稿](papers/sections/) を参照。正本はこのリポジトリの main である。
 
@@ -8,7 +8,9 @@
 
 ## 研究モノグラフ：Milnor ファイバーの log CY 開部分
 
-[モノグラフ v0.28](papers/ak-logcy-monograph.tex) は全八例から四次元 A₂ へ進む独立の研究稿。三次元 A₁,A₂ を中心に次の順に読める。
+[モノグラフ v0.29](papers/ak-logcy-monograph.tex) は全八例から四次元 A₂ へ進む独立の研究稿。三次元 A₁,A₂ を中心に次の順に読める。
+
+**最初に読む箇所**　[全空間で一列を消す退化](papers/sections/ak-one-divisor-a2-global.tex) と [四研究との比較](01_research_notes.md#一列を消す退化と全圏の復元)。$A_2$ の三次元 Milnor ファイバーで $uv=S+\kappa x^a$ を除き、十分大きい正則値 $S$ と十分小さい $\kappa>0$ を取る。定数側への制限は指数三の $a$ 個の余芯による局所化。$a=1$ では追加余芯は非零で $K_0$ 類は零。独立に $x\ne0$ で構成した商は一座標平面を除く（座標の置換と標的の同値まで）。以上は研究草稿の論証。局所余芯の個別像と全空間との比較、定数側の生成と積、全空間の復元は未完成。以下の $V$ は二重交叉であり、全空間とは異なる。
 
 **余芯電荷の整数障害。** [第13節の追加節](papers/sections/ak-one-divisor-a2-cocores.tex) は補助族 $xb=v^m+t-(y+s)^2$ ($m=1,5$) の退化で $H_2$ に二捩れが出ることを計算。相対 Weinstein 付着の研究草稿および Lazarev Thm.1.4 から、五余芯の非退化側 $K_0$ での Smith 標準形は $(1,1,1,1,2)$、元の二余芯は原始的な階数二の格子と示す。単一の矢の錐だけでは五余芯を実現できない。位相的な三トーラスへの評価により実際の余芯は階数零で、一重模型では電荷 ±2(P₁−P₀)、五重被覆では一余芯の各指標ブロック係数和は ∓2,±2 と決まる。これを満たす $2\times2$ の具体的な候補複体と、その類・原点試験だけでは対象を同定できない例を記す。二余芯の個別指定は下記の幾何比較付き。付着比較の独立検証、全三次元 HMS は未完。
 
@@ -32,11 +34,11 @@
 
 **同一の充填核での全 a+5 射影。** [標識付き位相移送 (N30)–(N38)](papers/sections/ak-one-divisor-a2-phase-marked.tex)：同時グラフ解消による一様有限型性、円板上の明示曲面核の動径移送、強完全な部分領域を保存する相対 Moser を組み合わせる。適切な共通半径の一つの空間で a+5 個の余芯由来対象が同じ R の下で全五指標と a 穿孔自由加群に写る（曲面の正実切断の既知 HMS の標識を入力、shift を除く）。一般の中間係数を先に指定すれば、H,f の面の横断性と (N37) により S 大・k 小として J への制限も移送できる。指定済みの A の係数への移送、同一 handle 分解・全 E の生成、六切断との混合射は未完。
 
-**六切断の延長と共同制限。** [六切断 (N39)–(N46)](papers/sections/ak-one-divisor-a2-six-lifts.tex) が再開先。位相 q=−qₙ では除去因子を避ける実切断、q=qₙ では内外二成分となる。位相を既存の t の族に吸収して同一 V に移送する。Bₙ,Iₙ,Oₙ の共同制限はそれぞれ (P^J_{gₙ},0),(P^J_{gₙ},P_{ℓₙ}⊗L),(0,P_{ℓₙ}⊗L)（gₙ=(n mod 2,−n mod 3)、ℓₙ=2n mod 5、整数 shift を除く）。穿孔成分は零。全 a+11 標識射影を単独の幾何的対象の像として同時に持ち上げ、Tw K₀ の整数基底を指定。Iₙ の電荷は相対 shift 付きの和、同じ関係の実三角は未構成。Sylvan Prop.2.21 でコンパクト点族への混合 Floer 群を計算。非コンパクト混合射、全 E の生成、全圏 HMS は未完成で、前節の相対完全比較と J5/N29 の標識の独立点検も必要。
+**六切断の延長と共同制限。** [六切断 (N39)–(N46)](papers/sections/ak-one-divisor-a2-six-lifts.tex) を参照。位相 q=−qₙ では除去因子を避ける実切断、q=qₙ では内外二成分となる。位相を既存の t の族に吸収して同一 V に移送する。Bₙ,Iₙ,Oₙ の共同制限はそれぞれ (P^J_{gₙ},0),(P^J_{gₙ},P_{ℓₙ}⊗L),(0,P_{ℓₙ}⊗L)（gₙ=(n mod 2,−n mod 3)、ℓₙ=2n mod 5、整数 shift を除く）。穿孔成分は零。全 a+11 標識射影を単独の幾何的対象の像として同時に持ち上げ、Tw K₀ の整数基底を指定。Iₙ の電荷は相対 shift 付きの和、同じ関係の実三角は未構成。Sylvan Prop.2.21 でコンパクト点族への混合 Floer 群を計算。非コンパクト混合射、全 E の生成、全圏 HMS は未完成で、前節の相対完全比較と J5/N29 の標識の独立点検も必要。
 
-まず [第13節末尾の絶対 HMS](papers/sections/ak-one-divisor-hms.tex) を読む。A₁ の既約因子 rz=α の補空間では CPU の二切断と Pomerleano の自動生成から全 wrapped HMS（conifold の小解消の開部分）を得る。無限族では正の豊富境界と全交叉の連結性、二中心を避ける正実 chamber を確認し homological section の構成を記述（相対正規化の独立点検は残る）。中心 R=SH⁰ の随伴次数を明示し、法円次数零部分 R₀ が四 theta 生成元・二関係の完全交叉、全 R が a+7 / a+10 生成元の有限表示となることを証明。[交点数と二つの開集合](papers/sections/ak-one-divisor-center.tex) で解析条件付きに R₀ を pp′=P(q), qq′=Q(p) に還元し、二交点数による平坦環族を記す。Uₓ は既知の有限被覆 HMS により全圏が μₐ 商スタックの完全圏となり、k=1 の Uᵤ も中心 LM=WZ², WZ≠1 が決まる。二つの conic bundle 表示と A₂ の第二判別曲線の Newton 退化（実種数1、一般非退化種数4）、両開集合の和が余次元二の j=1,3 本の直線を欠くことは代数・位相の証明。具体的な係数と R の滑らかさ、交叉層近傍の追加余芯・切断の射と生成が次の核心。既知の曲面 HMS や周回はその入力であり、全空間の同値とは別である。
+基準例は [第13節の絶対 HMS](papers/sections/ak-one-divisor-hms.tex) を読む。A₁ の既約因子 rz=α の補空間では CPU の二切断と Pomerleano の自動生成から全 wrapped HMS（conifold の小解消の開部分）を得る。無限族では正の豊富境界と全交叉の連結性、二中心を避ける正実 chamber を確認し homological section の構成を記述（相対正規化の独立点検は残る）。中心 R=SH⁰ の随伴次数を明示し、法円次数零部分 R₀ が四 theta 生成元・二関係の完全交叉、全 R が a+7 / a+10 生成元の有限表示となることを証明。[交点数と二つの開集合](papers/sections/ak-one-divisor-center.tex) で解析条件付きに R₀ を pp′=P(q), qq′=Q(p) に還元し、二交点数による平坦環族を記す。Uₓ は既知の有限被覆 HMS により全圏が μₐ 商スタックの完全圏となり、k=1 の Uᵤ も中心 LM=WZ², WZ≠1 が決まる。二つの conic bundle 表示と A₂ の第二判別曲線の Newton 退化（実種数1、一般非退化種数4）、両開集合の和が余次元二の j=1,3 本の直線を欠くことは代数・位相の証明。具体的な係数と R の滑らかさ、交叉層近傍の追加余芯・切断の射と生成が次の核心。既知の曲面 HMS や周回はその入力であり、全空間の同値とは別である。
 
-**三次元 A₂ の優先課題**　[第三チャートと三球面](papers/sections/ak-one-divisor-a2.tex) で、u に代わり v=r−c を非零とした円錐曲線束 Uᵥ の Newton 退化は二重根一つとなる。h(v)→h(v)+ε の平滑化は二つの指数3の Weinstein handle の付着という証明草稿を収録し、非退化側は μ₅×μ₂ 商スタックの既知 HMS、Uᵥ は二余芯による dg 商に還元（代数像は下記の幾何比較付きで指定、計量/標準型比較の独立点検は残る）。三開集合は全 Xₐ を Zariski 被覆するが sectorial 性未証明。全 Xₐ に残る二三球面の形式的 A₂ zigzag 環と非零 Euler pairing は独立な結果。可換アフィン環の Perf および全ファイバー次元≦1 の半射影滑らかな三次元スキームを排除し、homological section が成立するなら中心は特異。幾何ミラーなら固有曲面が必要。次は二余芯の標識付き比較の独立点検、残余圏と交叉層の局所模型の関手比較。
+**三次元 A₂ の第三チャートと大域的障害**　[第三チャートと三球面](papers/sections/ak-one-divisor-a2.tex) で、u に代わり v=r−c を非零とした円錐曲線束 Uᵥ の Newton 退化は二重根一つとなる。h(v)→h(v)+ε の平滑化は二つの指数3の Weinstein handle の付着という証明草稿を収録し、非退化側は μ₅×μ₂ 商スタックの既知 HMS、Uᵥ は二余芯による dg 商に還元（代数像は下記の幾何比較付きで指定、計量/標準型比較の独立点検は残る）。三開集合は全 Xₐ を Zariski 被覆するが sectorial 性未証明。全 Xₐ に残る二三球面の形式的 A₂ zigzag 環と非零 Euler pairing は独立な結果。可換アフィン環の Perf および全ファイバー次元≦1 の半射影滑らかな三次元スキームを排除し、homological section が成立するなら中心は特異。幾何ミラーなら固有曲面が必要。次は二余芯の標識付き比較の独立点検、残余圏と交叉層の局所模型の関手比較。
 
 1. [第11節](papers/sections/ak-threefold.tex) で、円錐曲線束が SNC 補空間となる必要十分条件を係数と相対次数まで決定する。種数一では 16 型のうち 5 型で j=0。面積四で交叉形式と圏が検出する情報の違いを比較する。
 2. [第12節](papers/sections/ak-intrinsic.tex) で、二成分なら円錐曲線束の仮定を外す。準 Albanese 写像の分裂、単元による方程式、固定曲線の端の分離により、厳密な log CY の二・三成分の場合の絶対分類を導く。
@@ -146,6 +148,7 @@ python3 scripts/check_ak_polygons.py
 python3 scripts/check_ak_polygons.py --tex
 python3 scripts/check_ak_one_divisor.py
 python3 scripts/check_ak_one_divisor_special.py
+python3 scripts/check_ak_a2_global.py
 ```
 
 VS Code ではルートフォルダーを開き、LaTeX Workshop の既定レシピを使う。PDF と SyncTeX の出力先は `build/` である。PDF は追跡しない。
@@ -183,3 +186,5 @@ VS Code ではルートフォルダーを開き、LaTeX Workshop の既定レシ
 [標識付き位相移送の検算](scripts/check_ak_a2_phase_marked.py) は Python 3 + SymPy。N33/N38 の正則消去と分母、五根の正規化係数、N37 の接線従属の恒等式と代表的な有理上界、位相・単項式動径の恒等式を確認する。相対解消の一様性、Moser の流れと関手の可換性は記号検算ではない。
 
 [六切断の検算](scripts/check_ak_a2_six_lifts.py) は Python 3 + SymPy。N39/N40 の位相・共役・体積形、六対五の指標対応、全相対 shift parity の電荷行列を確認する。相対移送・強完全制限・Floer 比較の独立証明ではない。
+
+[一列を消す退化の検算](scripts/check_ak_a2_global.py) は Python 3 と SymPy でスケーリング、重み微分、五次式、実 Hessian の二ブロックを確認する。全検算はルートから `for f in scripts/check*.py; do python3 "$f" || break; done` で実行できる。Liouville 変形・圏の同値の検証とは別である。

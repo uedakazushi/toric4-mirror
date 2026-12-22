@@ -26,7 +26,7 @@
 \newcommand{\ord}{\operatorname{ord}}
 \title{\texorpdfstring{$A_k$}{A-k} 型 Milnor ファイバーの log Calabi--Yau 開部分\texorpdfstring{\\}{：}同じ開多様体を何通りに埋め戻せるか}
 \author{}
-\date{2026年12月22日\quad v0.28（研究モノグラフ）}
+\date{2026年12月23日\quad v0.29（研究モノグラフ）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -91,6 +91,9 @@ homological section の構成と中心の有限表示を与える。
 $J$ への制限とともに完全移送する論証を与える。
 全対象が同一 handle 分解の余芯であること、全 $E$ の生成・dg 射、
 旧係数での比較の独立検証、sectorial 降下は残る。
+これと独立に、三次元 $A_2$ の全空間で $S+\kappa x^a$ を定数へ退化させると
+指数三の $a$ 個のハンドルが外れる。$a=1$ の非零余芯は $K_0$ で零になる。
+$x\ne0$ の開集合で独立に行った退化の商は、ミラーの座標平面一枚を除く。
 \end{abstract}
 \tableofcontents
 \clearpage
@@ -224,6 +227,17 @@ $S^2\times S^1$ により実現し、その全 dg 射と
 以上は研究草稿で、既知 HMS の正実切断標識の独立確認、
 実三角の構成・非コンパクト混合射・全充填核の同定、
 三開集合の降下は未完成である。
+
+\paragraph{全空間の一余芯から始める}
+定理\ref{th:one-a2-global}は、全空間の $\kappa\to0$ で発生する
+臨界点を直接求める。既知の局所化定理 \cite[Proposition 11.2]{gps}、
+電荷の定理 \cite[Theorem 1.4]{lazarev-k0}、
+周期巡回ホモロジーの比較 \cite[Lemma 5.28]{pom} を使い、
+$a=1$ で電荷が零の非零余芯を得る。開集合上の命題\ref{prop:one-a2-plane}では、
+既知の局所 SYZ 型の二つの HMS の間で、実際の商の核の台を
+単元と素因数分解から決める。余芯の個別の像、全空間と開集合の整合、
+定数側の全圏とそこからの復元は未解決である。
+
 三次元の実現定理、鉛筆の群の比較、逆方向の復元、埋め戻しの諸構成、交叉形式の比較の初出性は未確定である。
 三次元の既約因子の全分類、四次元の一般の SNC 因子の構造分類と三因子の相対 HMS は未解決である。
 本書はこれらの問題を含む研究草稿である。
@@ -924,7 +938,7 @@ $n$ & $k$ & 型 & 証明とミラーの範囲\\
 \bibitem{wlodarczyk} J. W\l odarczyk, \emph{Simple Hironaka resolution in characteristic zero}, Theorems 1.0.1--1.0.3, \href{https://www.math.purdue.edu/~wlodarcz/Hiron-Complexity/complexity.pdf}{著者公開版}.\par
 \bibitem{toric} D. Cox, J. Little, H. Schenck, \emph{Toric Varieties}, Graduate Studies in Mathematics 124, AMS, 2011.
 \bibitem{ss} P. Seidel, I. Smith, \emph{The symplectic topology of Ramanujam's surface}, Comment. Math. Helv. 80 (2005), 859--881, \href{https://ems.press/content/serial-article-files/43066}{Lemma 7}.
-\bibitem{pom} D. Pomerleano, \emph{Intrinsic mirror symmetry and categorical crepant resolutions}, \href{https://arxiv.org/abs/2103.01200}{arXiv:2103.01200}, Theorems 1.2, 2.1, 2.3, Definitions 4.3--4.4, Lemmas 4.5, 4.17, Remark 4.23, Propositions 1.7, 5.18, 5.23, Lemma 5.25, Cor. 5.19, §5.2.1, Lemma 5.27, Proposition 5.30, Corollary 5.31, Example 5.1.
+\bibitem{pom} D. Pomerleano, \emph{Intrinsic mirror symmetry and categorical crepant resolutions}, \href{https://arxiv.org/abs/2103.01200}{arXiv:2103.01200}, Theorems 1.2, 2.1, 2.3, Definitions 4.3--4.4, Lemmas 4.5, 4.17, Remark 4.23, Propositions 1.7, 5.18, 5.23, Lemma 5.25, Cor. 5.19, §5.2.1, Lemmas 5.27--5.28, Proposition 5.30, Corollary 5.31, Example 5.1.
 \bibitem{var} U. Varolg\"une\c{s}, \emph{Homological mirror symmetry for affine log Calabi--Yau surfaces}, \href{https://arxiv.org/abs/2608.13779}{arXiv:2608.13779} (2026), Thms. 1.1, 1.4, 1.12, 2.1.
 \bibitem{hk} P. Hacking, A. Keating, \emph{Homological mirror symmetry for log Calabi--Yau surfaces}, \href{https://arxiv.org/abs/2005.05010}{arXiv:2005.05010}.
 \bibitem{hkauto} P. Hacking, A. Keating, \emph{Symplectomorphisms of some Weinstein 4-manifolds}, Geom. Topol. 30 (2026), 645--699, \href{https://arxiv.org/abs/2112.06797}{arXiv:2112.06797}, Theorem 1.1 and §§4--5.

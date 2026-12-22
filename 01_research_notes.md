@@ -1,12 +1,36 @@
 # 四次元ミラーの研究ノート
 
-2026年12月22日 / 主稿 v0.19 / 研究ノート v0.47 / 別稿 v0.6 / モノグラフ v0.28
+2026年12月23日 / 主稿 v0.19 / 研究ノート v0.48 / 別稿 v0.6 / モノグラフ v0.29
 
 現在の集中課題は三次元の絶対 wrapped HMS（自己同値群より優先）。別稿の主目標は一因子の相対 wrapped 圏の懸垂。幾何的な共通の brane の問題と、内端が因子に向かう余芯を含む形式変形を区別する。六射線では [五切断の解析的比較](notes/wrapped.md) を参照。主稿の定理17.4と系17.5に五切断での証明と係数の変形がある。
 
+## 一列を消す退化と全圏の復元
+
+[モノグラフ第13節の全空間の節](papers/sections/ak-one-divisor-a2-global.tex) が再開先。$X_{a,\kappa}$ は $uv=S+\kappa x^a$ の補空間、$X_{\rm lim}$ は $uv=S$ の補空間。新しい商は全空間から定数側へ向かう。大きな正則値 $S$ で $M$ の核を保護し、定数側からさらに $M$ へ制限する。第二の制限には [因子除去の命題](papers/sections/ak-one-divisor-a2-intermediate.tex) の相対模型の点検が要る。$V\to J\to M$ は別の経路である。$a=1$ で $K$ を消す商の両側の $b_3$ はともに7、$b_2$ は始域で0、標的で1。非零余芯の検出には圏の周期巡回ホモロジーの次元差だけを使った。核の周期巡回ホモロジーを差で計算したわけではない。
+
+### 隣接する四研究で何が使えるか
+
+- [sl2-logcy v0.26 §4](https://github.com/uedakazushi/sl2-logcy/blob/f47b9dc052cc000ec7ca09ad499baa7b4d5fca96/papers/sections/family.tex) の $z'=z/d,r'=dr,P=-cd,c_{\rm SL}=s_0$ とすると $(z'-1)(r'+P)=(z-d)(r-c)$。$A_1$ の二列族が入る。[命題47.10・系47.11](https://github.com/uedakazushi/sl2-logcy/blob/f47b9dc052cc000ec7ca09ad499baa7b4d5fca96/papers/sections/local.tex) は lc place による退化で極限の片側に自由作用を持つ開部分を得る。ここでも $x,b$ の反対重みを使うが、極限全体を残して失ったハンドルを測る。$A_2$ のコンパクト三サイクルの交叉は階数二。開埋め込みなら交叉数は周囲の六次元多様体で計算できる。$\mathbb A^3$ と $\mathrm{SL}_2$ の $H_3$ はそれぞれ零と $\mathbb Z$ で歪交叉は零だから、両者への開埋め込みは存在しない。この議論からは圏の非同値は出ない。
+- [a3-logcy v0.15 定理1.1](https://github.com/uedakazushi/a3-logcy/blob/187d96111996ba706f4a1eebd804a26a36717ffe/papers/a3-logcy.tex) の (3) の $P=-1$ で現れる座標積の補空間が $U_\kappa$ のミラー。使うのはこの例で、七型の完全性には依存しない。[a3-logcy-hms v0.3 定理1.1](https://github.com/uedakazushi/a3-logcy-hms/blob/e8ff9b0297e15af196ab8e823f6bcdf9023354e7/papers/a3-logcy-hms.tex) は同じ局所 SYZ 型で三つの余芯を一つの同値の下で三軸層として認識する研究稿。今回の商は余次元一であり、三軸を一つずつ除く商とも異なる。定理1.2 の $SH^*$ による障害はそちらの内側の空間に対するもの。
+- [sl2-logcy-mirror v0.11 §14](https://github.com/uedakazushi/sl2-logcy-mirror/blob/5eafa56422ba4c721b2024b7d3196b1c868b55b8/papers/sections/cocores.tex) の14余芯から8対象への生成、[§18](https://github.com/uedakazushi/sl2-logcy-mirror/blob/5eafa56422ba4c721b2024b7d3196b1c868b55b8/papers/sections/obstruction.tex) の合成の像イデアルによる誤標識の排除、[§19](https://github.com/uedakazushi/sl2-logcy-mirror/blob/5eafa56422ba4c721b2024b7d3196b1c868b55b8/papers/sections/seven.tex) の制限 Yoneda 加群による復元を順に試す。楕円型の八対象の結論は別空間の研究草稿。ここで $\mathcal P=\operatorname{thick}(K)$ とするなら、まず制限加群の有限性と双対性を確認し、一方が $\mathcal P$ にある両方向の射が保たれることを示す。さらに $G$ の自己射の比較が非正次数で同型、一次で単射、商での $G$ の正次数自己射が零という条件が必要。$A_2$ の球面があるため正次数消滅は自明でない。満たさなければ $K$ を経由する導来テンソル積と合成写像を含む Drinfeld 商の三角に戻る。
+
+### 局所余芯の認識と貼り合わせ
+
+$U_\kappa$ で $X=\kappa x/S,\ Y=f_\kappa/S,\ (U,V)=(u,v)/\sqrt S$ とすると $UV=1+X+Y$。原稿の局所ポテンシャルで $X<-1,\ V=-\bar U,\ Y>0$ は反正則対合の固定成分で、$U=V=0$ 上で $X$ の負の実半直線を通る。外側の臨界点での制限が極小であることと端の完備化を照合し、この成分を余芯として標識する。局所ミラーで予想する $R/(z_i)$ なら、構造層からの加群は一つの次数にあり、最小自由分解は $R\xrightarrow{z_i}R$、自己 Ext は $\mathbb C[z_j,z_k]\otimes\Lambda(\eta)$、$|\eta|=1$。先に切断からの加群を試す。非自明な冪零構造や複数の次数があればこの候補は棄却される。全空間への比較では $|b|^2$ と局所の $|x|^{-2}$ の違いがある。$|x|$ 大の領域で $b=H/x$ を使い、内側を保護した強 psh 補間、外側の臨界点の一様性、端での原始形式の一致を順に点検する。Zariski 開埋め込みだけでは制限関手は出ない。
+
+第三チャート $U_v$ の別の検査では $xb=v^m+t+(Y-\sigma)^2$ として $R_*=\sqrt{\sigma^2+t},\ b'=b/Y,\ h=v^m/Y$ と置くと $xb'=h+Y+R_*^2/Y-2\sigma$。$b'=\bar x,\ |Y|=R_*,\ h<0$ の実成分を $Y=R_*$ に近い所で $Z=(Y-R_*)/\sqrt Y,\ w=v/Y^{1/m}$ により調べる。$xb'=w^m+Z^2+2(R_*-\sigma)$。$\sigma=0,t=1,m=5$ は局所 SYZ 型の十重被覆。下の一軸を全て引き上げると十個の標識があり、必要な二つの隣接指標を決めるには完全移送と次数の照合を要する。全軸を消すと残余の三電荷を失う。
+
+### 固有 Euler 形式を階数二に抑える案
+
+[sl2-logcy-mirror §6](https://github.com/uedakazushi/sl2-logcy-mirror/blob/5eafa56422ba4c721b2024b7d3196b1c868b55b8/papers/sections/numerical.tex) の周期巡回ホモロジーを用いる方法を、次の形で試す。以下は証明計画である。幾何的基底と函手の検証が未了。
+
+1. $A(x)=S+\kappa x^a$ として、除く曲面は $uv=A(x),\ x\beta=P(u)$ の二列模型である。実際 $\beta=u^3 b+((A(x)+cu)^3-(S+cu)^3)/x$ は正則で、逆は $u\ne0$ と $x\ne0$ 上で解ける。留数は符号を除き $d\log x\wedge d\log u$。$A(x)$ を $A(\lambda x)$ に替えた $\lambda=0$ の一列では、(N6) の構成による四つの matching sphere と一トーラスがある。$\lambda>0$ では $(x,\beta)\mapsto(\lambda x,\beta/\lambda)$ で元に戻る。逆に $P(u)$ を $P(\lambda u)$ に替えると他方の一列から $a-1$ 個の球面が得られる。各コンパクト核の完全 Moser 移送、正の重みを変えた後の整数標識、法円積 (N1) での次数付けを確認する。これで $a+4$ 個の法円積と二つの三球面の計 $a+6$ 個が $H_3$ の整数基底となることを狙う。
+2. 基底が実現できれば、臨界余芯に対する Euler 評価は相対交叉であり、Poincaré–Lefschetz 双対と Lazarev の全射により $\operatorname{Tw}$ の $K_0$ を検出する。法円積はコンパクト交叉の根基にあるので自身の wrapped 電荷は零。一方、これを第一変数とする Euler 汎関数は余芯への評価で独立。固有対象からの汎関数は $\operatorname{RHom}(P,-)$ の周期巡回ホモロジーへの作用と Chern 指標を経由するので、その張る空間は偶部分の次元 $a+7$ 以下となるはずである。ここで次数零部分と周期化、完全圏への移行を確認する。法円積の $a+4$ 個は Calabi–Yau 双対性により固有対象への制限で零になる。従って固有 Euler 階数は高々3、歪対称性から高々2、二つの三球面から少なくとも2となる。負巡回ホモロジーのフィルトレーションの比較を使わない案である。
+3. この上界が成立した場合、滑らかな三次元スキームから正規アファインへの射影双有理ミラーでは、固有素因子がちょうど一つになるはずである。相異なる固有素因子 $D_i$ を一般の十分豊富な断面で切り $C_i$ とする。各曲線は点に縮約される。射をコンパクト化して切断面上の Hodge 指数定理を使えば交叉行列 $(D_i\cdot C_j)$ は負定値。数値従属は正負の部分を分け、共通成分のない有効曲線同士の交叉が非負であることから排除する。$\chi(\mathcal O_{D_i},\mathcal O_{C_j})=-D_i\cdot C_j$ で曲線同士は零なので固有 Euler 階数は因子数の二倍以上。下限一は既存の小解消排除から従う。スタックや非可換解消にはこの計数を適用しない。
+
 ## 既約因子の三次元全 wrapped HMS
 
-- [第13節末尾](papers/sections/ak-one-divisor-hms.tex) が再開先。基準例は M₃,₁={xb+rz=1} の rz=α（α≠0,1）を除いた補空間。y=rz−α とすると rz=y+α, x(−b)=y+α−1。CPU [arXiv:1305.0968](https://arxiv.org/pdf/1305.0968) Thm.1.2 は二対象 L₀,L₁ の充満部分圏（§6, Rem.6.1 は次数零集中、App.A は通常 wrapped との比較）。Pomerleano [arXiv:2103.01200](https://arxiv.org/pdf/2103.01200) Prop.5.18 を L₀⊕L₁ に適用し全圏を得る。これは既知結果の組合せ。中心は conifold の開部分の特異環、ミラーの小解消上の例外曲線は開部分内に残る。H₂=H₃=Z²。一般 X_a との同型はない。
+- [第13節末尾](papers/sections/ak-one-divisor-hms.tex) は基準例と中心環の参照先。基準例は M₃,₁={xb+rz=1} の rz=α（α≠0,1）を除いた補空間。y=rz−α とすると rz=y+α, x(−b)=y+α−1。CPU [arXiv:1305.0968](https://arxiv.org/pdf/1305.0968) Thm.1.2 は二対象 L₀,L₁ の充満部分圏（§6, Rem.6.1 は次数零集中、App.A は通常 wrapped との比較）。Pomerleano [arXiv:2103.01200](https://arxiv.org/pdf/2103.01200) Prop.5.18 を L₀⊕L₁ に適用し全圏を得る。これは既知結果の組合せ。中心は conifold の開部分の特異環、ミラーの小解消上の例外曲線は開部分内に残る。H₂=H₃=Z²。一般 X_a との同型はない。
 - X_a のトーリック座標 (x,y,u)、第一中心 u=0,y=−A(x)、第二中心 x=0,E_k。(-e_x,-e_y) に -e_x−ae_y、(-e_y,-e_u) に -e_y−e_u または -5e_y−3e_u を含める滑らかな細分。両中心は零次元境界層を避け、属する一面以外は高々一面と横断。トーリック多面体の原点を x=u=0 の面近くへ移し、境界係数 ε,δ を順次小さくすると二ブローアップ後も豊富。c,d>1、A の係数正で正実閉包を避ける。特に k=2 で y³/u⁵→−1、k=1 では y/u→−c または u→−d。端の符号が重要。
 - Pomerleano Def.5.21 (a) 全 chord が orbit、(b) 投影した正実部と法放射の積が contractible、(c) split Morse 摂動で極小一つ、Prop.5.23。Lemma 5.25 の一中心の構成を二中心へ適用する原稿。注意：全トーラスの回転は中心を避けないことがある。必要なのは境界交叉の投影点を固定する法円の回転で、小さい法半径で閉包との距離を使う。Thms.2.1,2.3 の正規化・原始形式を既にトーリックな近傍に相対化し、切り詰めた面の凸性と Morse 関数を同時に取れることを独立点検する。実一般位置から複素一般位置への Liouville 変形も記述。全圏の HMS は未完成。
 - 中心環の随伴次数は上の正規化の確認とは独立に Pomerleano Thm.1.2 から従う。法円次数は e_y^* による射線の評価。全錐は y 成分が同符号なので次数零の標準単項式は ±e_x,±e_u のみ。R₀ の二つの関係を求めるには低重みの Fₓ,Fᵤ のみ計算すればよい。全 R も旗複体の非隣接対のみを置換すれば十分。射線数 a+7 / a+10、関係数 (v−3)(v−4)/2。数学的な降下帰納法の証明は本文、[検算](scripts/check_ak_one_divisor_hms.py) は 1≤a≤30 の各 k の fan のみ、Floer 係数を検算していない。
