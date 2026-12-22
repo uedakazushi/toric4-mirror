@@ -1,47 +1,9 @@
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
-
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage[top=23mm,bottom=24mm,left=24mm,right=24mm]{geometry}
-\usepackage{graphicx,booktabs}
-\usepackage{xcolor}
-\definecolor{navy}{HTML}{145276}
-\usepackage[unicode,pdfusetitle,colorlinks=true,
-  linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
-
-\numberwithin{equation}{section}
-\theoremstyle{plain}
-\newtheorem{theorem}{定理}[section]
-\newtheorem{proposition}[theorem]{命題}
-\newtheorem{lemma}[theorem]{補題}
-\newtheorem{corollary}[theorem]{系}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{定義}
-\newtheorem{assumption}[theorem]{仮定}
-\newtheorem{example}[theorem]{例}
-\newtheorem{conjecture}[theorem]{予想}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{注意}
-\renewcommand{\proofname}{証明}
-
-\DeclareMathOperator{\Hom}{Hom}
-\DeclareMathOperator{\End}{End}
-\DeclareMathOperator{\Spec}{Spec}
-\DeclareMathOperator{\rank}{rank}
-\DeclareMathOperator{\im}{im}
-
-
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\C}{\mathbb C}
-\newcommand{\Oo}{\mathcal O}
-\newcommand{\ii}{\mathrm i}
-\newcommand{\Ext}{\operatorname{Ext}}
-\newcommand{\Tw}{\operatorname{Tw}}
-\newcommand{\thick}{\operatorname{thick}}
-\setlength{\emergencystretch}{2em}
+\input{common/preamble}
 \title{\texorpdfstring{$A$}{A} 型 Milnor ファイバーの部分充填と\\相対 wrapped 深谷圏の懸垂}
 \author{}
-\date{2026年12月20日\quad v0.6\quad 研究草稿}
+\date{2026年12月23日\quad v0.7\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}

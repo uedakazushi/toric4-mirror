@@ -1,11 +1,11 @@
-% !TeX root = ../toric4-mirror.tex
+% !TeX root = ../toric4-filling.tex
 \section{反標準部分の充填と Landau--Ginzburg 曲率}\label{sec:relative-filling}
-本節は命題\ref{prop:open}のアフィン四次元 $A_2$ の平滑化の三因子を
+本節は\cite[命題\xr{toric4-mirror}{prop:open}]{HMS}のアフィン四次元 $A_2$ の平滑化の三因子を
 埋め戻す問題を扱う。代数的計算及び標準複素構造での円板の分類と、
 相対 wrapped 圏の構成・同定を区別する。後者は本節の明示した仮定である。
 本節の $b_1,b_2,b_3$ は A 側の因子、$D_i$ は従来通り B 側のトーリック因子、
-$w$ は B 側の高さの指標とし、命題\ref{prop:open}の A 側座標 $w$ は $w_A$ と書く。
-係数は第1節の非退化域とする。
+$w$ は B 側の高さの指標とし、\cite[命題\xr{toric4-mirror}{prop:open}]{HMS}の A 側座標 $w$ は $w_A$ と書く。
+係数は\cite[第\xr{toric4-mirror}{sec:intro}節]{HMS}の非退化域とする。
 
 \subsection{極の次数と相対 grading}
 $M=M_{A,B}=\{UV=tw_A-h(r)\}$ とおき、
@@ -45,7 +45,7 @@ Maslov 指数は境界の位相を $\Omega_M$ で測り、$\Omega_W$ の次数�
 
 \subsection{二因子だけを埋め戻す幾何の実現}
 \begin{proposition}\label{prop:fill-compactification}
-第\ref{sec:wrapped}節の対数コンパクト化 $\bar W$ の底の扇を適切に選べば、
+\cite[第\xr{toric4-mirror}{sec:wrapped}節]{HMS}の対数コンパクト化 $\bar W$ の底の扇を適切に選べば、
 二つの極因子だけを埋め戻した $M\setminus b_1$ はその開部分であり、
 そこでの二因子は既存の対数境界の二成分の制限である。
 さらに $\bar W$ 上の境界で支えられた正の豊富因子から得る Kähler 形式は
@@ -54,7 +54,7 @@ Maslov 指数は境界の位相を $\Omega_M$ で測り、$\Omega_W$ の次数�
 \end{proposition}
 \begin{proof}
 底トーラスの指標を $x=(qy,y,r)$ とする。底のトーリック多様体の扇は
-消滅方向を正とする規約で Newton 多面体の内向き法扇（第14節の最大値の規約とは符号が逆）。
+消滅方向を正とする規約で Newton 多面体の内向き法扇（\cite[第\xr{toric4-mirror}{sec:wrapped}節]{HMS}の最大値の規約とは符号が逆）。
 二つの原始法ベクトル $\nu_2=(1,0,0)$、$\nu_3=(1,1,0)$ に対する最小面は
 それぞれ $1345$、$156$、共通辺は $15$ である。
 従って二ベクトルはその法扇の二次元錐を張る。
@@ -69,7 +69,7 @@ $B'$ では $f$ の全項が正則で、境界への共通単項式因子を持�
 $B'\times\mathbb A^1_u$ のイデアル $(u,f)$ による吹き上げで
 $u=0$ の狭義変換を除いた開集合は $u$ を生成元とするチャート $uv=f$。
 そこから $q=0,y=0$ を除けば元の $W$ であり、除かなければ
-命題\ref{prop:open}の座標変換により $M\setminus b_1$ である。
+\cite[命題\xr{toric4-mirror}{prop:open}]{HMS}の座標変換により $M\setminus b_1$ である。
 $u$ の射影直線の無限遠など他の境界は除いたままである。
 従って二成分の埋め戻しは既存の代数的コンパクト化の中で実現する。
 
@@ -163,7 +163,7 @@ Pomerleano--Seidel \cite{PSrelative} の設定も滑らかな反標準因子と�
 これらの仮定の外にある。従って既存一般論を直接適用したとはしない。
 
 \subsection{第一射線のトーラスでの円板計算}
-第\ref{sec:holonomy}節の $a_1=0$（定数項優越）の積トーラス $F$ を
+\cite[第\xr{toric4-points}{sec:holonomy}節]{PTS}の $a_1=0$（定数項優越）の積トーラス $F$ を
 \[
  |r|=R,\quad |q|=P_q,\quad |y|=P_y,\quad |u|=P_u
 \]
@@ -171,7 +171,7 @@ Pomerleano--Seidel \cite{PSrelative} の設定も滑らかな反標準因子と�
 さらに $RP_q<|A|$ と取ることができる。
 例えば $R$ を小さく定めた後、$P_q,P_y$ を十分小さくする。
 これは $x=(qy,y,r)$ での積トーラスであり、
-その近傍で第19節の偏極を使う。以下の円板は $M$ の標準複素構造に関するものである。
+その近傍で\cite[第\xr{toric4-points}{sec:holonomy}節]{PTS}の偏極を使う。以下の円板は $M$ の標準複素構造に関するものである。
 \begin{lemma}[円板の分類]\label{lem:fill-discs}
 $F$ を境界に持つ正則円板について次が成り立つ。
 \begin{enumerate}
@@ -225,13 +225,13 @@ $R_r,R_p,R_s>0$ を適当に取り、$I\subset\{r,p,s\}$ に対し
 \]
 と置くと、これは対応する零因子を除いた空間上で有限型の強多重劣調和 exhaustion となり、
 $d^c\Phi_I|_{K_i}=0$、$d^c\Phi_{\{r,p,s\}}|_{F_2}=0$。
-$W$ での完備化は第19節の第二射線の偏極での完備化と
+$W$ での完備化は\cite[第\xr{toric4-points}{sec:holonomy}節]{PTS}の第二射線の偏極での完備化と
 五切断、トーラス、垂直回転を保って完全同型である。
 $M^{(1)}$ では各切断は固有である。
 \end{lemma}
 \begin{proof}
 底を $(r,t,s)$ とし $H=UV=t(s+r)-h(r)$ と書く。
-$K_i$ での $p=r x_1/x_2$ の位相は、第15節の順に
+$K_i$ での $p=r x_1/x_2$ の位相は、\cite[第\xr{toric4-mirror}{sec:wrap-geometry}節]{HMS}の順に
 $(-6,0,8,-24,-14)/32$ 周である。どれも $-A$ の位相でなく、
 $F_2$ でも $|p|>|A|$。従ってこれらの近傍で
 $\alpha(p)=(1+|p|^2)/|p+A|^2$ とし、$-A$ の小近傍だけを直して
@@ -275,7 +275,7 @@ $|H|\ge\eta|r|^2$ を持つので、$r=0$ や $UV=0$ に近づかず固有であ
 
 切り落としは指数関数で構成し $\mathbb R_{\exp}$ で定義可能に取れる。
 従って \cite{Wilkie} と Sard の定理で各関数の臨界値は有限個である。
-さらに $\phi=\Phi_{\{r,p,s\}}$ と第19節の対数ポテンシャル $\Psi$ の凸補間は
+さらに $\phi=\Phi_{\{r,p,s\}}$ と\cite[第\xr{toric4-points}{sec:holonomy}節]{PTS}の対数ポテンシャル $\Psi$ の凸補間は
 一様有限型である。ここで $\Psi$ 自身の定義可能性は不要である。
 実際、コンパクト化の境界へ逃げる臨界点列があるとし、
 極限点の近くで代数的な正規交叉座標を取り
@@ -287,7 +287,7 @@ $\{\exists a\ge0:\ |d\psi_0+a\,d\phi|\le C\}$ に入る。
 各実座標が最後は単調なので長さは有限。$\phi$ は無限大へ行き最後は増加するので、
 弧に沿う $\psi_0$ の増加は $C$ 倍の弧長以下となり矛盾する。
 補間は一様固有で、両原始形式とも指定した部分多様体で消える。
-従って命題\ref{prop:shift-polarization}の移動外面と円筒端の Moser の証明が適用できる。
+従って\cite[命題\xr{toric4-points}{prop:shift-polarization}]{PTS}の移動外面と円筒端の Moser の証明が適用できる。
 外面の同一視は $F_2$ 近くで固定し、Moser 場は $F_2$ と各切断に接する。
 角度の持ち上げは同位に沿って運ぶ。
 \end{proof}
@@ -351,7 +351,7 @@ $(r,p,s)$ への射影は両円板に沿って正則な沈め込みである。
 境界で積枠に合う滑らかな分裂を選び、上三角の非対角項を零へ動かす。
 垂直作用素は全射で核はこの実枠の定数倍であり、評価も同じ向きである。
 底の作用素と再パラメーターの向きは共通なので比は $+1$ となる。
-この議論自体は第19節の絶対積の定数 $C$ を指定しない。
+この議論自体は\cite[第\xr{toric4-points}{sec:holonomy}節]{PTS}の絶対積の定数 $C$ を指定しない。
 \end{remark}
 
 \subsection{切断の端に現れる混合帯の境界}
@@ -430,8 +430,8 @@ $\mathcal A=\operatorname{End}_{Y^\circ}(\bigoplus_i T_i)$、
 $R_{\mathrm{rel}}=\C[[Q_1,Q_2,Q_3]]$ とし、上記 grading を付ける。
 $\widehat\otimes$ は極大イデアル進完備化である。
 \begin{assumption}[相対モデルと compact 入力の比較]\label{ass:fill-relative}
-第\ref{sec:wrapped}--\ref{sec:wrap-cap}節の五切断の同値及び
-第\ref{sec:holonomy}節の $a_1=0$ の点チャートを使う。
+\cite[第\xr{toric4-mirror}{sec:wrapped}--\xr{toric4-mirror}{sec:wrap-cap}節]{HMS}の五切断の同値及び
+\cite[第\xr{toric4-points}{sec:holonomy}節]{PTS}の $a_1=0$ の点チャートを使う。
 三因子の交点数を数える曲率付き相対 wrapped 圏について、次を仮定する。
 \begin{enumerate}
 \item $R_{\mathrm{rel}}$ 上の完備な平坦（位相的自由）graded モデルが存在し、
@@ -442,7 +442,7 @@ $\widehat\otimes R_{\mathrm{rel}}$ した厳密単位的な曲率付き $A_\inft
 五切断から $F$ への射を各一次元次数零の同じ完備自由模型に移せる。
 零次演算の一次係数は厳密単位に掛かるスカラーで、補題\ref{lem:fill-discs}の円板計数であり、
 $Q_2=Q_3=0$ で $F$ の曲率は零（$b_1$ だけに交わる非定数円板はない）。
-底及び垂直の局所系と HMS の規格化は第19節に一致する。
+底及び垂直の局所系と HMS の規格化は\cite[第\xr{toric4-points}{sec:holonomy}節]{PTS}に一致する。
 \end{enumerate}
 \end{assumption}
 これは切断の端での境界条件、無限遠の評価、完備化と curved transfer、
@@ -481,11 +481,11 @@ $\kappa'_2\rho_1,\kappa'_3\rho_1\rho_2$、または平行移送を逆に書く�
 両者のホロノミーを一斉に逆にしたものとなる。
 いずれも $u$ のホロノミーには依存しない。
 
-第19節では対角弦 $m$ の正向きの $F$ 境界弧の巻き数は $-m$。
+\cite[第\xr{toric4-points}{sec:holonomy}節]{PTS}では対角弦 $m$ の正向きの $F$ 境界弧の巻き数は $-m$。
 従って上記二円板には $m=-\nu_i$ を対応させる。
 $H(-\nu_i)=0$（全ての $a_j$ との内積が非正で $a_1=0$）であり、
 $\chi^{(\nu_i,0)}=t_{-\nu_i}$ は全射線で非負付値を持つ。
-第19節の $a_1=0$ チャートでこの元の評価は
+\cite[第\xr{toric4-points}{sec:holonomy}節]{PTS}の $a_1=0$ チャートでこの元の評価は
 ちょうど同じホロノミー指標の非零定数倍であり $w=1+CS$ の因子を持たない。
 局所系族が稠密開集合を覆うため、二つの正則関数の一致が従う。
 定数は $Q_2,Q_3$ の独立な規格化でも吸収できる。
@@ -501,7 +501,7 @@ $H^1(Y^\circ,T_{Y^\circ})=H^2(Y^\circ,\Oo)=0$。
 $HH^2(\operatorname{Perf}Y^\circ)\simeq H^0(Y^\circ,\wedge^2 T_{Y^\circ})$。
 \end{proposition}
 \begin{proof}
-命題\ref{prop:wrap-tilt}の証明の二開被覆 $U,U'$ を用いる。
+\cite[命題\xr{toric4-mirror}{prop:wrap-tilt}]{HMS}の証明の二開被覆 $U,U'$ を用いる。
 同証明の vanishing の議論は、二平面への次数 $(a,b)$ が
 $a,b\ge-2,a+b\ge-1$ を満たす任意の直線束に適用できる。
 各開集合はベクトル束の全空間、共通部分はアフィンである。
@@ -660,7 +660,7 @@ $Q_2,Q_3$ に線形な曲率は $Q_1^2$ を法として
 ここでは二つの偏極の間の比較を仮定する必要はない。
 \end{corollary}
 \begin{proof}
-第19節の規約で底ホロノミーを $\rho$、垂直ホロノミーを $S$ とし、
+\cite[第\xr{toric4-points}{sec:holonomy}節]{PTS}の規約で底ホロノミーを $\rho$、垂直ホロノミーを $S$ とし、
 逆規約なら両者を逆に取る。曲率の二係数は $Q_1^2$ を法として
 \[
  L_2=\rho^{\nu_2}(a+bS)+Q_1 h_*\rho^{\nu_1+\nu_2}S^{-2},
@@ -672,7 +672,7 @@ $Q_2=Q_3=0$ では曲率零で、点加群の稠密な族があるから剛性�
 各中心元の作用に一致する。線形係数の比較には $Q_2=Q_3=0$ での加群作用を使う。
 特殊ファイバーで底次数 $\nu_2,\nu_3$ の関数はそれぞれ
 $g,g'$ の $\C[w,(w-1)^{-1}]$ 倍であり、ともに第二射線で消える。
-定理\ref{thm:regular-torus-points}よりこの軌道は $w=1+CS=0$。
+\cite[定理\xr{toric4-points}{thm:regular-torus-points}]{PTS}よりこの軌道は $w=1+CS=0$。
 従って $a+bS,c+dS$ はともに $w$ に比例する。
 $g,g'$ の値もそれぞれ $\rho^{\nu_2}w,\rho^{\nu_3}w$ の非零定数倍で、
 稠密性により先頭項が決まる。以後 $c_2,c_3$ を吸収する。

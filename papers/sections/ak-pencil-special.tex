@@ -1,0 +1,336 @@
+% !TeX root = ../ak-pencil.tex
+\section{内部に特異点のない退化：四辺形から五辺形へ}
+\label{subsec:one-special}
+$s=0$ は定理\ref{th:one-congruence}で除いた値である。しかし $S_t$ の内部の
+臨界点から来る値ではない。ここでは $S^\star=S_{-s_0}$ と書き、その退化の
+全整数格子を求める。記号は式\eqref{eq:one-family}と同じとし、
+$m=a-1,\ n=q-j,\ p=j$ と置く（この節の $n$ は Milnor ファイバーの次元ではない）。
+すなわち $(n,p)=(1,1)$ または $(2,3)$ である。
+
+\begin{theorem}[角への衝突と五辺形の格子]\label{th:one-special}
+$S^\star$ は滑らかな既約ファイバーで、厳密な log CY 曲面である。
+そのトーリック模型は $\mathbb P^1_x\times\mathbb P^1_u$ の原点の
+角を一度ブローアップし、三本の射線 $(0,1),(1,0),(1,1)$ に
+それぞれ $m,n,p$ 回の非トーリックなブローアップを行う模型である。
+\[
+ \pi_1(S^\star)=1,\quad H_2(S^\star)\simeq\mathbb Z^{a+q-2},
+ \qquad R^\star=\operatorname{rad} I_{H_2(S^\star)}\simeq\mathbb Z.
+\]
+根基で割った負定値格子は次の格子 $L^\star$ と同型である：
+\begin{equation}\label{eq:one-special-lattice}
+ \begin{split}
+ L^\star&=\{(\alpha,\beta,\gamma)\in\mathbb Z^{m+n+p}:
+  \textstyle\sum\alpha=\sum\beta=-\sum\gamma=-\delta\},\\
+ -I(v,v)&=\textstyle\sum\alpha_i^2+\sum\beta_i^2+\sum\gamma_i^2+\delta^2.
+ \end{split}
+\end{equation}
+その判別式および無限遠の核 $W^\star$ の境界の一次ホモロジーは
+\[
+ D=mnp+mn+mp+np=\begin{cases}3a-2&k=1,\\11a-5&k=2,\end{cases}
+ \qquad H_1(\partial W^\star)=\mathbb Z\oplus\mathbb Z/D.
+\]
+$m\ge1$ の場合、$-2$ 根の生成する部分格子は
+$A_{m-1}\oplus A_{n-1}\oplus A_{p-1}=\ker\delta$ である。
+その余次元は一であり、商の生成元は平方 $-4$ のベクトルで持ち上がる。
+$m=0$ の場合は $\delta=0$ で、格子自体が $A_{n-1}\oplus A_{p-1}$ である。
+\end{theorem}
+\begin{proof}
+$B(x)=xC(x)$ と書く。$C(0)\ne0$ である。
+第一列の $m$ 点は $u=0$ 上の $C(x)$ の根である。
+第二列の $n$ 点は $x=0,u\ne0$ で $H_k(c,u+d)=0$ となる点。
+角をブローアップして $\theta=u/x$ を座標とすると、第三列の $p$ 点は
+例外辺 $x=0$ 上の $\theta=C(0)/v$、$H_k(v+c,d)=0$ となる点である。
+三列とも境界の開部分の相異なる単純点である。
+$x\ne0$ では $uv=B(x)$ の表示、$u\ne0$ では $v=B(x)/u$ と
+$xb=H_k(c+B(x)/u,d+u)$ の表示、
+角の開部分 $\theta\ne0$ では
+\[
+ u=x\theta,\qquad v=C(x)/\theta,\qquad xb=H_k(c+C(x)/\theta,d+x\theta)
+\]
+の表示で、ブローアップ後の境界の狭義変換の補空間を得る。
+$x=u=v=0$ は $H_k(c,d)\ne0$ なので起こらない。
+これらの開集合がすべてを覆う。従って主張の模型を得て、
+反標準境界性、滑らかさ、既約性が従う。
+
+トーラスに $m+n+p$ 本のアファイン直線を加える操作であり、
+三列の法円はそれぞれ $(0,1),(1,0),(1,1)$ である。
+後二つだけでも $\mathbb Z^2$ を生成するため $\pi_1=1$ である。
+Thom 列の境界写像は
+\[
+ (\alpha,\beta,\gamma)\longmapsto
+ (\textstyle\sum\beta+\sum\gamma,\sum\alpha+\sum\gamma).
+\]
+核は式\eqref{eq:one-special-lattice}の下の集合であり、
+その前にトーラスの二次基本類が自由に入る。
+射影曲面の Picard 格子を二つの ruling と全変換としての例外類で表示する。
+無限遠の二辺との直交性から ruling の係数は零である。
+三辺との直交性は、三列の例外類係数（Thom 座標の負号）に加えて、
+最初の角の例外類の係数を $-\delta$ とする条件になる。
+この全変換基底は互いに直交し平方 $-1$ なので式\eqref{eq:one-special-lattice}を得る。
+交叉の根基はトーラスの類だけである。
+
+$\delta\ne0$ なら三列の平方和だけで $3|\delta|$ 以上、
+さらに $\delta^2$ を加えるので絶対値四以上である。
+$\delta=0$ の根は各列の座標の差だけである。
+$m\ge1$ では $\delta=1$ の元 $(-e_i,-e_l,e_h)$ があり、
+その平方は $-4$。この元の各列の和零の空間に直交する射影の
+絶対平方は $1+1/m+1/n+1/p$ である。
+各列の根格子の判別式の積 $mnp$ を掛ければ $D$ となる。
+$m=0$ では二列だけなので $D=np$。
+
+無限遠の境界は五辺形で、順序を $x=0$、角の例外辺、$u=0$、$x=\infty$、$u=\infty$
+とすると自己交叉は $(-1-n,-1-p,-1-m,0,0)$、隣接辺間の交叉は一である。
+境界の管状近傍は曲線の cycle に収縮するので、その一次ホモロジーは $\mathbb Z$。
+管状近傍とその境界の完全列および双対性によって、境界の一次ホモロジーは
+$\mathbb Z$ とこの五次交叉行列の余核の直和である。
+末尾二辺の unimodular な双曲平面を消去し、中央辺の符号を逆にすると、
+残る行列は $-\operatorname{diag}(n,p,m)-\boldsymbol 1\boldsymbol 1^{\mathsf T}$ である。
+成分の最大公約数は一、二次小行列式の最大公約数も一である
+（$n,p$ が互いに素で、両者を小行列式として取れる）。
+行列式の絶対値は $D$。従って Smith 標準形から結論を得る。
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\draw[very thick] (0,0) rectangle (4.3,3);
+\fill[inkblue] (.35,0) circle (.10);
+\foreach \x in {1.6,2.6,3.5} {\fill[inkblue] (\x,0) circle (.08);}
+\foreach \y in {.35,.65,1.9,2.6} {\fill[vermilion] (0,\y) circle (.08);}
+\draw[->] (.35,0.12)--(.12,.12);
+\draw[->] (.12,.65)--(.12,.25);
+\node[above] at (2.2,3) {$s\ne0$};
+\node[below] at (2.2,0) {$a=m+1$};
+\node[left] at (0,1.6) {$q=n+p$};
+\draw[->,thick] (4.8,1.5)--(5.8,1.5);
+\node[above] at (5.3,1.5) {$s\to0$};
+\draw[very thick] (6.4,.95)--(6.4,3)--(10.7,3)--(10.7,0)--(7.35,0)--cycle;
+\foreach \x in {8.05,9.05,10} {\fill[inkblue] (\x,0) circle (.08);}
+\foreach \y in {1.9,2.6} {\fill[vermilion] (6.4,\y) circle (.08);}
+\foreach \t in {.26,.74} {\fill[black] ({6.4+.95*\t},{.95*(1-\t)}) circle (.08);}
+\node[below] at (9,0) {$m$};
+\node[left] at (6.4,2.25) {$n$};
+\node[left] at (6.7,.45) {$p$};
+\node[above] at (8.55,3) {$s=0$};
+\end{tikzpicture}
+\end{center}
+この図の点数は模式的である。角に衝突する一つの青点と $p$ 個の赤点が、
+単に $p+1$ 個の内部の点として残るのではない。青点に対応するブローアップは
+新しい境界辺となり、$p$ 個の点がその辺に載る。
+
+\begin{proposition}[境界の一つの節点の平滑化]\label{prop:one-special-family}
+$s=0$ の十分小さい円板上で、上の五辺形対と一般の四辺形対は
+射影曲面の滑らかな固有族の中に同時に実現される。
+境界は $s=0$ における一つの節点の平滑化で変わり、その点では局所方程式が
+$uv=s$ となる。他の境界の節点は保たれる。
+\end{proposition}
+\begin{proof}
+まず $\mathbb P^1_x\times\mathbb P^1_u$ の $u=0$ 上の
+$B(x)+s=0$ の $a$ 点を円板上で追跡し、その相互に交わらない切断をブローアップする。
+境界には $u=0,u=\infty,x=\infty$ の狭義変換と $x=0$ の全引き戻しを取る。
+$s\ne0$ では四辺である。原点に向かう点のブローアップの開チャートは
+$uv=B(x)+s$ であり、$B'(0)\ne0$ なので $u,v,s$ を局所座標に取れる。
+$x=0$ の引き戻しはそこで $uv=s$ となる。特殊ファイバーでは二辺に分裂する。
+残る $q$ 点は $x=0$ の引き戻し上で $H_k(c+v,d+u)=0$ として追跡でき、
+節点 $(u,v)=(0,0)$ を避ける。零ファイバーでも全点が単純であり、
+互いに異なる滑らかな切断である。これらをブローアップして例外因子を境界に加えない。
+各ファイバーの反標準性と開部分の方程式は先の二つの模型の構成から従う。
+従って全空間の内部の写像には $s=0$ を含め臨界点がない。
+\end{proof}
+
+\subsection{特殊化像はモノドロミー固定格子そのもの}
+\label{subsec:one-specialization}
+\begin{theorem}[整数上の特殊化]\label{th:one-specialization}
+十分小さい非零の $s$ に対し、特殊ファイバーのコンパクトな二サイクルを
+近くのファイバーへ移す写像は単射
+\[
+ H_2(S^\star;\mathbb Z)\longrightarrow H_2(S_{s-s_0};\mathbb Z)
+\]
+を与え、像は $s=0$ の周回の固定部分格子に等しい。
+交叉とトーラスの基本類を保つ。余核は階数一の自由群である。
+\end{theorem}
+\begin{proof}
+第一列のうち原点へ近づく点を番号 $0$ とし、第二列のうち $u=0$ に近づく点を
+$J$ とする。以下の座標は第\ref{subsec:one-congruence}節で第二列の全体の符号を
+変える前の、正の法円から得る Thom 座標である。そのとき根基への移動量は
+\[
+ \lambda=\alpha_0-\sum_{h\in J}\gamma_h
+\]
+（トーラスの向きの選択で全体の符号が変わる）。
+実際、前節の小円の巻き数はいずれも一で、二つの管の向きは逆である。
+特殊格子の三列を近傍へ移すと、$L^\star\to L=A_m\oplus A_{q-1}$ は
+\begin{equation}\label{eq:one-special-inj}
+ (\alpha,\beta,\gamma)\longmapsto
+ ((\delta,\alpha),(\beta,\gamma)),\qquad \delta=\textstyle\sum\gamma
+\end{equation}
+となる。第一列・第二列の原点に衝突しない点ではそれぞれの円板を普通に移せばよい。
+第三列では対応する点 $v_h(s)$ を $H_k(c+v,d+s/v)=0$ の単純根として追跡し、
+\[
+ v=v_h(s),\qquad u=(B(x)+s)/v_h(s),\qquad
+ b=H_k(c+v_h(s),d+u)/x
+\]
+とする小さい $x$ 円板を使う。最後の商の分子は $x=0$ で消えるので正則である。
+この円板は $x=0$ と、原点に近い根 $B(x)+s=0$ の上の $u=0$ を
+各一度正に横切る。$s=0$ では角の辺の法円板である。
+円板の境界と残りのトーラス上の鎖を同時に移せる：
+有限個の円板を選び、トーラス部の座標 $(x,u)$ を用いてコンパクトな鎖の移送を
+境界の小さい同位と貼り合わせる。これで Thom 列の間の写像を得る。
+トーラスの基本類自身は原点から離れた同じ $(x,u)$ の積円で移せる。
+
+式\eqref{eq:one-special-inj}は単射で交叉形式を保つ。
+二列の和零の条件と $\lambda=0$ はちょうど
+$\sum\alpha=\sum\beta=-\sum\gamma$ を意味する。
+すなわち商格子での像は $\ker\lambda$ 全体である。
+根基上の写像は同型なので $H_2$ 上でも固定部分全体を得る。
+$0<p<q$ より $\lambda:L\to\mathbb Z$ は全射である。
+\end{proof}
+
+無限遠の一節点の平滑化に対応して、二次ホモロジーが一つ増える。
+しかしその一つは普通の内部の Picard--Lefschetz 球面と同一視できない。
+付加される方向へのモノドロミーは反射でなく、トーラス類への平行移動である。
+例えば $a=2,k=1$ の特殊格子は $\langle-4\rangle$ であり、
+一般格子の $A_1\oplus A_1$ の対角線に入る。
+$a=2,k=2$ では特殊格子の判別式は $17$ で、根系は $A_1\oplus A_2$ だけである。
+
+\begin{proposition}[コンパクトな完全核の移送]\label{prop:one-special-core}
+アファイン全空間の固定した厳密 psh な距離平方を原始形式のポテンシャルとする。
+$S^\star$ の十分大きい正則 level のコンパクト Liouville 核は、
+十分小さい $s\ne0$ のファイバーに完全シンプレクティックに埋め込める。
+この埋め込みはその核のホモロジー上で定理\ref{th:one-specialization}の写像を与える。
+\end{proposition}
+\begin{proof}
+距離平方はアファイン埋め込みから来る有限型の exhaustion であり、
+特殊ファイバーで全臨界点より上の正則 level を取る。少し大きい level までの
+コンパクト近傍で、命題\ref{prop:one-special-family}の submersion の局所自明化を取る。
+$\lambda_s$ を引き戻した原始形式とすると $d\lambda_s$ は非退化である。
+$s$ への直線経路に沿って
+$\iota_{V_\tau}d\lambda_{\tau s}=-\partial_\tau\lambda_{\tau s}$ を解く。
+大きい核の縁で切断して延長すれば、小さい核上では所要の式を保ち、
+$s$ が十分小さいため時間一まで切断領域へは出ない。
+Cartan の公式から引き戻した原始形式との差は完全である。
+その完全項を近傍から切断して延長すれば、標的の原始形式を完全項だけ変更して
+核の境界で Liouville ベクトル場が外向きとなるようにできる。
+コンパクト核上の移送は円板と鎖の移送と同じ局所系での同位である。
+\end{proof}
+
+固定した有限個のコンパクト完全 brane を含む核にはこの操作を適用できる。
+核の境界を contact type として Floer データを選べば、Stokes の no-escape
+議論により核内のコンパクト brane 間の Floer 演算は同じになる。
+近傍の wrapped 圏全体からの制限の構成と具体的な Weinstein 付着は
+第\ref{subsec:one-special-handle}節で行い、第\ref{subsec:one-marked-ray}節で
+標準模型の関手との比較を分けて扱う。
+
+\subsection{同じ補空間のホモトピー型と異なる充填因子の HMS}
+\label{subsec:one-special-complement}
+\begin{proposition}\label{prop:one-special-complement}
+$X^\star_a=M\setminus S^\star$ は厳密な log CY 三次元多様体である。
+\[
+ (b_0,b_1,b_2,b_3)(X^\star_a)=(1,1,0,a+q+k-2).
+\]
+中間交叉形式は $M$ からの引き戻しである。$a\ge2$ なら
+$X^\star_a\simeq S^1\vee\bigvee^{a+q+k-2}S^3$ （通常のホモトピー同値）であり、
+一般の $X_{a-1}$ と同じホモトピー型・同じ中間交叉形式を持つ。
+\end{proposition}
+\begin{proof}
+定理\ref{th:one-infinite}の三次元のコンパクト化を $A=B$ として修正する。
+$y=uv-B(x)$ と置く。$Q$ を作るとき、無限遠の角の細分のほかに
+$(x,y)=(0,0)$ の角を一度ブローアップする。
+$H=\{y=-B(x)\}$ は新しい境界の開部分の $x/y=-1/C(0)$ を横断し、
+$x=0$ の狭義変換 ($x/y=0$) と交わらない。他の端は以前と同じである。
+ここで先に $Q\times\mathbb P^1_u$ の新しい角の例外辺と $u=0$ の交叉層を
+ブローアップして全境界を加える。$H\times\{0\}$ の狭義変換は $u=0$ の狭義変換内にあり、
+新しい境界に横断する（チャート $u/y$ では $u/y=0$）。
+これをブローアップし、例外因子を境界に加えなければ反標準 SNC 境界を得る。
+
+$x=0$ の狭義変換の面上に $E_k\cap\{g\ne0\}$ を閉じる。
+$y=0$ の端では $n$ 点で $u\ne0,v=0$、$p$ 点で $u=0,v\ne0$ となる。
+後者は面上で $(y,u)=(0,0)$ の角に位数 $(1,1)$ で届き、
+比 $u/y=1/v$ は相異なる非零値を持つ。
+先ほどの $u=0$ との交叉層のブローアップにより
+全点が新しい辺の開部分を横断する。$x/y=0$ の近傍では
+$H\times\{0\}$ の狭義変換と交わらない。
+無限遠の端の細分は定理\ref{th:one-infinite}と同じ。
+従って曲線の閉包は滑らかで境界と横断的である。
+その曲線を中心にブローアップして例外因子を境界に入れなければ、
+前と同様に $xb=H_k$ と $y\ne0$ を満たす $X^\star_a$ が内部となる。
+Thom 列と定理\ref{th:one-special}から Betti 数、交叉形式を得る。
+
+$a\ge2$ では $x\ne0$ の円錐曲線束の右辺 $B(x)+y$ の Newton 三角形の
+正規化面積は $a-1$（$x$ で割ってもよい）。
+辺の根が全て単純であり、$y$ 微分も非零なので非退化である。
+戻す因子は $(E_k\setminus g^{-1}(0))\times\mathbb A^1$ で、
+穿孔数は一般の値と同じで、各有限穿孔における $y$ の巻き数も一である。
+命題\ref{prop:one-wedge}のホモトピー押し出しをそのまま適用して主張を得る。
+$a=1$ では多角形が線分となるのでこの証明から bouquet までは主張しない。
+\end{proof}
+
+\begin{theorem}[特殊ファイバーのミラーとカテゴリーによる比較]\label{th:one-special-mirror}
+$S^\star$ のミラーは定理\ref{th:one-special}の五射線の模型において、
+三射線に沿ってそれぞれ $m,n,p$ 回、標準点 $-1$ とその後続の境界との交点を
+順にブローアップし、境界を除いた曲面 $V^\star$ である。
+その完備曲線の連結成分は $(-2)$ 曲線の鎖であり、長さは
+$\max(m-1,0),n-1,p-1$ （長さ零は無視する）。
+$a\ge2$ のとき一般の $X_{a-1}$ の充填因子のミラーとは
+アフィン化の特異点型が異なる。従って充填因子の整数次数付き wrapped 圏は
+dg 森田同値でない。
+\end{theorem}
+\begin{proof}
+HMS は \cite[Theorems 1.10,1.12]{var} および \cite{hk} の
+トーリック模型の定理を適用する。
+$V^\star$ では $x,u$ がともに正則函数である。無限遠の二辺は変更していないためである。
+従って完備曲線は $(x,u)$ の一点へのファイバーに含まれる。
+角の例外辺の狭義変換は境界として除いている。
+他の二辺も同じなので完備曲線は各列の例外曲線のうち最後のものを除いた鎖に限られる。
+それらは全て $(-2)$ 曲線で、最後の曲線だけが境界に会う。
+無限遠の二辺の和は平方二を持つので、
+\cite[Lemma 6.9]{ghkpositive} により $V^\star$ はアフィン Du Val 曲面の極小解消となる。
+従ってそのアフィン化の特異点はちょうど上の鎖に対応する。
+
+一般の $X_{a-1}$ の充填因子のミラーは二列の模型で、完備鎖の長さは
+$m-1,q-1$ である。$q=n+p$ なので、特異点の Milnor 数の総和は
+特殊な方で一つ小さい。
+滑らかな代数曲面の dg 完全圏の $HH^0$ は大域正則函数環であり、
+dg 森田同値で保存される。Hacking--Keating の増強された比較（\cite[Theorem 4.7 と Theorem 4.9 の証明]{hk}）を通して
+wrapped 圏の dg 森田同値があればこれらアフィン化は同型となるはずなので矛盾する。
+\end{proof}
+
+ここで区別したのは充填因子の圏であり、$X^\star_a$ と $X_{a-1}$ の
+絶対 wrapped 圏ではない。後者の HMS も相対 wrapped 圏との関手的な比較も未完成である。
+対の微分同相型は既に違う。充填因子の境界の一次ホモロジーは
+$\mathbb Z\oplus\mathbb Z/D$ と $\mathbb Z\oplus\mathbb Z/m\oplus\mathbb Z/q$ であり、
+$m\ge1$ なら $D=mq+np(m+1)>mq$ である。
+
+\subsection{固定電荷と幾何学的な固定対象は違う}
+\begin{proposition}\label{prop:one-special-compact}
+$m\ge1$ とする。特殊ファイバーの $H_2$ の中で、
+連結・向き付け可能な埋め込みコンパクト Lagrange 部分多様体の基本類が生成する群は、
+$\delta=0$ の原始的な余次元一の部分群に含まれる。
+従って定理\ref{th:one-specialization}の固定格子には、
+それらの基本類の整数線形結合で表せない元がある。
+\end{proposition}
+\begin{proof}
+向き付け可能な Lagrange 曲面の自己交叉は $-\chi=2g-2$ である。
+交叉形式は負半定値なので $g\le1$。
+球面の類は平方 $-2$ だから定理\ref{th:one-special}より $\delta=0$ である。
+トーラスの類は平方零なので根基に属する。
+一方 $\delta=1$ の橋渡しの類は存在し、$\delta=0$ の部分群は原始的である。
+\end{proof}
+
+B 側でも同様の注意が必要である。一般ファイバーのミラーの二列を
+原点へ近づく第一列の点が端、$J$ が第二列の連続する端の $p$ 点となるよう番号付けする。
+二列の単純根は隣接点の差である。
+すると $\lambda$ は第一列の端の単純根と第二列の二つの群を隔てる単純根だけで
+非零となる（符号は各鎖の向きによる）。
+命題\ref{prop:one-BC}の電荷作用を用いれば、この $\lambda$ を実現する
+直線束テンソル積を考えられる。
+その直線束を $\mathcal L$ とし、固有台を持つ複体 $F$ が
+$F\otimes\mathcal L\simeq F$ を満たすとする。
+各コホモロジー層を鎖の任意の既約成分 $C$ に制限し、零次元 torsion を除けば、
+$C$ 上の階数 $r$ のベクトル束の次数はテンソル積で $r\deg_C\mathcal L$ だけ変わる。
+従って $\deg_C\mathcal L\ne0$ の成分では全コホモロジー層の一般点での階数が零である。
+すなわち固定された固有台対象の曲線電荷は、上の二成分を除いた鎖で生成される。
+一方、固定電荷の格子には二成分の次数変化が相殺する非零の組合せもある。
+この差は特殊ファイバーの $-4$ の橋渡しの類と符合する。
+これは指定したテンソル自己同値の代数的計算である。
+実際の非コンパクト台のモノドロミーとこのテンソル自己同値が一致するとはまだ主張しない。
+また命題\ref{prop:one-special-compact}は埋め込みの基本類に関する障害であって、
+冪等完備化された全コンパクト Fukaya 圏の $K_0$ に関する非生成定理ではない。

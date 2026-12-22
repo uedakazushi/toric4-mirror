@@ -1,0 +1,302 @@
+% !TeX root = ../ak-a2-hms.tex
+\section{例外因子の交点次数と中心の正規形}
+\label{subsec:one-exception-degree}
+$Y$ を二回のブローアップ後の射影コンパクト化、$B_Y$ をその狭義変換の
+境界、$E_x,E_u$ を二つの例外因子の狭義変換とする。
+$X_a=Y\setminus B_Y$ では $E_x=(x=0)$、$E_u=(u=0)$ である。
+以下 $j=1,3$、$m=2,5$ と書く（それぞれ $k=1,2$ の場合）。
+$a\ge1$ とし、前節の一般位置を仮定する。特に $s_0=A(0)\ne0$、
+$H_k(r,d)=0$ は単根で、$H_k(c+v,d)=0$ の根で $y=-s_0$ である。
+ 
+\begin{lemma}[二つの非境界因子]\label{lem:one-exception-snc}
+$B_Y\cup E_x\cup E_u$ は SNC であり、トーリック座標の有理関数の因子は
+\[
+ \operatorname{div}(x)=\sum_\rho (v_\rho)_xD_\rho+E_x,\quad
+ \operatorname{div}(u)=\sum_\rho (v_\rho)_uD_\rho+E_u,\quad
+ \operatorname{div}(y)=\sum_\rho (v_\rho)_yD_\rho.
+\]
+ここで $D_\rho$ は $B_Y$ の成分である。
+\end{lemma}
+\begin{proof}
+第一中心は $D_{e_u}$ に、第二中心は第一ブローアップ後の $D_{e_x}$ にのみ
+包含される。他の境界に横断することは上の端の計算による。
+第二中心が第一例外面と会うのは $x=u=0,y=-s_0,H_k(c+v,d)=0$ の点。
+この局所座標 $(x,u,v)$ では $E_u$ は $u=0$、中心は
+$x=H_k(c+v,d+u)=0$。$v$ に関する微分が非零なので
+$(x,u,H_k)$ を座標とできる。従って第二ブローアップは
+座標部分空間のブローアップであり、SNC 性を保つ。
+第二中心の端は第一例外面と離れている。
+有理指標の全変換の例外付値は中心を含む境界の付値の和である。
+第二中心は第一例外面に包含されないので表示の通りになる。
+\end{proof}
+
+\begin{theorem}[中心環の一方向の積と二多項式への還元（解析条件付き）]\label{th:one-exception-support}
+補題\ref{lem:one-exception-snc}のコンパクト化を用いる。
+安定化因子を保つ継続・積・対数 PSS のデータが下の証明案に記す
+条件（通常の計数との照合を含む）を同時に満たすと仮定する。
+$E_x,E_u$ を安定化因子に含めて構成する対数 PSS の theta 基底を
+$\theta_n$ ($n\in N$) と書く。この基底について
+\[
+ \theta_n\theta_{n'}\in
+ \bigoplus_{h\in n+n'+\mathbb Z_{\ge0}e_x+\mathbb Z_{\ge0}e_u}
+ \C\theta_h .
+ \tag{*}
+\]
+特に二つの一変数多項式 $P,Q\in\C[T]$ が存在し、
+\[
+ R_0\simeq
+ \C[p,p',q,q']/(pp'-P(q),\;qq'-Q(p)).
+ \tag{**}
+\]
+この表示では $p=\theta_{e_x}$, $q=\theta_{e_u}$ を保つ。
+$P,Q$ の係数・次数および定数項の非消滅はこの定理のみからは主張しない。
+\end{theorem}
+\begin{proof}
+以下の交点数の議論は $L$ の構成から独立である。
+まず \cite[Definitions 4.3--4.4, Lemma 4.5]{pom} の安定化を
+$E_x,E_u$ を含めて取れることを確認する。
+十分高い次数から一般の超豊富因子を $13$ 枚選び追加すれば、
+全体は豊富な SNC 因子である。任意の非定数正則球面は同時に四枚の
+追加因子には含まれず、含まれない各追加因子と正に交わる。
+一点を通る追加因子は三枚以下なので、少なくとも三つの異なる
+点で包含されない因子に会う。従って安定化の条件が成り立つ。
+これらを同時に正規化し、同論文の式 (4.12) の形で Liouville 形式を取る。
+Lemma 4.5 により安定化因子内の Hamilton 軌道は次数二以上にできる。
+全軌道の次数は非負である（境界の全極次数は一）。
+とりわけ次数零、一の軌道は $E_x,E_u$ の外にある。
+
+各軌道に、その巻き数に対応する境界の法円板による capping を取る。
+基点は安定化因子の外なので法円板を $E_x,E_u$ と交わらないように取れる。
+軌道の標識 $n$ は境界付値ベクトルの巻き数付き和である。
+継続・微分・pair of pants のデータを安定化因子を保つものに取る。
+この同時選択の解析条件を満たすための方針は以下の通り：
+正規化の法方向では半径の関数を選び、補間も因子の接方向に保つ。
+正則化は次数零、一の端を持つ解がどの因子にも包含されないことを使い、
+因子の外の点で領域依存 $J$ を変えて行う。$X_a$ 内の球面は完全性により
+存在しない。対数 PSS では同論文 Lemma 4.17 により、次数零の計数に
+球面成分を持つ配置は寄与しない。対数 PSS の追加摂動も安定化因子を
+通る解の交点数を保つ log tangent 型のものを使う。
+（特に、安定化因子の選択に関する theta 元の独立性はここでは不要である。）
+
+従って各剛体解について $l_x,l_u\ge0$ という実交点数を記録できる。
+これは閉曲面の全交点数に正の符号で加算される。
+二入力 $n,n'$ から出力 $h$ への解を法円板で閉じると、境界因子との交点数の
+ベクトルは入力巻き数の和から出力巻き数を引いたものとなる。
+主因子との交点数は零という補題\ref{lem:one-exception-snc}の三式から
+\[
+ h=n+n'+l_xe_x+l_ue_u .
+\]
+同じ式は継続・微分で一入力の場合、対数 PSS で指定接触を入力とする場合にも成り立つ。
+したがって対数 PSS の代表は標識 $n+\mathbb Z_{\ge0}e_x+
+\mathbb Z_{\ge0}e_u$ 内の軌道の線形結合であり、同じ集合内で継続してよい。
+
+この軌道レベルの制約から cohomology の基底に移すときに注意する。
+各有限段階の境界重みの最大部分では、各接触標識ごとの
+Morse--Bott の $H^0$ が一次元（層の連結性）で、対数 PSS の先頭項がその
+生成元である。負次数の軌道がなく、最大重みの微分は標識を保つ。
+従って support が上方閉集合に含まれる次数零の cocycle から
+同じ集合の先頭 theta 元を差し引くと重みが厳密に下がる。
+有限回の帰納と継続によって (*) を得る。
+この議論は theta 基底が安定化因子に依存しないことを要求しない。
+
+定理\ref{th:one-zero-ring}の標準単項式も (*) の意味で同じ三角性を持つ。
+その先頭 theta 元は指数の和であり、他の項は重みが真に低い。
+従って両基底の間の逆変換も同じ support を保つ。
+特に $p_+p_-$ と $q_+q_-$ は $n+n'=0$ の場合なので
+$F_x,F_u\in\C[p_+,q_+]$ と取れる。
+$p=p_+,q=q_+$ と置き、
+\[
+ p'=p_--\frac{F_x(p,q)-F_x(0,q)}p,\qquad
+ q'=q_--\frac{F_u(p,q)-F_u(p,0)}q
+\]
+と変数変換する。分子はそれぞれ分母で割り切れるから多項式の自己同型である。
+$P(q)=F_x(0,q)$、$Q(p)=F_u(p,0)$ を得る。
+\end{proof}
+ 
+\begin{remark}
+これは安定化因子を指定した通常の $SH^0$ に関する条件付きの結果であり、
+相対 wrapped 圏の構成を仮定していない。
+端での摂動、継続、PSS の同時選択と接触標識を保つ同一重みの微分については
+独立の解析的検証が必要である。Pomerleano の Remark 4.23 も参照。
+特に (**) の一変数多項式を一般ファイバーの曲面ミラーの多項式で
+置き換えられることはまだ証明していない。
+\end{remark}
+ 
+\begin{corollary}[二多項式から読める特異点]\label{cor:one-center-singularity}
+表示 (**) で $P(0)Q(0)\ne0$ と仮定する。
+その表示が成立するならスペクトルは整かつ正規であり、特異点は $P,Q$ の重根に一対一に対応する。
+重複度 $b$ の根に対応する点は $A_{b-1}$ 型表面特異点である。
+特に両多項式が square-free なら滑らかである。
+これは $R_0$ の判定であって $R$ 自身の滑らかさの判定ではない。
+\end{corollary}
+\begin{proof}
+$p,q$ が非零の範囲は二次元トーラスである。$p=0$ なら
+$P(q)=0$ かつ $q\ne0$ なので $q'$ を消去して $pp'=P(q)$ となる。
+局所環では $P(q)=(q-\lambda)^b$ と単元の積であり、単元を $p'$ に
+吸収する。$q=0$ の場合も同様。両方が零になる点はない。
+二つの主開集合 $p\ne0,q\ne0$ が全体を覆い、それぞれは整な円錐曲線束の
+開部分で、共通の稠密トーラスを持つので整である。
+局所式より正規性も従う。
+\end{proof}
+ 
+\begin{proposition}[二変数の平坦退化]\label{prop:one-exception-degeneration}
+(*) の仮定の下で、$R$ は二つの交点数をパラメータとする
+$\C[t_x,t_u]$ 上の自由な環族を持つ。
+$t_xt_u\ne0$ では元の $R$ と同型、原点では各格子次数 $n\in N$ の
+成分が一次元の $N$ 次数付き環となる。
+原点の積定数が全て一になることは、ここでは主張しない。
+\end{proposition}
+\begin{proof}
+$\bigoplus_{n\in N}\C[t_x,t_u]\theta_n$ の積を
+\[
+ \theta_n*\theta_{n'}=\sum_h c_{nn'}^h\,
+ t_x^{h_x-n_x-n'_x}t_u^{h_u-n_u-n'_u}\theta_h
+\]
+とする。(*) により指数は非負である。各三重積の出力ごとに
+二つの指数が中間標識によらず望遠鏡式に足し合わさるため結合律が保たれる。
+単位は $\theta_0$ である。自由性から平坦であり、両変数を反転すると
+$\theta_n\mapsto t_x^{-n_x}t_u^{-n_u}\theta_n$ が元の環との同型を与える。
+原点の積では $h=n+n'$ の項のみが残る（$y$ 次数は常に保存）。
+\end{proof}
+ 
+\subsection{一中心ずつの補空間と、抜け落ちる余次元二の層}
+\label{subsec:one-two-open}
+上の交点数による変形の幾何を調べるため、$E_x,E_u$ を個別に除く。
+以下の結果は上の Floer 理論の証明案に依存しない。
+ 
+\begin{proposition}[二つの円錐曲線束]\label{prop:one-two-conics}
+$U_x=X_a\setminus E_x$、$U_u=X_a\setminus E_u$ と置くと
+\[
+ \begin{split}
+ U_x&\simeq\{uv=A(x)+y\}\subset\C^2\times(\C^*)^2_{x,y},\\
+ U_u&\simeq\{xb'=H_k(c+(s_0+y)/u,d+u)\}
+       \subset\C^2\times(\C^*)^2_{u,y}.
+ \end{split}
+\]
+第一の判別式の Newton 多角形は三角形
+$\operatorname{Conv}\{(0,0),(a,0),(0,1)\}$ で非退化。
+第二は $k=1$ のとき台形
+$\operatorname{Conv}\{(0,0),(2,0),(1,1),(0,1)\}$ で非退化。
+$k=2$ のとき三角形 $\operatorname{Conv}\{(0,0),(5,0),(0,3)\}$ だが、
+$u=0$ に対応する辺で退化している。
+\end{proposition}
+\begin{proof}
+$U_x$ では $b$ を消去する。$U_u$ では $v=(A(x)+y)/u$ を代入し、
+\[
+ b'=b-\frac{H_k(c+(A(x)+y)/u,d+u)-H_k(c+(s_0+y)/u,d+u)}{x}
+\]
+とする。$A(x)-s_0$ は $x$ で割り切れるので、これは $x=0$ でも
+正則で可逆な座標変換である。第一の多角形と非退化性は $A$ の単根性から従う。
+第二の判別式に $u^j$ を掛けると
+\[
+ \begin{array}{ll}
+ k=1:&u-(cu+s_0+y)(d+u),\\
+ k=2:&u^3-(cu+s_0+y)^3-u^3(d+u)^2.
+ \end{array}
+\]
+第一式は辺 $y=0$ で一般の二次式、$u=0$ で一次式、他の辺は primitive な
+二項式であり、トーラス内部では元の $H_1=0$ の滑らかさを使う。
+第二式は $u=0$ の面多項式が $-(s_0+y)^3$ なので重根を持つ。
+\end{proof}
+
+後者の退化は除いてよい係数上の偶然ではない。
+$k=2$ の判別曲線は $H_2=0$ の種数一の射影楕円曲線から、
+無限遠の一点、$u=0$ の三点、$y=0$ の五点を除いたものである。
+これに対して同じ Newton 三角形の一般非退化曲線の種数は Pick の定理で
+$4$（正規化面積 $15$、境界格子点 $9$）となる。
+従って非退化な係数への単純な変形は判別曲線の位相型を保たない。
+$k=1$ の場合は両方とも通常の非退化 conic bundle のミラー計算法の対象であるが、
+$k=2$ の二番目にそれをそのまま適用することはできない。
+ 
+\begin{corollary}[一中心の既知の HMS と明示中心]\label{cor:one-open-hms}
+$U_x$ については全 wrapped HMS が既知定理から従い、
+\[
+ \operatorname{Perf}\mathcal W(U_x)\simeq
+ \operatorname{Perf}\left[
+  \operatorname{Spec}\C[z_0,z_1,z_2,(z_0z_1z_2-1)^{-1}]/\mu_a\right],
+\]
+作用の重みは $(-1,1,0)$ である。
+また $k=1$ の $U_u$ については少なくとも中心が決まり、
+\[
+ \begin{split}
+ SH^0(U_x)&\simeq\C[L,M,W,Z,(WZ-1)^{-1}]/(LM-Z^a),\\
+ SH^0(U_u)&\simeq\C[L,M,W,Z,(WZ-1)^{-1}]/(LM-WZ^2)\qquad(k=1).
+ \end{split}
+\]
+ここで完全構造は標準のアファイン Liouville 型である。
+\end{corollary}
+\begin{proof}
+第一式は\cite[定理\xr{ak-logcy}{th:ak-simplex}]{AKclass}の証明の有限被覆とその HMS
+（\cite[Corollary 1.7]{cpu}、\cite[Corollary 5.31]{pom}）を適用する。
+不変環の生成元は $L=z_1^a,M=z_0^a,W=z_2,Z=z_0z_1$。
+第二の中心は\cite[定理\xr{ak-logcy}{th:ak-polygon}]{AKclass}を台形に適用する。
+指数を $(b,c,h)$ と書けば双対半群は
+$h,2b+h,b+c+h,c+h\ge0$ で定義される。
+$b\ge0$ なら $(1,0,0),(0,1,0),(0,-1,1)$ で生成される範囲にある。
+$b<0$ なら $(-1,-1,2)$ を $-b$ 回引くと $b=0$ の範囲に入る。
+従ってこの四元を順に $L,W,Z,M$ とすれば
+唯一の関係は $LM=WZ^2$、高さの指標は $w=WZ$ である。
+\end{proof}
+
+ここで $U_x$ の判定は simplex の有限被覆 HMS によるもので、
+二中心の全圏を同定する結果ではない。
+Fang--Sun--Zhou \cite[Theorem 1.2]{fsz} はトーリック Fano orbifold の
+標準束型に対して RSTZ skeleton の Weinstein 近傍の microlocal 圏を
+計算するが、一般の conic bundle 本体の通常の wrapped 圏との同一視は
+同論文の主張ではない。従ってそれを用いて後者や $k=2$ の退化例
+の全 HMS を主張しない。
+
+\begin{proposition}[二開集合による貼り合わせの障害]\label{prop:one-corner-missing}
+$U_x\cap U_u=(\C^*)^3$ であり、
+\[
+ Z=X_a\setminus(U_x\cup U_u)=E_x\cap E_u\simeq\coprod_{i=1}^j\mathbb A^1.
+\]
+$X^\circ=X_a\setminus Z$ とすると
+\[
+ 0\to\mathbb Z^j\to H_3(X^\circ;\mathbb Z)
+  \to H_3(X_a;\mathbb Z)\to0,
+ \qquad H_i(X^\circ)\simeq H_i(X_a)\quad(i=0,1,2).
+\]
+特に三次 Betti 数が $j$ 増える。また $X^\circ$ はアフィンでない。
+\end{proposition}
+\begin{proof}
+両座標が非零なら $v,b$ を消去できる。交叉では $x=u=0$,
+$y=-s_0$、$H_k(c+v,d)=0$ となり、$b$ は自由である。
+$H_k$ の $v$ 微分が非零なので定義式を $v,y$ について解けて、
+$(x,u,b)$ は局所座標。特に $Z$ は複素余次元二の滑らかな閉部分多様体。
+Thom 同型 $H_i(X_a,X^\circ;\mathbb Z)=H_{i-4}(Z;\mathbb Z)$ と
+\cite[定理\xr{ak-pencil}{th:one-infinite}]{AKpencil}の $H_4(X_a)=0$ を使えば完全列を得る。
+$X_a$ は滑らかなアフィン多様体であり、正規性と Hartogs の延長から
+$\Gamma(X^\circ,\mathcal O)=\Gamma(X_a,\mathcal O)$。
+もし $X^\circ$ がアフィンならそのアフィン化への写像（$X_a$ への包含）が
+同型となり矛盾する。
+\end{proof}
+
+\begin{remark}[次の wrapped HMS の課題]
+二中心の交点数がそれぞれ零の部門を $U_x,U_u$ の wrapped 理論と
+比較するには、両側の共終 Hamiltonian と、余分な因子の近傍からの
+no-escape を照合する必要がある。零交点であることだけでは
+この比較は従わない。さらに $Z$ は余次元二で、その法スライスは
+$\C^2$ と $\C^2\setminus\{0\}$ の差である。
+単なる Zariski 開被覆を Liouville sector の被覆とみなすこともできない。
+全圏の HMS にはこの交叉層近傍の追加対象と貼り合わせの計算が必要である。
+\end{remark}
+
+\begin{proposition}[反対射線の零例外交点の対数曲線]\label{prop:one-opposite-curve}
+一般の点 $o\in(\C^*)^3\subset X_a$ を通り、二境界点で
+$+e_x,-e_x$ にそれぞれ単純に接触し、他の境界には会わない
+既約有理曲線の標識付き写像は一意である。$+e_u,-e_u$ についても同様。
+いずれも例外因子に会わない。
+\end{proposition}
+\begin{proof}
+射影対への写像の全交点数を補題\ref{lem:one-exception-snc}に代入すれば
+二例外因子への交点数は零。既約曲線は $o$ を通るので例外因子に包含されず、
+従って例外因子には会わない。トーリック模型への射影の後、定義域の二境界点と
+$o$ の逆像を $0,\infty,1$ に固定する。
+第一の場合は $x=x(o)t,\ y=y(o),\ u=u(o)$、第二の場合は
+$u=u(o)t,\ y=y(o),\ x=x(o)$ 以外に可能性はない。
+一般の $o$ ならこの二曲線はブローアップ中心を避けるから、唯一の持ち上げを持つ。
+\end{proof}
+これは通常の標識付きの既約対数曲線の一意性である。
+compactified な punctured invariant の計算や Floer 積の定数項への
+同定ではない。従って $P(0)=Q(0)=1$ の証明の代わりにはならない。

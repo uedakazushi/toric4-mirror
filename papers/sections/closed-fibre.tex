@@ -1,0 +1,73 @@
+% !TeX root = ../toric4-spheres.tex
+\section{閉ファイバーとの比較}\label{sec:comparison}
+ここからは解消の側を扱う。$F=\pi^{-1}(0)_{\mathrm{red}}$ とし、
+$\D_F=D^b_F(\operatorname{coh}Y)$ はコホモロジー層の台が $F$ に含まれる対象の圏とする。
+$E=V(12),\ E'=V(46)$ と書く。
+$12,46$ は境界に含まれない極小錐であり、各 star をその錐で割ると
+三射線の滑らかな完備扇を得る。従って $F=E\cup E'$ は二つの $\Pp^2$ の和である。
+交点 $o=V(1246)$ のチャートで二平面は相補的座標平面である。
+$D_i$ をトーリック素因子、$L_{p,q}=\Oo_Y(-pD_3-qD_6)$ とすると
+\begin{gather}
+ N_{E/Y}\cong N_{E'/Y}\cong \Oo(-2)\oplus\Oo(-1),\qquad
+ L_{p,q}|_E=\Oo(-q),\quad L_{p,q}|_{E'}=\Oo(q-p).
+ \label{eq:restrict}
+\end{gather}
+実際、$D_i$ の制限次数は順に $(-2,-1,0,1,1,1)$ と $(1,1,1,-2,0,-1)$ となる。
+これは各平面で交わる三つの境界直線の次数を一とし、
+四つの主因子関係 $\sum_i\langle m,v_i\rangle D_i=0$ を解けば得られる。
+以下、平面上の層は $Y$ への押し出しで表す。
+
+\begin{proposition}\label{prop:K}
+$P_k=\Oo_E(k-2),\ Q_l=\Oo_{E'}(l-2)$ とおく。
+次の対応は交叉形式と Euler 形式を保つ整数格子の同型である。
+\[
+\begin{array}{c|ccccc}
+H&\alpha&\beta&d&e&c\\\hline
+K_0(\D_F)&[P_0]&[Q_0]&[P_1]-[P_0]&[Q_1]-[Q_0]&[\Oo_o]
+\end{array}
+\]
+$T_A,T_B$ はそれぞれ $L_{-1,-1},L_{-1,0}$ によるテンソル作用になる。
+従って系\ref{cor:quadratic}の二つの軌道は $[P_k],[Q_l]$ になる。
+\end{proposition}
+\begin{proof}
+$F$ のイデアルの冪でフィルターを取り、さらに一方の平面のイデアルで
+分けると、両平面上の層の類が $K_0(\D_F)$ を生成する。
+$\Pp^2$ の $K_0$ と二直線の Koszul 分解より
+\[
+ [P_{k+2}]-2[P_{k+1}]+[P_k]=[\Oo_o]=
+ [Q_{l+2}]-2[Q_{l+1}]+[Q_l].
+\]
+よって表の五類で十分である。独立性は、両平面の次数が $(a,b)$ の直線束を
+テンソルして Euler 標数を取れば分かる。式\eqref{eq:restrict}より任意の
+$(a,b)\in\Z^2$ が取れ、値は順に $\binom a2,\binom b2,a,b,1$ となる。
+
+同じ平面内での Euler 形式は、$m$ を次数差として
+\[
+ \chi(\Oo(m))-\chi(\Oo(m-1))-\chi(\Oo(m-2))+\chi(\Oo(m-3))=2
+\]
+である。これは法束の外冪を使う Koszul 計算である。
+異なる平面間では局所の正則列が相手の平面上でも正則列なので、
+$\Ext^2$ だけが一次元となる。これで形式の一致が分かる。
+テンソル作用は制限次数と上の二次差分から得られる。
+\end{proof}
+
+\begin{proposition}\label{prop:four}
+どの $P_k,Q_l$ も $4$-spherical である。
+異なる平面の二対象の twist は組紐関係を満たす。
+同じ平面の隣接二対象に対しては
+\[
+ \dim\Ext^j(P_k,P_{k+1})=
+ \begin{cases}3&j=0,\\1&j=1,\\0&\text{その他}\end{cases}
+\]
+となる。$Q_l,Q_{l+1}$ も同様で、この二つの twist は自由群を生成する。
+\end{proposition}
+\begin{proof}
+局所から大域へのスペクトル系列は
+$H^p(\Pp^2,\Oo(m)\otimes\bigwedge^q N)\Rightarrow\Ext^{p+q}$ である。
+$m=0$ では $(p,q)=(0,0),(2,2)$ に一次元ずつ、
+$m=1$ では $(0,0),(0,1)$ にそれぞれ三次元、一次元だけが残る。
+いずれも微分は零である。$K_Y=\Oo_Y$ で台が固有なので Serre 双対が使える。
+異なる平面間は命題\ref{prop:K}の計算を使う。
+球面捻りの主張は \cite{ST} および \cite[定理2.7]{Volkov} の
+長さ一、球面次元四の場合である。隣接二対象はシフトを除いても異なる。
+\end{proof}

@@ -1,0 +1,159 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\input{common/preamble}
+\title{三次元 $A_2$ 型 Milnor ファイバーの開部分の\\wrapped 圏：局所チャートと充填核}
+\author{}
+\date{2026年12月23日\quad v0.30\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+三次元 $A_2$ 型 Milnor ファイバー $M=\{xb=1-r^3-z^2\}$ から既約因子 $(z-d)(r-c)=A(x)$ を
+除いた log Calabi--Yau 多様体 $X_a$ の wrapped 深谷圏を、開集合への分解と
+中間の充填から調べる。
+$X_a$ には正実切断があり、その自己射環は中心 $SH^0(X_a)$ に一致する。
+中心の零巻き数部分は四生成元二関係の完全交叉である。
+$X_a$ に残る二つの三球面の Euler 形式が零でないことから、可換アフィン型のミラーと、
+曲線だけを例外集合とする小解消型のミラーは存在しない。
+三つの円錐曲線束チャートのうち二つは既知の HMS で記述され、三つめは
+二つの余芯による局所化に帰着する。二重交叉 $V$ から $M$ への二段階の局所化を作り、
+消える余芯の電荷と、法円への制限での像を決める。
+全圏の同定は未完成であり、幾何的な比較の多くは独立の検証を要する。
+\end{abstract}
+\tableofcontents
+
+\section{問題と到達点}\label{sec:hms-a2-intro}
+$k=1,2$ とし、$M=M_{3,k}=\{xb=H_k(r,z)\}$ と、\cite[定理\xr{ak-pencil}{th:one-infinite}]{AKpencil} の族
+\[
+ X_a=M\setminus\{(z-d)(r-c)=A(x)\},\qquad u=z-d,\quad v=r-c,\quad \deg A=a
+\]
+を考える。目標は $\operatorname{Perf}\mathcal W(X_a)$ の具体的な記述である。
+本稿はそのための局所的な計算と障害をまとめたもので、最終的な同値は含まない。
+
+\paragraph{全空間について分かること}
+正実切断 $L$（定理\ref{th:one-homological-section}）は中心の完全圏を全圏に埋め込む。
+中心は有限表示を持つ（定理\ref{th:one-zero-ring}、命題\ref{prop:one-full-ring}）。
+$A_2$ で $A(0)$ を大きく取ると、二つの三球面（定理\ref{th:one-a2-compact}）は $L$ と交わらないので、$L$ は全圏を生成しない。
+ミラーがスキームなら固有な曲面を含む（系\ref{cor:one-a2-no-small}）。
+
+$A(x)=S+\kappa x^a$ では、別稿 \cite{AKcc} が $X_a$ と定数の場合 $X_{\lim}$ の差を完全に記述する。
+$X_a$ の $a$ 個の余芯は正実切断の間の錐であり、欠けている生成元は全て $X_{\lim}$ から来る。
+従って本稿の計算のうち全空間に効くのは、$X_{\lim}$ の余芯に関わる部分である。
+
+\paragraph{開集合についての到達点}
+$x\ne0$、$u\ne0$ のチャートの圏は既知の結果から分かる（系\ref{cor:one-open-hms}）。
+$v\ne0$ のチャートは二余芯による局所化で、その二余芯は、幾何的な比較を認めれば
+特異軸の構造層である（定理\ref{th:one-v-marked-quotient}）。
+二重交叉 $V=\{uv\ne0\}$ は二つの三球面を含み、単純なトーラスにはならない。
+第\ref{subsec:one-a2-intermediate}節以下では $V\to J\to M$ という局所化の列を作る。
+$J\to M$ の四余芯は定理\ref{th:one-filling-real}、$V\to J$ で消える部分の電荷は
+定理\ref{th:one-normal-kzero}、$a+5$ 個の余芯由来の対象は定理\ref{th:one-phase-marked-images}、
+六切断の延長は定理\ref{th:one-six-neutral-lifts}で扱う。
+
+\paragraph{証明の状態}
+次の表の「比較」は、相対的な完全構造、標識（切断・巻き数）、有限型性の比較を指す。
+\begin{center}\small
+\begin{tabular}{p{0.42\linewidth}p{0.5\linewidth}}
+\toprule
+比較に依存しない結果 & 比較に依存する結果\\
+\midrule
+中心の随伴次数と有限表示、二つの三球面の圏、ミラーの排除 &
+正実切断が homological section であること（相対正規化）\\
+特異軸の Koszul 分解と商、McKay 箙の頂点除去 &
+第三チャートの二余芯の指定、$J\to M$ の四余芯の指定\\
+全交叉の整数ホモロジーと Čech 複体の正確性 &
+三重交叉からトーラスへの制限の同定\\
+中間圏の次数付き環の Hochschild 計算 &
+$V\to J$ の充填核の法円への制限と、その上の全ての標識\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{方法と先行研究}
+三次元 $A_2$ の全 wrapped HMS については
+第\ref{subsec:one-a2-intermediate}節以下で、三チャートを一度に
+貼り合わせず中間の充填 $V\to J\to M$ を経由する。
+第\ref{subsec:one-a2-fill-chain}節の McKay 箙の導来商は
+Ginzburg と Keller の構成を具体化し、四余芯の幾何的認識とは
+区別する。第\ref{subsec:one-a2-normal}節では
+除去因子の有限核を法円の小さい完全積領域として埋め込み、
+Sylvan \cite[Theorem 1.8]{sylvanv} の加群圏での局所化を
+充填核自身へ制限する（定理\ref{th:one-normal-quotients}）。
+ここでは Biran--Khanevsky \cite{biran-khanevsky} の
+Floer--Gysin 列ではなく、法束が自明な完全模型と
+GPS の K\"unneth を使う。Lazarev \cite[Theorem 1.4]{lazarev-k0}
+の全射に対し二周期のコンパクトな試験対象を構成して
+逆を得る（定理\ref{th:one-normal-kzero}）。
+第\ref{subsec:one-a2-tests}節では GPS の滑らかさ
+（\cite[Corollary 1.19]{gps}）と
+Floer のコンパクト双対性を用い、
+加群圏での右随伴が部分領域のコンパクト brane を
+実際に周囲の同じ brane に送ることを示す
+（命題\ref{prop:one-normal-adjoint}）。
+標的の同変 $K_0$ と次数二 Laurent 成分の $K_0$ を計算し、
+Thomason \cite{thomason-dense} の判定を使うと
+相対電荷の同型と追加余芯像の非分裂三角生成を得る
+（定理\ref{th:one-normal-triangulated}）。
+有限次元点加群族の持ち上げと射影性の試験条件も与える。
+さらに Pomerleano \cite[Lemma 5.25, Corollary 5.31]{pom} の
+被覆正実切断の標識を選び、巡回する五 matching sphere との
+単交点から五指標単純を個別に指定する。
+法円の積と右随伴で固定軸上の全点族を実
+$S^2\times S^1$ により実現し、その全 dg 射と
+生成部分圏を記述する（定理\ref{th:one-normal-geometric-points}）。
+固定軸外の点を加えた反例は軸上試験だけで余芯像を
+決められないことを示す。
+右随伴・整数群の論証自体は原稿の先行する
+標識付き HMS の仮定に依存しない。
+その後の三節では、逆数型の模型で実固定成分そのものを指数三の余芯と認識し
+（定理\ref{th:one-real-outer-cocores}、\ref{th:one-real-normal-images}）、
+位相族の一様な比較で同じ充填核の対象にまとめる。
+
+\input{sections/ak-a2-section}
+\input{sections/ak-a2-center}
+\input{sections/ak-a2-third-chart}
+\input{sections/ak-a2-cocore-charge}
+\input{sections/ak-a2-axis}
+\input{sections/ak-a2-transport}
+\input{sections/ak-a2-overlap}
+\input{sections/ak-a2-restriction}
+\input{sections/ak-a2-intermediate}
+\input{sections/ak-a2-filling}
+\input{sections/ak-a2-normal}
+\input{sections/ak-a2-tests}
+\input{sections/ak-a2-real-normal}
+\input{sections/ak-a2-phase-marked}
+\input{sections/ak-a2-six-lifts}
+
+\begin{thebibliography}{99}
+\bibitem{CyclicFilling} \emph{$A$ 型 Milnor ファイバーの部分充填と相対 wrapped 深谷圏の懸垂}、\href{https://github.com/uedakazushi/toric4-mirror/blob/main/papers/cyclic-filling.tex}{関連論文、研究草稿}。
+\bibitem{AKclass} \emph{$A_k$ 型 Milnor ファイバーの log Calabi--Yau 開部分}、\href{https://github.com/uedakazushi/toric4-mirror/blob/main/papers/ak-logcy.tex}{関連論文、研究草稿}。
+\bibitem{AKpencil} \emph{Milnor ファイバーの既約因子の鉛筆：境界節点の平滑化とモノドロミー}、\href{https://github.com/uedakazushi/toric4-mirror/blob/main/papers/ak-pencil.tex}{関連論文、研究草稿}。
+\bibitem{AKcc} \emph{三次元 log Calabi--Yau 多様体の正実切断と $K_0$ で見えない余芯}、\href{https://github.com/uedakazushi/toric4-mirror/blob/main/papers/ak-cocores.tex}{関連論文、研究草稿}。
+\bibitem{seidelpl} P. Seidel, \emph{Fukaya categories and Picard--Lefschetz theory}, Zurich Lectures in Advanced Mathematics, EMS, 2008, Part III, §16.
+\bibitem{sylvanv} Z. Sylvan, \emph{Orlov and Viterbo functors in partially wrapped Fukaya categories}, \href{https://arxiv.org/abs/1908.02317}{arXiv:1908.02317}, Theorem 1.8, §§2.4--2.6, Definition 3.2, Lemma 3.4.
+\bibitem{asv} M. Abouzaid, P. Seidel, \emph{An open string analogue of Viterbo functoriality}, Geom. Topol. 14 (2010), 627--718, \href{https://arxiv.org/abs/0712.3177}{arXiv:0712.3177}, §§4--5.
+\bibitem{ggv} S. Ganatra, Y. Gao, S. Venkatesh, \emph{Rabinowitz Fukaya categories and the categorical formal punctured neighborhood of infinity}, \href{https://arxiv.org/abs/2212.14863}{arXiv:2212.14863}, Introduction (compact Lagrangians and Poincar\'e duality).
+\bibitem{thomason-equiv} R. W. Thomason, \emph{Algebraic K-theory of group scheme actions}, in Algebraic Topology and Algebraic K-Theory, Ann. of Math. Stud. 113, Princeton, pp. 539--563, \href{https://doi.org/10.1515/9781400882113-021}{DOI}, localization and homotopy invariance.
+\bibitem{thomason-dense} R. W. Thomason, \emph{The classification of triangulated subcategories}, Compos. Math. 105 (1997), 1--27, Theorem 2.1, \href{https://doi.org/10.1023/A:1017932514274}{DOI}.
+\bibitem{lazarev-k0} O. Lazarev, \emph{Geometric and algebraic presentations of Weinstein domains}, \href{https://arxiv.org/abs/1910.01101}{arXiv:1910.01101}, Theorem 1.4, Proposition 2.13, Corollary 2.18 and §1.4 (arXiv version).
+\bibitem{karabas-lee} D. Karaba\c{s}, S. Lee, \emph{Wrapped Fukaya category of plumbings}, \href{https://arxiv.org/abs/2405.10783}{arXiv:2405.10783}, Corollaries 6.9, 6.11, 6.14.
+\bibitem{ginzburg} V. Ginzburg, \emph{Calabi--Yau algebras}, \href{https://arxiv.org/abs/math/0612139}{arXiv:math/0612139}, §6.
+\bibitem{keller-cy} B. Keller, \emph{Deformed Calabi--Yau completions}, \href{https://arxiv.org/abs/0908.3499}{arXiv:0908.3499}, Theorem 6.10 and §7.4.
+\bibitem{bcl-local} C. Braun, J. Chuang, A. Lazarev, \emph{Derived localisation of algebras and modules}, \href{https://arxiv.org/abs/1505.01146}{arXiv:1505.01146}, Theorem 5.3.
+\bibitem{seidel-thomas} P. Seidel, R. Thomas, \emph{Braid group actions on derived categories of coherent sheaves}, Duke Math. J. 108 (2001), 37--108, \href{https://arxiv.org/abs/math/0001043}{arXiv:math/0001043}, Lemma 4.21.
+\bibitem{biran-khanevsky} P. Biran, M. Khanevsky, \emph{A Floer--Gysin exact sequence for Lagrangian submanifolds}, Comment. Math. Helv. 88 (2013), 899--952, \href{https://arxiv.org/abs/1101.0946}{arXiv:1101.0946}.
+\bibitem{lu-simple} Y. Lekili, K. Ueda, \emph{Homological mirror symmetry for Milnor fibers of simple singularities}, \href{https://arxiv.org/abs/2004.07374}{arXiv:2004.07374}.
+\bibitem{shepler-witherspoon} A. V. Shepler, S. Witherspoon, \emph{Finite groups acting linearly: Hochschild cohomology and the cup product}, \href{https://arxiv.org/abs/0911.0920}{arXiv:0911.0920}.
+\bibitem{gana} S. Ganatra, \emph{Symplectic cohomology and duality for the wrapped Fukaya category}, \href{https://arxiv.org/abs/1304.7312}{arXiv:1304.7312}, Theorem 1.1.
+\bibitem{abocot} M. Abouzaid, \emph{A cotangent fibre generates the Fukaya category}, \href{https://arxiv.org/abs/1003.4449}{arXiv:1003.4449}.
+\bibitem{wlodarczyk} J. W\l odarczyk, \emph{Simple Hironaka resolution in characteristic zero}, Theorems 1.0.1--1.0.3, \href{https://www.math.purdue.edu/~wlodarcz/Hiron-Complexity/complexity.pdf}{著者公開版}.\par
+\bibitem{toric} D. Cox, J. Little, H. Schenck, \emph{Toric Varieties}, Graduate Studies in Mathematics 124, AMS, 2011.
+\bibitem{pom} D. Pomerleano, \emph{Intrinsic mirror symmetry and categorical crepant resolutions}, \href{https://arxiv.org/abs/2103.01200}{arXiv:2103.01200}, Theorems 1.2, 2.1, 2.3, Definitions 4.3--4.4, Lemmas 4.5, 4.17, Remark 4.23, Propositions 1.7, 5.18, 5.23, Lemma 5.25, Cor. 5.19, §5.2.1, Lemmas 5.27--5.28, Proposition 5.30, Corollary 5.31, Example 5.1.
+\bibitem{cpuconf} K. Chan, D. Pomerleano, K. Ueda, \emph{Lagrangian torus fibrations and homological mirror symmetry for the conifold}, Comm. Math. Phys. 341 (2016), 135--178, \href{https://arxiv.org/abs/1305.0968}{arXiv:1305.0968}, Theorem 1.2, §§5--6 and Appendix A.
+\bibitem{cpu} K. Chan, D. Pomerleano, K. Ueda, \emph{Lagrangian sections on mirrors of toric Calabi--Yau 3-folds}, \href{https://arxiv.org/abs/1602.07075}{arXiv:1602.07075}, Cor. 1.7 (arXiv v2).
+\bibitem{as} M. Abouzaid, Z. Sylvan, \emph{Homological mirror symmetry for local SYZ singularities}, \href{https://arxiv.org/abs/2107.05068}{arXiv:2107.05068}, Theorem 1.2, Proposition 3.1, Lemma 3.11.\par
+\bibitem{fsz} B. Fang, Y. Sun, P. Zhou, \emph{Homological mirror symmetry for conic bundle}, \href{https://arxiv.org/abs/2605.16040}{arXiv:2605.16040}, Thm. 1.2 and Rem. 1.4.
+\bibitem{lppants} Y. Lekili, A. Polishchuk, \emph{Homological mirror symmetry for higher-dimensional pairs of pants}, Compos. Math. 156 (2020), \href{https://arxiv.org/abs/1811.04264}{arXiv:1811.04264}, Theorems 3.2.5, 3.3.1, 4.3.1, 5.2.1, 5.3.3.
+\bibitem{gps} S. Ganatra, J. Pardon, V. Shende, \emph{Sectorial descent for wrapped Fukaya categories}, \href{https://arxiv.org/abs/1809.03427}{arXiv:1809.03427}, K\"unneth theorem and §11.1, Proposition 11.2.
+\end{thebibliography}
+\end{document}

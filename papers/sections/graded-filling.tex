@@ -1,4 +1,4 @@
-% !TeX root = ../toric4-mirror.tex
+% !TeX root = ../toric4-filling.tex
 \section{多項式模型の次数付き行列因子化と二つの球面}\label{sec:graded-filling}
 
 ここからは式\eqref{eq:full-polynomial}を多項式環上で定義し直す。
@@ -215,7 +215,7 @@ $\mathcal N=\Oo(-2D_3-2D_5)$ とおき、
  \mathcal K\big((d,f);(Q_3bc+Q_1Q_3a^2e^3,\ Q_2b)\big).
 \end{align*}
 両者のポテンシャルは式\eqref{eq:full-polynomial}である。
-原点では通常の Koszul 分解となり、式\eqref{eq:restrict}よりそれぞれ
+原点では通常の Koszul 分解となり、\cite[式 (\xr{toric4-mirror}{eq:restrict})]{HMS}よりそれぞれ
 $P_0=\Oo_E(-2),Q_0=\Oo_{E'}(-2)$ を与える。
 後者の添字付き $Q_0$ はパラメーターとは無関係である。
 
@@ -243,7 +243,7 @@ $Y^\circ$ の五つのトーリックチャートを $w\ne1$ に制限した有�
 $D$ の収縮部分が与える射の微分と Čech 微分の和を $d_0$ とすると
 補助次数は $+1$、残りの摂動 $\Delta$ は $-1$ で、両方とも全次数は $+1$ である。
 
-$d_0$ のコホモロジーは命題\ref{prop:K}、\ref{prop:four} の Ext で、
+$d_0$ のコホモロジーは\cite[命題\xr{toric4-spheres}{prop:K}]{SPH}、\cite[命題\xr{toric4-spheres}{prop:four}]{SPH} の Ext で、
 全次数と補助次数が一致する。実際、$c=e=1$ の交点で相互の射は
 始域の最上外積から終域の底への写像で、全次数は
 $-(3+7)+12=2$ と $-(-7-7)-12=2$。
@@ -340,7 +340,7 @@ $H^0=\C\vec A_2$ 加群の組成列によりこの二つの単純加群から生
 \end{proof}
 
 \begin{remark}[局所比較と大域比較]\label{rem:fill-local}
-第3節の $A=B=-\epsilon$、$\epsilon$ が $1/3$ に十分近い場合を取る。
+\cite[第\xr{toric4-spheres}{sec:middle}節]{SPH}の $A=B=-\epsilon$、$\epsilon$ が $1/3$ に十分近い場合を取る。
 三重根の点には $rps\ne0$ なので、三因子から離れた小球の中に
 二つの実消滅球面を同時に取れる。標準形式でこの二対象だけの Floer 演算を考え、
 より小さい球の外では Hamiltonian 項を零、複素構造を標準とすれば、
@@ -438,9 +438,9 @@ $B$ が直積で加わるだけである。
 \begin{corollary}\label{cor:fill-punctured}
 $\alpha,\beta$ を非零定数に固定し、$\beta q=t$ と置く。定理\ref{thm:fill-polynomial-line}の左辺で
 全自己射の直和が $\C[q]$ 上有限生成である部分は、
-別稿\cite[定理1.1]{CyclicFilling}の三つの matching sphere の相対圏の
+別稿\cite[定理\xr{cyclic-filling}{thm:ring-main}]{CyclicFilling}の三つの matching sphere の相対圏の
 分裂閉包付き導来圏と同値である。さらに $q=0$ の左辺の全圏は、
-同別稿の定理1.2により、二極を戻して $r=0$ を除いた標準模型の
+\cite[定理\xr{cyclic-filling}{thm:ring-open}]{CyclicFilling} により、二極を戻して $r=0$ を除いた標準模型の
 wrapped 深谷圏の分裂閉包付き導来圏と同値である。
 \end{corollary}
 \begin{proof}

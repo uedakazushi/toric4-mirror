@@ -1,0 +1,163 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\input{common/preamble}
+\title{四次元 $A_2$ 型平滑化への相対充填と\\Landau--Ginzburg 模型}
+\author{}
+\date{2026年12月23日\quad v0.20\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+四次元 $A_2$ 型平滑化 $M$ から三つの因子を除くと、六射線の小解消のミラー $W$ が得られる。
+三因子を戻したとき、ミラーに加わるポテンシャルを調べる。
+三因子のうち二つだけが体積形式の極である。
+極でない因子の充填は affine modification として実現し、中間整数ホモロジーを変えない。
+第二の優越領域のトーラスについて Maslov 二の円板を分類し、混合項を一つ見つける。
+相対 wrapped 圏の平坦な模型を仮定すると、曲率は形式的な座標変換を除いて三項の多項式に決まる。
+この多項式を独立に代数化すると、非零係数での次数付き行列因子化圏は、
+$A_2$ 箙の $4$-Calabi--Yau completion の perfect 圏、すなわち標準 Milnor ファイバーの
+wrapped 圏と同値になる。原点の係数では、三つの球面に対応する対象の延長の違いから、
+二つの座標モノドロミーの差分を別々に復元する。
+切断の端での境界接触を含む相対 wrapped 圏の構成は未完成である。
+\end{abstract}
+\tableofcontents
+
+\section{問題と結果}\label{sec:fil-intro}
+$M=\{UV=tw_A-h(r)\}$、$h(r)=A+r-r^2-Br^3$ とし、三因子
+\[
+ r=0,\qquad rt-r-A=0,\qquad w_A-r=0
+\]
+を除いた空間が $W$ である \cite[命題\xr{toric4-mirror}{prop:open}]{HMS}。
+$W$ の wrapped 圏はトーリック小解消 $Y$ の主開集合で記述されるのに対し、$M$ の wrapped 圏は
+$A_2$ 箙で記述される。因子を一つ戻すたびに、どの対象が消え、どの演算が加わるのか。
+記号 $Y,w,W$、五切断と五直線束は \cite{HMS} に従う。
+
+\paragraph{相対変形と曲率}
+第\ref{sec:relative-filling}節では\cite[命題\xr{toric4-mirror}{prop:open}]{HMS}の三除去因子の極の次数を計算し、
+第二射線の優越領域で極のない因子と極因子の一方に一度ずつ交わる円板を一枚に定める。
+次数零の結合代数変形は、古典的変形の消滅と稠密な点加群の持ち上げにより形式的に消える。
+定理\ref{thm:fill-normal}は曲率に残る自由度を一つの初項で分類する。
+系\ref{cor:fill-mixed}では二つの中心関数の一次変位を引き算してこの初項を決定する。
+結論は式\eqref{eq:full-polynomial}で、相対模型の存在と点加群・曲率の比較、底次数保存を仮定する。
+
+第\ref{sec:graded-filling}節は独立にこの多項式の B 側を決定する。
+同変 Kn\"orrer 周期性 \cite[定理4.2]{HiranoLG} の平坦性条件を非零係数で確かめ、
+\cite[定理3.5.2]{BFKwall} の二つの壁越えにより平面上の $x^3$ に帰着する。
+標準 Milnor fiber の wrapped 圏の同定は Lekili--Ueda \cite[式(1.9)]{LUfiber}、
+コンパクト圏の生成は Abouzaid--Smith \cite[定理1.1、命題4.1]{ASplumb} による。
+ここでの計算は、六射線の上の充填曲率から同じ次数の completion を復元し、
+未充填の二平面の層を延長して自己射有限部分を生成するものである。
+さらに命題\ref{prop:fill-exclude}では、他の正規形の多項式模型を
+次数零の射または $K_0$ の階数で排除する。
+
+定理\ref{thm:fill-algebraize}では別の仮定として $U,V$ の二零点次数による台の制限を課し、
+点加群の全次数の持ち上げを使わずに、ラベル付きの積を多項式環上で決定する。
+この場合、曲率とともに除く超曲面を動かす式\eqref{eq:fill-final}が現れる。
+同変 tilting に関する \cite[定理4.7]{HiranoTilt} を五直線束に適用して
+非零ファイバーの射影因子化を同定する。
+
+幾何学的には、五切断と第二射線のトーラスに同時に適合する Stein ポテンシャルを構成し、
+標準複素構造での混合帯の五つの族と切断の端での境界接触を求める。
+定理\ref{thm:fill-compact-koszul}では \cite[第12--13節]{FukayaAdic} の
+コンパクト Lagrange の演算と、\cite[系8の証明]{AurouxLift} に従う持ち上げの符号比較を用い、
+相対 wrapped の仮定を置かずにトーラスの一対象の曲率付き代数を同定する。
+点族の大域 Koszul 分解は一頂点だけで書ける。
+定理\ref{thm:fill-cone}では、相対演算の存在を仮定し、
+その頂点の四つの指標の作用を用いてトーラスを捻り複体と同定する。
+また命題\ref{prop:fill-annihilator}では、二極を充填した段階で残る
+第二射線のトーラスの自己 Floer 群が、最後の因子の充填で消えることを
+一対象の多項式模型で示す。
+混合帯の境界接触に対する演算と貼り合わせを定めることが残る。
+
+
+\paragraph{極でない因子だけを戻す場合}
+定理\ref{thm:spectral-open}と命題\ref{prop:spectral-unit}では、
+極でない因子だけを戻す多項式模型で、開集合は形式的に自明でも単元の変形は
+一次で非自明であり、非零値では圏も変わることを示す。
+定理\ref{thm:spectral-core}は局所模型の二つの核を同時に実現する。
+
+\paragraph{最後の一因子と三つの球面}
+二つの極を先に戻した場合に残る最後の充填については、別稿\cite{CyclicFilling}で
+コンパクトな matching sphere の相対積を計算する。
+さらに\cite[第\xr{cyclic-filling}{sec:ring-reconstruction}節]{CyclicFilling}では、一因子について、穿孔側の全 wrapped 圏の周回次数を保ち
+球面の相対積を延長する形式変形を構成し、その曲率零の捻りの圏を
+同変行列因子化で記述する。\cite[第\xr{cyclic-filling}{sec:ring-relative-wrap}--\xr{cyclic-filling}{sec:ring-geometric-suspension}節]{CyclicFilling}では標準の一因子の対で、
+両側に共通な完全 brane の交点数付き wrapped 圏を多項式環上で計算し、
+外向き thimble による生成と相対 Serre 関手による懸垂公式を示す。
+三因子の同時計数からの移行および因子へ向かう余芯の直接の実現は残る。
+定理\ref{thm:fill-polynomial-line}では $Q_2$ だけを可逆にし、
+トーリック模型を平面上の $Q_1Q_3x^3$ に帰着する。系\ref{cor:fill-punctured}で別稿の
+三つの四球面との比較と穿孔側の全圏との比較を得る。
+定理\ref{thm:fill-window-images}では二つの重み窓を固定して三対象を追跡する。
+定理\ref{thm:fill-two-lifts}の二つの錐は $Q_2\ne0$ では第三対象の同じ像であり、
+$Q_2=0$ では全ての閉点で異なる。係数原点で得る二つの通常の複体は
+\cite[命題\xr{toric4-spheres}{prop:null}]{SPH}の核の圏に入り、その類の差は\cite[命題\xr{toric4-spheres}{prop:K}]{SPH}の $d+e$ である。
+命題\ref{prop:fill-third-lift}では、別稿の $5$-球面捻りの評価三角を
+トーリック座標の一つの乗法で実現する。こうして得る第三の錐により
+$d+e$ の二つの成分を個別に取り出せる。
+三因子を数える幾何的な相対 wrapped 圏の特殊化と別稿の圏との比較は未解決である。
+
+
+\paragraph{何が仮定で何が定理か}
+第\ref{sec:graded-filling}節の行列因子化の計算、第\ref{sec:spectral-open}節の多項式模型、
+第\ref{sec:relative-filling}節の円板の分類は、相対 wrapped 圏の存在を仮定しない。
+系\ref{cor:fill-mixed}以後の曲率の同定、定理\ref{thm:fill-algebraize}、
+定理\ref{thm:fill-cone}は、それぞれ明記した仮定の下での結論である。
+
+\input{sections/relative-filling}
+\input{sections/graded-filling}
+\input{sections/relative-algebra}
+\input{sections/compact-filling}
+\input{sections/spectral-open}
+
+\begin{thebibliography}{99}
+\bibitem{HMS} \emph{トーリック四次元小解消の wrapped ミラー対称性}、\href{https://github.com/uedakazushi/toric4-mirror/blob/main/papers/toric4-mirror.tex}{関連論文、研究草稿}。
+\bibitem{SPH} \emph{トーリック四次元小解消のミラーの二系列の消滅球面}、\href{https://github.com/uedakazushi/toric4-mirror/blob/main/papers/toric4-spheres.tex}{関連論文、研究草稿}。
+\bibitem{PTS} \emph{トーリック四次元小解消のミラーにおける点対象と完全トーラス}、\href{https://github.com/uedakazushi/toric4-mirror/blob/main/papers/toric4-points.tex}{関連論文、研究草稿}。
+\bibitem{CyclicFilling} \emph{$A$ 型 Milnor ファイバーの部分充填と相対 wrapped 深谷圏の懸垂}、\href{https://github.com/uedakazushi/toric4-mirror/blob/main/papers/cyclic-filling.tex}{関連論文、研究草稿}。
+\bibitem{HiranoTilt} Y.~Hirano,
+\emph{Equivariant tilting modules, Pfaffian varieties and noncommutative matrix factorizations},
+\href{https://arxiv.org/abs/2009.12785}{arXiv:2009.12785}.
+\bibitem{AurouxLift} D.~Auroux,
+\emph{Infinitely many monotone Lagrangian tori in $\mathbb R^6$},
+\href{https://arxiv.org/abs/1407.3725}{arXiv:1407.3725}.
+\bibitem{FukayaAdic} K.~Fukaya,
+\emph{Cyclic symmetry and adic convergence in Lagrangian Floer theory},
+\href{https://arxiv.org/abs/0907.4219}{arXiv:0907.4219}.
+\bibitem{AItilt} T.~Aihara, O.~Iyama,
+\emph{Silting mutation in triangulated categories},
+\href{https://arxiv.org/abs/1009.3370}{arXiv:1009.3370}.
+\bibitem{HiranoLG} Y.~Hirano,
+\emph{Derived Kn\"orrer periodicity and Orlov's theorem for gauged Landau--Ginzburg models},
+\href{https://arxiv.org/abs/1602.04769}{arXiv:1602.04769}.
+\bibitem{BFKwall} M.~Ballard, D.~Favero, L.~Katzarkov,
+\emph{Variation of geometric invariant theory quotients and derived categories},
+\href{https://arxiv.org/abs/1203.6643}{arXiv:1203.6643}.
+\bibitem{LUfiber} Y.~Lekili, K.~Ueda,
+\emph{Homological mirror symmetry for Milnor fibers of simple singularities},
+\href{https://arxiv.org/abs/2004.07374}{arXiv:2004.07374}.
+\bibitem{ASplumb} M.~Abouzaid, I.~Smith,
+\emph{Exact Lagrangians in plumbings},
+\href{https://arxiv.org/abs/1107.0129}{arXiv:1107.0129}.
+\bibitem{Wilkie} A.~J.~Wilkie,
+Model completeness results for expansions of the ordered field of real numbers by restricted Pfaffian functions and the exponential function,
+J. Amer. Math. Soc. 9 (1996), 1051--1094.
+\bibitem{AbouzaidSylvan} M.~Abouzaid, Z.~Sylvan,
+\emph{Homological Mirror Symmetry for local SYZ singularities},
+\href{https://arxiv.org/abs/2107.05068}{arXiv:2107.05068}, 定理1.4、第2節.
+\bibitem{LekiliSegalCircle} Y.~Lekili, E.~Segal,
+\emph{Equivariant Fukaya categories at singular values},
+\href{https://arxiv.org/abs/2304.10969}{arXiv:2304.10969}, 注意1.4、第1.3節.
+\bibitem{SheridanVersal} N.~Sheridan, \emph{Versality of the relative Fukaya category},
+Geom. Topol. 24 (2020), 747--884,
+\href{https://arxiv.org/abs/1709.07874}{arXiv:1709.07874}.
+\bibitem{BEScompact} M.~S.~Borman, M.~El Alami, N.~Sheridan,
+\emph{Maurer--Cartan elements in symplectic cohomology from compactifications},
+Adv. Math. 482 (2025), 110633,
+\href{https://arxiv.org/abs/2408.09221}{arXiv:2408.09221}.
+\bibitem{PSrelative} D.~Pomerleano, P.~Seidel,
+\emph{Symplectic cohomology relative to a smooth anticanonical divisor},
+\href{https://arxiv.org/abs/2408.09039}{arXiv:2408.09039}.
+\bibitem{PerutzSheridanRelative} T.~Perutz, N.~Sheridan, \emph{Constructing the relative Fukaya category},
+\href{https://arxiv.org/abs/2203.15482}{arXiv:2203.15482}.
+\end{thebibliography}
+\end{document}

@@ -1,7 +1,7 @@
-% !TeX root = ../toric4-mirror.tex
+% !TeX root = ../toric4-points.tex
 \section{コンパクト対象の Yoneda 判定と生成系の変異}\label{sec:yoneda-tests}
 
-定理\ref{thm:wrap-reduce}の五切断を指定する同値を使う場合には、
+\cite[定理\xr{toric4-mirror}{thm:wrap-reduce}]{HMS}の五切断を指定する同値を使う場合には、
 その後に $\Oo(-D_6)$ による共通捻りを施し、$K_s$ の像を $L_s$ とする。
 以下の二つの判定の代数幾何側の証明は同値の解析的検証とは独立である。
 実際の Lagrangian の同定に使う際には、同値を運ぶ係数の経路も固定する。
@@ -13,7 +13,7 @@ $\Gamma=\End(\bigoplus_{s\in I}L_s|_{Y^\circ})$ とし、
  b_1=(-1,-2),\ b_2=(0,-1),\ b_3=(1,0),\
  b_4=(-1,1),\ b_5=(1,1),\ b_6=(0,1).
 \]
-これは第2節の六射線の主因子関係から得られ、
+これは\cite[第\xr{toric4-mirror}{sec:six-rays}節]{HMS}の六射線の主因子関係から得られ、
 $s$ から $t$ への射は次数 $s-t$ の単項式の線形結合に $w-1$ の逆を加えたものである。
 
 \begin{proposition}\label{prop:two-vertex-yoneda}
@@ -35,7 +35,7 @@ $\Hom^*(L_s,D)$ の次元だけから一意に指定する。
 二頂点の場合、残る矢の作用の非消滅を別途仮定する必要はない。
 \end{proposition}
 \begin{proof}
-表は式\eqref{eq:restrict}と平面上の線束コホモロジーから従う。
+表は\cite[式 (\xr{toric4-mirror}{eq:restrict})]{HMS}と平面上の線束コホモロジーから従う。
 これらの層は全て $\End=\C$ を持つ。生成性から Yoneda 加群は対象を決める。
 一つの次数に集中した加群は通常の加群のシフトに同型であり、
 消える頂点の冪等元で生成される両側イデアルを殺してよい。
@@ -73,7 +73,7 @@ $x_3$ は $E$ 上で nowhere zero なので商の矢は零でない。
 \end{proof}
 
 特に $Q_2$ は前半の候補 $M_2$ と照合すべき球面対象である。
-格子の対応（命題\ref{prop:K}）だけではその同定はできない。
+格子の対応（\cite[命題\xr{toric4-spheres}{prop:K}]{SPH}）だけではその同定はできない。
 コンパクトな球面の $HF^0$ の自己射が一次元であることを用いれば、
 五切断との Floer 群の表さえ確定できれば、残った積を追加で計数せず同定が済む。
 共通捻りを外さない同値では表の対象をすべて $D_6$ で捻ることに注意する。
@@ -104,7 +104,7 @@ $D\in\operatorname{Perf}(Y^\circ)$ に対して、以下は同値である。
 \begin{proof}
 (1) ならば評価により (2) が成り立つ。
 逆に、判定 (2) の四射の cone は $D_3,D_5$ への線束の制限を押し出したものである。
-各因子内の二対象の次数は連続するため、命題\ref{prop:wrap-tilt}の生成性の証明と同様に、
+各因子内の二対象の次数は連続するため、\cite[命題\xr{toric4-mirror}{prop:wrap-tilt}]{HMS}の生成性の証明と同様に、
 各因子の perfect 圏を生成する（$w-1$ の局所化後も同じ）。
 各 cone から $D$ への導来 Hom が消えるので、随伴により各因子への $i^!D$ は零である。
 因子は Cartier なので導来制限も零であり、導来 Nakayama により $D$ の台は

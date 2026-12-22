@@ -1,6 +1,6 @@
-% !TeX root = ../toric4-mirror.tex
+% !TeX root = ../toric4-points.tex
 \section{局所系の捻り、点対象と完全トーラス}\label{sec:holonomy}
-以下では第\ref{sec:wrapped}--\ref{sec:wrap-cap}節の同値を用いる。
+以下では\cite[第\xr{toric4-mirror}{sec:wrapped}--\xr{toric4-mirror}{sec:wrap-cap}節]{HMS}の同値を用いる。
 個々の点対象の幾何的同定には、五切断との射の次元以外の情報も必要である。
 特に例外ファイバーの点は有限階数局所系を持つ埋め込み完全コンパクト brane では
 実現できないことを示す。
@@ -17,7 +17,7 @@ $\mathbb T_x$ を $\chi^{(0,1)}=w$ を保つ部分トーラスと同一視する
 
 \begin{lemma}\label{lem:local-action}
 branes の局所系に $\mathcal L_\xi$ をテンソルする自己同値は、
-定理\ref{thm:wrap-reduce}の底の格子次数を保つ同値を介して
+\cite[定理\xr{toric4-mirror}{thm:wrap-reduce}]{HMS}の底の格子次数を保つ同値を介して
 $Y^\circ$ の上記トーラス作用による自己同値に対応する
 （引き戻しと押し出しの規約を反転すれば作用も逆になる）。
 \end{lemma}
@@ -27,10 +27,10 @@ $Y^\circ$ の上記トーラス作用による自己同値に対応する
 これは微分、全ての積および継続と可換である。逆は $\xi^{-1}$ を使う。
 各 $K_i$ は可縮で、持ち上げ $\theta_i$ を使って局所系を自明化する。
 従って弦 $(m,l)$ 上の作用は $\xi(m)$ 倍である
-（補題\ref{lem:wrap-chord}の底の変位）。
+（\cite[補題\xr{toric4-mirror}{lem:wrap-chord}]{HMS}の底の変位）。
 垂直の共通元 $z$ は固定される。
-補題\ref{lem:wrap-rigid}による基底の規格化は底次数を変えないので、
-式\eqref{eq:wrap-mult}の $t_{ij,m}$ には同じ指標が掛かる。
+\cite[補題\xr{toric4-mirror}{lem:wrap-rigid}]{HMS}による基底の規格化は底次数を変えないので、
+\cite[式 (\xr{toric4-mirror}{eq:wrap-mult})]{HMS}の $t_{ij,m}$ には同じ指標が掛かる。
 これはトーリックな直線束の同変構造を用いた作用そのものである。
 両方の生成対象の射は次数零に集中するから、極小模型上で自己同値の
 高い成分は次数により零となる。よって生成対象上の一致は perfect 圏へ延びる。
@@ -177,7 +177,7 @@ Maurer--Cartan 変形、冪等完備化を使って点層を構成する。
 そのまま適用できるとは主張しない。一般原理の初出性の確認も残る。
 
 \subsection{正則完全トーラスの五切断との Floer 群}
-偏極の選び方について、以下では第\ref{sec:wrap-geometry}節で許した
+偏極の選び方について、以下では\cite[第\xr{toric4-mirror}{sec:wrap-geometry}節]{HMS}で許した
 有理係数の境界因子の範囲で運動量の原点を指定する。
 Newton 多面体の一つの頂点を取り、その項が他の五項の絶対値の和より大きい
 対数絶対値 $b_0$ を選ぶ。その頂点の法錐の内部で十分遠くへ行けばよい。
@@ -185,7 +185,7 @@ Newton 多面体の一つの頂点を取り、その項が他の五項の絶対�
 運動量の原点をこの開領域のトーラスの値に移せる。
 実際、原点の移動は豊富トーリック因子の線形化の変更により行い、
 内部の有理点を選べば全境界係数を正のままにできる。
-垂直方向は第\ref{sec:wrap-geometry}節と同じく $\mu=0$ が $u\ne0,\infty$ に来るように取る。
+垂直方向は\cite[第\xr{toric4-mirror}{sec:wrap-geometry}節]{HMS}と同じく $\mu=0$ が $u\ne0,\infty$ に来るように取る。
 吹き上げの修正は $\bar Z$ の近傍に支えるので、このトーラスの近傍には届かない。
 接触面の修正も内側から離しておく。この選択で同節の回避と丸めの議論はそのまま成立する。
 この偏極を固定し、$p=(p_B,\mu)$ として
@@ -211,7 +211,7 @@ $x_*H_1(F)=\Z^3$、その中間ホモロジー類は向きを除いて $c$ で�
 この近傍で $\lambda=p\,d\vartheta$ であり $F$ 上で消える。
 対数座標で $F$ の接空間は虚方向、各 $K_i$ は実方向である。
 $\Omega$ の位相は一定で、五切断と一つずつ横断的に交わる。
-五切断は補題\ref{lem:wrap-chord}で同じ実方向の grading を取っているので、
+五切断は\cite[補題\xr{toric4-mirror}{lem:wrap-chord}]{HMS}で同じ実方向の grading を取っているので、
 この五交点の相対次数は等しい。$F$ のシフトで零とする。
 $F$ の近傍で定数の、無限遠で傾きを増す Hamilton 関数を使えば、
 $F$ に着く弦はこの交点以外にない。時間一写像が $F$ 上で恒等であることによる。
@@ -219,14 +219,14 @@ $F$ に着く弦はこの交点以外にない。時間一写像が $F$ 上で�
 同じ交点を結ぶ解は定数帯のみとなる。従って極限でも一次元である。
 二つの局所系間の Morse 比較は上と同じである。
 トーラスの非自明な階数一局所系のコホモロジーは、四円周の Koszul 複体で零と分かる。
-ホモロジー類は補題\ref{lem:relative}の積トーラスである。
+ホモロジー類は\cite[補題\xr{toric4-spheres}{lem:relative}]{SPH}の積トーラスである。
 \end{proof}
 
 \subsection{二因子への交点数による点加群の台}
 以下は円周回転を $F$ 上の境界弧に導入せず、
-補題\ref{lem:wrap-chord}の一つの弦と二つのコンパクトな端を用いて計算する。
-$z_{\mathrm{rot}}=S_{-1}(1)$ を補題\ref{lem:wrap-shift}の規格化前の共通可逆元とする。
-同補題と定理\ref{thm:wrap-reduce}より、これは垂直添字 $l=1$ の対角弦の非零定数倍で、
+\cite[補題\xr{toric4-mirror}{lem:wrap-chord}]{HMS}の一つの弦と二つのコンパクトな端を用いて計算する。
+$z_{\mathrm{rot}}=S_{-1}(1)$ を\cite[補題\xr{toric4-mirror}{lem:wrap-shift}]{HMS}の規格化前の共通可逆元とする。
+同補題と\cite[定理\xr{toric4-mirror}{thm:wrap-reduce}]{HMS}より、これは垂直添字 $l=1$ の対角弦の非零定数倍で、
 同値はこれを $c_z(w-1)$ ($c_z\ne0$) に送る。
 $F$ を構成するときに選んだ優越項の指数を $a$、
 $H(m)=h_{ii}(m)$、$D_a(m)=H(m)-\langle a,m\rangle$ とする。
@@ -243,13 +243,13 @@ $S=s$ または $s^{-1}$ と一度固定する。
 定数はホロノミーの垂直変数 $S$ に依存しない。
 \end{lemma}
 \begin{proof}
-補題\ref{lem:wrap-chord}の Hamilton 関数を $F$ の近傍で $p$ の小さい二次式に取る。
+\cite[補題\xr{toric4-mirror}{lem:wrap-chord}]{HMS}の Hamilton 関数を $F$ の近傍で $p$ の小さい二次式に取る。
 $p=0$ 上でその場は零であり、$F$ 上の時間一写像は恒等である。
 傾きを十分大きくした有限段階に一つ目の入力 $(m,l)$ を取り、
 二つ目の入力と出力を $K_i\to F$ の唯一の定数弦とする。
 $H,2H$ で同じ交点が使える。二因子を保つ Hamilton 一次形式と適合複素構造を選ぶ。
 無限遠で $H\beta$ を用い、$\beta$ は境界に沿って零、端で重み $1,1,2$ の閉一次形式とする。
-$F$ の境界弧はコンパクトなので無限遠での最大値原理は第16節と同じである。
+$F$ の境界弧はコンパクトなので無限遠での最大値原理は\cite[第\xr{toric4-mirror}{sec:wrap-floer}節]{HMS}と同じである。
 
 ここで必要な通常の正則化は、因子を保ったまま行える。
 一般の内部の Hamilton 一次形式の摂動を、曲面の内部の小開集合と
@@ -265,7 +265,7 @@ $F$ の境界弧はコンパクトなので無限遠での最大値原理は第1
 正則なデータをコンパクト台で選んでも因子への接性と端の評価は保たれる。
 次数零の弦しかないので、正則な平行移動不変の非定数帯による零次元計数の破断はない。
 完全性により球と境界円板の泡もない。
-（端の帯の正則化と共終列の比較には第16節の有限段階の構成を用いる。）
+（端の帯の正則化と共終列の比較には\cite[第\xr{toric4-mirror}{sec:wrap-floer}節]{HMS}の有限段階の構成を用いる。）
 従ってこのデータでの積を通常の wrapped 積として使える。
 コンパクトな端の継続は、$p=0$ 上の Hamilton 関数の値を共通の零に規格化し、
 単調な共終列を選ぶと作用差零から定数帯のみとなる。
@@ -280,7 +280,7 @@ $u$ の巻き数を $k\in\Z$ と書く。
 同弧での $f$ の巻き数は $-\langle a,m\rangle$ である。
 二つの $K_i$ の境界弧では $u$ は正で、$f$ は指定した位相の持ち上げを持つ。
 一つ目の入力の $u$、$f$ の相対巻き数は $-l,H(m)$ である。
-従って補題\ref{lem:wrap-chord}、命題\ref{prop:wrap-support}と同じ零点次数の計算から
+従って\cite[補題\xr{toric4-mirror}{lem:wrap-chord}]{HMS}、\cite[命題\xr{toric4-mirror}{prop:wrap-support}]{HMS}と同じ零点次数の計算から
 \[
  \#E_u=k-l,\qquad \#E_v=H(m)-\langle a,m\rangle+l-k .
 \]
@@ -298,7 +298,7 @@ $m=0,l=1$ では $D_a(0)=0$ であり、$z_{\mathrm{rot}}$ の可逆性から係
 垂直の変数は $F$ 上でのみ定義され、$W$ 全体の局所系の指標とは異なる。
 
 \begin{theorem}[正則トーラスの点領域]\label{thm:regular-torus-points}
-定理\ref{thm:wrap-reduce}の同値の下で、任意の $\rho$ に対し
+\cite[定理\xr{toric4-mirror}{thm:wrap-reduce}]{HMS}の同値の下で、任意の $\rho$ に対し
 $F_\rho$ の像は点層である。局所系の四トーラスは $Y^\circ$ の稠密トーラスと一つの射線軌道との和
 （射線のアフィン開集合から $w=1$ を除いたもの）へ代数的同型を与える。
 この射線は $F$ の構成で選んだ優越項の指数 $a$ に対応する。
@@ -317,7 +317,7 @@ $t_m=\chi^{(-m,H(m))}$ の作用を $A_m(S)$ と書く。
 規格化で $l=0$ の基底に非零定数を掛けただけなので、
 補題\ref{lem:torus-vertical}より $A_m$ は次数 $D_a(m)$ 以下の多項式である。
 $S\ne S_0$ では $t_m$ は稠密トーラスの非零指標だから $A_m(S)\ne0$。
-$S_0$ での消滅位数 $r(m)$ を取ると式\eqref{eq:wrap-mult}より
+$S_0$ での消滅位数 $r(m)$ を取ると\cite[式 (\xr{toric4-mirror}{eq:wrap-mult})]{HMS}より
 \[
  r(m)+r(n)-r(m+n)=H(m)+H(n)-H(m+n).
 \]
@@ -330,7 +330,7 @@ $(H-r)(m)-\langle a,m\rangle\ge0$ が全ての $m\in\Z^3$ について成立す�
 \[
  A_m(S)=c_m\lambda(S)^{D_a(m)},\qquad c_m\in\C^*
 \]
-となる。式\eqref{eq:wrap-mult}を代入すれば $c_m c_n=c_{m+n}$ である。
+となる。\cite[式 (\xr{toric4-mirror}{eq:wrap-mult})]{HMS}を代入すれば $c_m c_n=c_{m+n}$ である。
 底ホロノミーを動かせば補題\ref{lem:local-action}よりこの指標に
 底のホロノミーの指標が掛かる。
 中心の任意の正則単項式 $\chi^{(-m,j)}$ ($j\ge H(m)$) は
@@ -361,15 +361,15 @@ $w=1+C S$ から $S$ を代数的に復元でき、三つの可逆指標から
 単なる名称の変更と区別する。底のトーリックな正形式を一つ固定し、
 その運動量を $\widehat p_B$ とする。
 各優越項領域内のトーラスの運動量を $p_a$ と選ぶ。
-有理点を選択できるので、第\ref{sec:wrap-geometry}節の底の境界係数を正に保てる。
+有理点を選択できるので、\cite[第\xr{toric4-mirror}{sec:wrap-geometry}節]{HMS}の底の境界係数を正に保てる。
 $\lambda$ の底部分を $(\widehat p_B-p_a)d\vartheta_B$ に取り直す。
 これは大域的閉一次形式 $-p_a d\vartheta_B$ を元の原始形式に足す変更であり、
 シンプレクティック形式は変えない。ただし完全構造は変わる。
 吹き上げ修正の台を六つの積トーラスから離し、垂直の正形式と吹き上げの大きさは共通に取る。
-第\ref{sec:wrap-geometry}節の回避比は角度と対数絶対値で決まり、
+\cite[第\xr{toric4-mirror}{sec:wrap-geometry}節]{HMS}の回避比は角度と対数絶対値で決まり、
 この変更には依存しない。ファセットの定数 $b_a$ は全て正なので
 丸めの証明は新しい原点でも成立する。各原点に応じて $\delta$ を小さく取ればよく、
-第\ref{sec:wrap-cap}節の正の端の球の変更も同様である。
+\cite[第\xr{toric4-mirror}{sec:wrap-cap}節]{HMS}の正の端の球の変更も同様である。
 五切断の位相、次数、$h_{ij}(m)$ は変わらない。
 
 \begin{proposition}[五切断を保つ完全構造の移送]\label{prop:shift-polarization}
@@ -380,8 +380,8 @@ $\lambda$ の底部分を $(\widehat p_B-p_a)d\vartheta_B$ に取り直す。
 二つの運動量原点の線形補間は底多面体の内部にある。
 対応する対数ポテンシャル $\Psi_t$ の全ての境界係数は一様に正で、
 固定した十分高い正則レベルで外向き接触型境界を取れる
-（系\ref{cor:wrap-family}の証明）。内部に必要なトーラス・補正の台を含めて取る。
-第\ref{sec:wrap-cap}節の共通外面の同定により、各丸めた模型をこの外面まで延長してから
+（\cite[系\xr{toric4-mirror}{cor:wrap-family}]{HMS}の証明）。内部に必要なトーラス・補正の台を含めて取る。
+\cite[第\xr{toric4-mirror}{sec:wrap-cap}節]{HMS}の共通外面の同定により、各丸めた模型をこの外面まで延長してから
 完備化しても同じである。外面に移るときは円周不変な Liouville 流を使う。
 底角度は切断上で固定したホモトピーによって同一視する。
 完全構造の差を捨てて単に $\widehat p_B-p_a$ に座標を変更するのではない。
@@ -391,7 +391,7 @@ $-(\partial_t\Psi_t)Z_{\lambda_t}/d\Psi_t(Z_{\lambda_t})$ を使って動かす�
 この場は円周不変で、$\lambda_t|_{K_i}=0$ から Liouville 場は各切断に接する。
 切り落としを円周不変に選べば、五切断を保つ外面の同一視を得る。
 完備化の襟を用いて同じ円筒端上で $\lambda_t=R\eta_t$ と書ける。
-系\ref{cor:wrap-family}と同じ Moser 方程式
+\cite[系\xr{toric4-mirror}{cor:wrap-family}]{HMS}と同じ Moser 方程式
 $\iota_{V_t}d\lambda_t=-\dot\lambda_t$ を解く。
 $\dot\lambda_t|_{K_i}=0$ なので $V_t$ は各切断に接する。
 端では $V_t=\alpha_t R\partial_R+Y_t$ と分解する。
@@ -416,7 +416,7 @@ $S_{-1}(1_i)$ を保つ。次数は体積形式の連続な持ち上げにより
 \end{proof}
 
 \begin{theorem}[余次元一までの点領域の被覆]\label{thm:point-charts}
-定理\ref{thm:wrap-reduce}の同値の構成の下で、
+\cite[定理\xr{toric4-mirror}{thm:wrap-reduce}]{HMS}の同値の構成の下で、
 一つの wrapped 深谷圏内に六つの完全埋め込み四トーラスを取れる。
 各トーラス上の階数一局所系の空間を点層のパラメーターにより貼り合わせると、
 $Y^\circ$ の稠密トーラスと六つの射線軌道の和

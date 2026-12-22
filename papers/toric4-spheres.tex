@@ -1,0 +1,159 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\input{common/preamble}
+\title{トーリック四次元小解消のミラーの二系列の消滅球面}
+\author{}
+\date{2026年12月23日\quad v0.20\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+二つの射影平面が一点で横断する四次元小解消 $Y$ と、そのミラーである六項の円錐曲線束 $W$ の
+コンパクトな対象を比べる。$W$ は四次元 $A_2$ 型平滑化の開部分である。
+三次方程式の根の運動と周期の対数微分から、中間ホモロジーの三つの零方向を整数係数で区別し、
+全モノドロミー像を一つの合同条件で決定する。
+二つの座標モノドロミーは、各平面の次数を一つずつ増やす直線束の作用と $K_0$ 上で一致する。
+解消側では、大域コホモロジーの消える圏を四対象で生成し、三項積と五項積が零でないことを示す。
+シンプレクティック側では完全 Lagrange 四球面の二系列を作り、異なる系列の間の Floer 群と、
+隣接する球面の間の Floer 群を決定する。四対象の全ての次数付き射空間が両側で一致する。
+一般の次数差に対する上界と二項積の同定は追加の仮定の下で述べる。
+\end{abstract}
+\tableofcontents
+
+\section{問題と結果}\label{sec:intro}
+$\C$ 上で考える。$A,B\in\C^*$ とし、
+\begin{align}
+ W_{A,B}&=\{uv=f(r,q,y)\}\subset \C^2\times(\C^*)^3, \nonumber\\
+ f&=1+Br+q/r+y(1+q+A/r),\qquad h(r)=A+r-r^2-Br^3 .
+ \label{eq:f}
+\end{align}
+局所的な二つの消滅球面から始め、係数のまわりに運んで得る球面はどの直線束の類を表すか。
+二つの球面だけからは、同じ平面上の異なる直線束を区別できない。
+係数空間を
+\[
+ \mathcal U=\{(A,B)\in(\C^*)^2: AB\ne1,\ 
+ \Delta=1+4A+4B+18AB-27A^2B^2\ne0\}
+\]
+とする。基点は $A=B=-\epsilon$、$0<\epsilon\ll1$ とする。
+$T_A,T_B$ は小さい双円板の中でそれぞれの座標を反時計回りに一周する
+$H=H_4(W_{A,B},\Z)$ のモノドロミーである。$\alpha,\beta$ は負の実対角線から
+$(-1/3,-1/3)$ に近づけると消える二つの類で、向きは第\ref{sec:middle}節で定める。
+\begin{theorem}\label{thm:main}
+$d=(T_A-1)\alpha$, $e=(T_B-1)\beta$ とおくと
+\[
+ c=(T_A-1)d=(T_B-1)e,\qquad
+ H=\Z\alpha\oplus\Z\beta\oplus\Z d\oplus\Z e\oplus\Z c .
+\]
+交叉形式の行列は $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)\oplus0_3$ である。
+$T_A$ は $\alpha\mapsto\alpha+d,\ d\mapsto d+c$ と作用し、残る基底を固定する。
+$T_B$ は $\beta\mapsto\beta+e,\ e\mapsto e+c$ と作用し、残る基底を固定する。
+$c$ はトーラスの基本類である。
+\end{theorem}
+\begin{theorem}\label{thm:groups}
+$S_v(x)=x-(v,x)v$ とする。
+$\alpha,\beta,T_A\alpha,T_B\beta$ の四反射が生成する群と、
+$\Delta=0$ の滑らかな一般点の周りのメリディアンを基点への全ての経路で戻した
+モノドロミーが生成する群は、それぞれ
+\[
+ (A_2\oplus A_2)\rtimes\mathfrak S_3,\qquad
+ (A_2\oplus A_2\oplus A_2)\rtimes\mathfrak S_3
+\]
+と同型である。各 $A_2$ は加法群としての根格子で、作用は対角的である。
+\end{theorem}
+第\ref{sec:comparison}節で、前者に対応する四対象が閉ファイバー上の
+$\ker R\pi_*$ を生成すること、後者が二平面上の全直線束による反射群に対応することを示す。
+いずれも\emph{整数格子上の像}である。自己同値群やシンプレクティック写像類群の表示とは区別する。
+
+全基本群の像を得るにはさらに $AB=1$ の周回が必要になる。
+定理\ref{thm:allmon}では、主判別式の全共役反射と二つの座標ループだけでは
+指数九の部分群にとどまることを示す。
+
+\paragraph{四対象で初めて現れる問い}
+二つの平面から一対象ずつ取ると、その極小模型は次数から形式的である。
+四対象では合成により交点での評価が生じ、さらに一次微分を測る三重 Massey 積と、
+その核の方向に対する非退化な交代五項積が現れる
+（命題\ref{prop:massey}、定理\ref{thm:five-ary}）。
+トーラス同変な極小模型で考えると、積の項数は $2,3,5$ に限られる。
+
+深谷圏側では係数空間全体の平行移送を制御し、
+二系列 $L_i,M_j$ に対し $HF^*(L_i,M_j)=\C[-2]$ を得る（定理\ref{thm:transport}）。
+同じ系列の比較には、係数を一つ零にし有限被覆で局所反射を適用する。
+定理\ref{thm:deck}の母関数は、通常の交叉数 $2$ では見えない
+次数差の二次式を与える。命題\ref{prop:deck-characters}は、両系列について
+同時にこの精密化を体積を保つトーラスの同変 Euler 形式と照合する。
+特に $n=1$ では分岐被覆の弧に一つ低い次元の消滅球面を載せて
+\[
+ HF^*(L_i,L_{i+1})\cong HF^*(M_i,M_{i+1})\cong \C^3\oplus\C[-1]
+\]
+を得る（定理\ref{thm:matching}）。系\ref{cor:all-morphisms}で
+四対象の射空間を整数次数と指標の両方を保って同定する。
+この計算には後の二つの仮定を使わない。
+一般の $n>0$ で Kerr の交点代表を用いる上界（定理\ref{thm:bounds}）と
+円板の切断を用いる積の非消滅（命題\ref{prop:cap-evaluation}）はそれぞれ条件付きである。
+第\ref{sec:next}節で四対象の同値に必要な未解決点を整理する。
+
+
+\paragraph{全 wrapped 圏との関係}
+$W$ の全 wrapped 圏は \cite{HMS} で $Y$ の主開集合の perfect 圏と同定される。
+その同値だけでは、ここで構成する四球面の像は決まらない。
+本稿の結果はその同値を使わずに示す。
+
+\paragraph{先行研究との関係}
+円錐曲線束の SYZ ミラーは Abouzaid--Auroux--Katzarkov \cite[定理1.7]{AAK} が扱い、
+四次元の消滅球面と triality は Franco ほか \cite{brick} が提案している。
+Han \cite[定理1.5]{Han} はトーラス内超曲面の補集合とトーリック側の
+$K$ 群に由来する整数構造を超幾何系で比較した。
+Xie--Li \cite[第1,4,5節]{XL} は複素次元三で、レンズ空間の plumbing と
+$cA_n$ 型の解消とのミラー対称性を調べている。
+本稿が直接計算するのは開四次元多様体のコンパクトサイクルと、
+閉ファイバーに台を持つ $K$ 群の具体的な基底と作用である。
+一般論との規格化の比較と初出性の調査は残る。
+
+\input{sections/six-rays}
+\input{sections/middle-homology}
+\input{sections/integral-group}
+\input{sections/closed-fibre}
+\input{sections/plane-products}
+\input{sections/transport}
+\input{sections/deck}
+\input{sections/matching}
+\input{sections/circuit}
+\input{sections/evaluation}
+\input{sections/sphere-comparison}
+
+\begin{thebibliography}{99}
+\bibitem{HMS} \emph{トーリック四次元小解消の wrapped ミラー対称性}、\href{https://github.com/uedakazushi/toric4-mirror/blob/main/papers/toric4-mirror.tex}{関連論文、研究草稿}。
+\bibitem{AAK} M.~Abouzaid, D.~Auroux, L.~Katzarkov,
+\emph{Lagrangian fibrations on blowups of toric varieties and mirror symmetry for hypersurfaces},
+\href{https://arxiv.org/abs/1205.0053}{arXiv:1205.0053}.
+\bibitem{brick} S.~Franco, S.~Lee, R.-K.~Seong, C.~Vafa,
+\emph{Brane Brick Models in the Mirror},
+\href{https://arxiv.org/abs/1609.01723}{arXiv:1609.01723}.
+\bibitem{Han} Z.~Han, \emph{Central charges in local mirror symmetry via hypergeometric duality},
+\href{https://arxiv.org/abs/2404.16258}{arXiv:2404.16258}.
+\bibitem{KS} M.~Khovanov, P.~Seidel, \emph{Quivers, Floer cohomology, and braid group actions},
+\href{https://arxiv.org/abs/math/0006056}{arXiv:math/0006056}.
+\bibitem{ST} P.~Seidel, R.~P.~Thomas, \emph{Braid group actions on derived categories of coherent sheaves},
+\href{https://arxiv.org/abs/math/0001043}{arXiv:math/0001043}.
+\bibitem{AbouzaidSeidelTransfer} M.~Abouzaid, P.~Seidel,
+\emph{An open string analogue of Viterbo functoriality}, Geom. Topol. 14 (2010), 627--718,
+\href{https://arxiv.org/abs/0712.3177}{arXiv:0712.3177}.
+\bibitem{MT} Y.~Matsui, K.~Takeuchi,
+\emph{Monodromy zeta functions at infinity, Newton polyhedra and constructible sheaves},
+\href{https://arxiv.org/abs/0809.3149}{arXiv:0809.3149}.
+\bibitem{KellerTw} B.~Keller, \emph{Introduction to $A_\infty$ algebras and modules},
+\href{https://arxiv.org/abs/math/9910179}{arXiv:math/9910179}.
+\bibitem{Kerr} G.~Kerr, \emph{Homological mirror symmetry of elementary birational cobordisms},
+\href{https://arxiv.org/abs/1603.08074v2}{arXiv:1603.08074v2}.
+\bibitem{SeidelGraded} P.~Seidel, \emph{Graded Lagrangian submanifolds},
+\href{https://arxiv.org/abs/math/9903049}{arXiv:math/9903049}.
+\bibitem{SeidelLES} P.~Seidel, \emph{A long exact sequence for symplectic Floer cohomology},
+\href{https://arxiv.org/abs/math/0105186}{arXiv:math/0105186}.
+\bibitem{Hanlon} A.~Hanlon, \emph{Monodromy of monomially admissible Fukaya-Seidel categories mirror to toric varieties},
+\href{https://arxiv.org/abs/1809.06001}{arXiv:1809.06001}.
+\bibitem{Volkov} Y.~Volkov, \emph{Groups generated by two twists along spherical sequences},
+\href{https://arxiv.org/abs/1901.10904}{arXiv:1901.10904}.
+\bibitem{XL} B.~Xie, Y.~Li,
+\emph{Plumbings of lens spaces and crepant resolutions of compound $A_n$ singularities},
+\href{https://arxiv.org/abs/2511.22837v2}{arXiv:2511.22837v2}.
+\end{thebibliography}
+\end{document}

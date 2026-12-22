@@ -1,4 +1,4 @@
-% !TeX root = ../toric4-mirror.tex
+% !TeX root = ../toric4-filling.tex
 \subsection{二つの窓と三つの錐}\label{sub:fill-windows}
 定理\ref{thm:fill-polynomial-line}の同値を平面からトーリック側へたどる。
 環状の三対象を指定すると、どの係数を可逆にした時点で異なる錐が
@@ -137,7 +137,7 @@ $B_*$ 上で
  V_0=\operatorname{Cone}(Q_1\to P_0[2])[5]
 \]
 はともに $\mathcal N_F$ に属し、
-$[V_0]-[U_0]=d+e\ne0$ が命題\ref{prop:K}の格子で成り立つ。
+$[V_0]-[U_0]=d+e\ne0$ が\cite[命題\xr{toric4-spheres}{prop:K}]{SPH}の格子で成り立つ。
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -192,7 +192,7 @@ $D'_0[2],D'_1[6]$ の制限に等しく、有限な非零次数分布が四ず�
 ここで使う補助次数は命題\ref{prop:fill-pair}において
 各外積生成元を $-1$ としたものなので、有限な Koszul 複体とその錐を復元できる。
 この読み替えを任意の因子化上の次数忘却関手としては用いない。
-命題\ref{prop:null}より四対象とも $\mathcal N_F$ に属する。
+\cite[命題\xr{toric4-spheres}{prop:null}]{SPH}より四対象とも $\mathcal N_F$ に属する。
 錐の類を引き算すれば
 $([Q_1]-[Q_0])+([P_1]-[P_0])=e+d$ となる。
 \end{proof}
@@ -207,7 +207,7 @@ $D'_0\to D'_1$ を Cox 座標 $c$ の乗法とし、
 \begin{equation}\label{eq:fill-three-cones}
  H_e[1]\longrightarrow U\longrightarrow Z\longrightarrow H_e[2]
 \end{equation}
-は、$Q_2$ を可逆にすると、別稿\cite[命題4.4、定理4.7]{CyclicFilling}の
+は、$Q_2$ を可逆にすると、別稿\cite[命題\xr{cyclic-filling}{prop:ring-koszul-cone}、定理\xr{cyclic-filling}{thm:ring-twist}]{CyclicFilling}の
 評価三角
 \[
  \mathcal V_1\longrightarrow K_1\longrightarrow F_2(2)[1]
@@ -237,7 +237,7 @@ $H_e[1]$ は $5$-球面対象の像であり、$Z$ はその球面捻りによ�
 固有性は定理\ref{thm:fill-two-lifts}と同じである。
 
 $Q_2$ を可逆にして $\Phi'$ の逆を施す。
-以下の射の計算には別稿\cite[第4節]{CyclicFilling}を用いる。
+以下の射の計算には別稿\cite[第\xr{cyclic-filling}{sec:ring-koszul}節]{CyclicFilling}を用いる。
 $\C[t]\to R_*$ は単射で $R_*$ はこの主イデアル整域上捩れなし、従って平坦である。
 有限自由な因子化の射複体と各重み部分はこの基底変換と可換である。
 $c\xi$ は $K_2\to K_3[1]$ の生成元 $u_2$ の単元倍となるので
@@ -256,10 +256,10 @@ $\xi:A_1\to D'_0[2]$ が分裂単射になる。
 多変数の底で絶対的な球面性は主張していない。
 
 $t$ を可逆にすると $\mathcal V_1$ が消える。$t=0$ のファイバーでは
-$[K_1]-[F_2(2)[1]]=[K_1]+[K_2]+[K_3]$ が、別稿の定理4.5で扱う自己射有限部分の
+$[K_1]-[F_2(2)[1]]=[K_1]+[K_2]+[K_3]$ が、\cite[定理\xr{cyclic-filling}{thm:ring-koszul-support}]{CyclicFilling} で扱う自己射有限部分の
 Grothendieck 群で非零である。この部分圏は充満なので周囲の圏でも同型にはならない。
 $Q_2=0$ の場合、前定理の固定点で $Z$ は $D'_1[2]$ に制限される。
 その次数分布は $U$ より八、$V$ より四だけ高い。
 最後に $Z_0=\operatorname{Cone}(P_1\to Q_1[2])$ なので、
-命題\ref{prop:null}と命題\ref{prop:K}から結論を得る。
+\cite[命題\xr{toric4-spheres}{prop:null}]{SPH}と\cite[命題\xr{toric4-spheres}{prop:K}]{SPH}から結論を得る。
 \end{proof}

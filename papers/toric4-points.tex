@@ -1,0 +1,90 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\input{common/preamble}
+\title{トーリック四次元小解消のミラーにおける\\点対象と完全トーラス}
+\author{}
+\date{2026年12月23日\quad v0.20\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+六本の射線の四次元小解消 $Y$ と円錐曲線束 $W$ の間の wrapped ミラー対称性 \cite{HMS} を使い、
+点の構造層がどのような Lagrange 部分多様体に対応するかを調べる。
+局所系の捻りをトーリック作用に対応させ、接空間への作用と比べることで、
+例外ファイバーの点は、有限階数の局所系を載せた埋め込み完全コンパクト brane では
+実現できないことを示す。一方、余次元一までの点は六つのチャートで覆われ、
+同じホモロジー類を持つが Hamilton 同位でない六つの完全四トーラスから得られる。
+次数付きの一次コホモロジーの四重積が零でない brane が与える点族は、この六つに尽きる。
+例外点を横断的な immersion で表すには七個以上の二重点が必要である。
+最後に、局所模型への制限が点加群を決めるための判定条件と、五切断を保つ局所核を与える。
+例外点の幾何的な実現そのものは未完成である。
+\end{abstract}
+\tableofcontents
+
+\section{問題と結果}\label{sec:pts-intro}
+$Y$、$w$、$W=W_{\ii,\ii}$、五切断 $K_i$、五直線束 $T_i$ の記号は \cite{HMS} に従う。
+同論文の定理は同値
+\[
+ \operatorname{Perf}\mathcal W(W)\simeq\operatorname{Perf}(Y^\circ),\qquad
+ Y^\circ=Y\setminus V(w-1),\qquad K_i\longmapsto T_i|_{Y^\circ}
+\]
+を与えるが、個々のコンパクトな brane の像は教えない。
+六射線の小解消を双有理変換すると、余次元一の開集合は変わらず、例外点だけが入れ替わる。
+従って例外点の構造層を brane として捉えることが、解消をシンプレクティック側から復元する鍵になる。
+
+\begin{itemize}
+\item 第\ref{sec:yoneda-tests}節では、球面対象と点対象を、五切断への射の次元と
+少数の矢の作用だけから認識する判定を与える。証明は代数幾何側だけで済む。
+\item 第\ref{sec:holonomy}節では、局所系の捻りがトーリック作用に当たることを使う。
+例外点の非実現（系\ref{cor:exceptional-torus}）と、六つの点チャート
+（定理\ref{thm:point-charts}）を示す。
+\item 第\ref{sec:torus-family}節では、六チャートの網羅性（定理\ref{thm:tori-exhaust}）を示す。
+ここでは局所系に関する圏論的な入力を明記する。
+\item 第\ref{sec:immersed-points}節では immersion の二重点の下界を与え、
+局所 SYZ 模型 \cite[定理1.4]{AbouzaidSylvan} を基本単体ごとに $W$ の中へ移す。
+\item 第\ref{sec:point-restriction}節では、Abouzaid--Seidel \cite{AbouzaidSeidelTransfer} の
+Viterbo 制限を念頭に、局所的な五切断の自己射環への制限を底次数と付値から認識する
+（定理\ref{thm:restriction-valuations}）。相対核は構成したが、
+immersed 対象を含む関手の整合は未完成である。
+\end{itemize}
+第\ref{sec:holonomy}節以後の対象の同定は \cite{HMS} の HMS に依存する。
+混合積と完全構造の移送に関する議論も含め、独立の検証は終わっていない。
+
+\input{sections/yoneda-tests}
+\input{sections/holonomy}
+\input{sections/torus-family}
+\input{sections/immersed}
+\input{sections/point-restriction}
+
+\begin{thebibliography}{99}
+\bibitem{HMS} \emph{トーリック四次元小解消の wrapped ミラー対称性}、\href{https://github.com/uedakazushi/toric4-mirror/blob/main/papers/toric4-mirror.tex}{関連論文、研究草稿}。
+\bibitem{SPH} \emph{トーリック四次元小解消のミラーの二系列の消滅球面}、\href{https://github.com/uedakazushi/toric4-mirror/blob/main/papers/toric4-spheres.tex}{関連論文、研究草稿}。
+\bibitem{NCCRmut} 『四次元トーリック特異点のクレパント解消上の tilting 複体と変異グラフ』，
+研究草稿 v0.16，2026年12月19日，第7節（別研究、現時点では非公開）。
+\href{https://github.com/uedakazushi/toric4-splitting-nccr/blob/fdfd51319f04c92363729703dc18410397ad508e/papers/sections/mirror_mutations.tex}{toric4-splitting-nccr, fdfd513, 第7節}.
+\bibitem{AurouxSmith} D.~Auroux, I.~Smith,
+\emph{Fukaya categories of surfaces, spherical objects, and mapping class groups},
+\href{https://arxiv.org/abs/2006.09689}{arXiv:2006.09689}, 第6節.
+\bibitem{Wilkie} A.~J.~Wilkie,
+Model completeness results for expansions of the ordered field of real numbers by restricted Pfaffian functions and the exponential function,
+J. Amer. Math. Soc. 9 (1996), 1051--1094.
+\bibitem{AbouzaidSeidelTransfer} M.~Abouzaid, P.~Seidel,
+\emph{An open string analogue of Viterbo functoriality}, Geom. Topol. 14 (2010), 627--718,
+\href{https://arxiv.org/abs/0712.3177}{arXiv:0712.3177}.
+\bibitem{AbouzaidSylvan} M.~Abouzaid, Z.~Sylvan,
+\emph{Homological Mirror Symmetry for local SYZ singularities},
+\href{https://arxiv.org/abs/2107.05068}{arXiv:2107.05068}, 定理1.4、第2節.
+\bibitem{LekiliSegalCircle} Y.~Lekili, E.~Segal,
+\emph{Equivariant Fukaya categories at singular values},
+\href{https://arxiv.org/abs/2304.10969}{arXiv:2304.10969}, 注意1.4、第1.3節.
+\bibitem{SeidelSmithStein} P.~Seidel, I.~Smith,
+\emph{The symplectic topology of Ramanujam's surface},
+Comment. Math. Helv. 80 (2005), 859--881, 補題6--8.
+\href{https://ems.press/content/serial-article-files/43066}{本文}.
+\bibitem{KartalTorus} Y.~B. Kartal,
+\emph{Algebraic sheaves of Floer homology groups via algebraic torus actions on the Fukaya category},
+\href{https://arxiv.org/abs/2109.12256}{arXiv:2109.12256}, 定理1.7、1.11.
+\bibitem{AbouzaidLocal} M.~Abouzaid,
+\emph{Nearby Lagrangians with vanishing Maslov class are homotopy equivalent},
+\href{https://arxiv.org/abs/1005.0358}{arXiv:1005.0358}, 付録B.
+\end{thebibliography}
+\end{document}

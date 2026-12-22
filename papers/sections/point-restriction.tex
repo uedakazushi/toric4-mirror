@@ -1,4 +1,4 @@
-% !TeX root = ../toric4-mirror.tex
+% !TeX root = ../toric4-points.tex
 \section{局所制限による点加群の剛性}\label{sec:point-restriction}
 
 例外点について、八つの矢の混合積を独立に数える代わりに、
@@ -16,7 +16,7 @@
  R_\tau=\C[Z_a\ (a\in\tau),\zeta^{-1}],\qquad
  W'=\prod_{a\in\tau}Z_a,\quad \zeta=W'-1 .
 \]
-底次数は第\ref{sec:wrapped}節と同じ符号を使う。
+底次数は\cite[第\xr{toric4-mirror}{sec:wrapped}節]{HMS}と同じ符号を使う。
 $H_\tau(m)=\max_{a\in\tau}\langle a,m\rangle$ とすると
 $m$ 成分は $\C[\zeta^{\pm1}]$ 上自由階数一であり、その基底を
 \[
@@ -26,7 +26,7 @@ $m$ 成分は $\C[\zeta^{\pm1}]$ 上自由階数一であり、その基底を
 $R_\tau$ は UFD で単元は $c\zeta^e$ ($c\in\C^*,e\in\Z$) に限られる。
 
 \begin{theorem}[局所制限の付値判定]\label{thm:restriction-valuations}
-$\Gamma$ を命題\ref{prop:wrap-tilt}の五直線束の End 環（共通捻りは任意）とする。
+$\Gamma$ を\cite[命題\xr{toric4-mirror}{prop:wrap-tilt}]{HMS}の五直線束の End 環（共通捻りは任意）とする。
 単位と五冪等元を保つ準同型
 \[
  \Phi:\Gamma\longrightarrow\operatorname{End}_{R_\tau}(R_\tau^I)
@@ -53,7 +53,7 @@ $\tau=1246$ のとき交点 $o$ の点加群である。
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-一対角で $w$ の像が非零なら、式\eqref{eq:wrap-mult} の
+一対角で $w$ の像が非零なら、\cite[式 (\xr{toric4-mirror}{eq:wrap-mult})]{HMS} の
 $t_{ij,m}t_{ji,-m}=w^d1_i$ により両因子の像は非零である。
 $w$ の中心性により全対角でその像が一致し、全部の射の像が非零となる。
 $w-1$ は可逆なので共通の像は $c\zeta^e$ と書ける。
@@ -72,7 +72,7 @@ $W'=1+\zeta$ の各 $Z_a$ に沿う位数は一だから
 $\operatorname{ord}_{Z_a}\lambda=1$ である。
 
 対角を一つ固定して $r^a(m)=r^a_{ii}(m)$ とすると
-式\eqref{eq:wrap-mult}より
+\cite[式 (\xr{toric4-mirror}{eq:wrap-mult})]{HMS}より
 \[
  r^a(m)+r^a(n)-r^a(m+n)=H(m)+H(n)-H(m+n).
 \]
@@ -93,7 +93,7 @@ $P\cap\Z^3$ は六頂点のみである（五つの基本単体が $P$ を覆う
 従って $b_a=a$ である。
 
 今度は一つの $a$ を固定し、全非対角を含めた付値を使う。
-式\eqref{eq:wrap-mult}より $r^a_{ij}-h_{ij}$ は加法的な亜群の
+\cite[式 (\xr{toric4-mirror}{eq:wrap-mult})]{HMS}より $r^a_{ij}-h_{ij}$ は加法的な亜群の
 一コサイクルである。対角で $-\langle a,m\rangle$ と分かったので
 \[
  r^a_{ij}(m)=h_{ij}(m)-\langle a,m\rangle+c_j-c_i
@@ -158,7 +158,7 @@ $F_\epsilon=\sum_\nu M_{\epsilon,\nu}(y)$ と書き、
 $Q_\epsilon=\sum_\nu |M_{\epsilon,\nu}|^2$ とおく。
 ここでは定数項を一にし、$U$ の位相は元の $u$ の位相とする。
 各 $K_i$ の底位相の持ち上げは、基準項との位相差のうち
-第\ref{sec:wrap-geometry}節の持ち上げを使う。
+\cite[第\xr{toric4-mirror}{sec:wrap-geometry}節]{HMS}の持ち上げを使う。
 全ての項が幅 $14/32$ の半円内にあるので、
 その位相切断の上では $|F_\epsilon|^2/Q_\epsilon\ge\eta^2>0$ である。
 $\epsilon=0$ では各切断の位相を直線的に零へ動かしてもこの評価が成立する。
@@ -225,7 +225,7 @@ Moser の完全形式の補正はこれらの上で消える関数の微分で�
 固定した $\epsilon>0$ では命題\ref{prop:simplex-core}の
 Seidel--Smith の Stein 比較を使うが、今は二つのポテンシャルの原始形式が
 共通の切断上で零になる。大域のものについては
-第\ref{sec:wrap-geometry}節の中心の回避と、第\ref{sec:holonomy}節の
+\cite[第\xr{toric4-mirror}{sec:wrap-geometry}節]{HMS}の中心の回避と、第\ref{sec:holonomy}節の
 優越項トーラスの偏極を使う。
 Seidel--Smith \cite[補題7の証明]{SeidelSmithStein}の平滑最大
 $f+\ell(g-f-k)$ の原始形式は二つの原始形式の関数係数の線形結合なので、

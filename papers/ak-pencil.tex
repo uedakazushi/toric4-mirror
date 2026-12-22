@@ -1,0 +1,102 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\input{common/preamble}
+\title{Milnor ファイバーの既約因子の鉛筆：\\境界節点の平滑化とモノドロミー}
+\author{}
+\date{2026年12月23日\quad v0.30\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+三次元 $A_1,A_2$ 型 Milnor ファイバーの上の関数 $f$ で、$f=0$ の補空間が log Calabi--Yau と
+なるものを考え、ファイバーの曲面の族とそのモノドロミーを調べる。
+滑らかな既約因子だけでも無限個の型が実現することを示し、曲面の全 HMS を与える。
+二列の点のモノドロミーは、指数 $\gcd(a,2)$ または $\gcd(a,5)$ の合同条件を満たす。
+無限遠だけで起こる節点の平滑化は一つの Weinstein 二ハンドルの付着であり、
+特殊化は一つの余芯による局所化になる。ミラー側では一本のアフィン直線を除く操作に当たる。
+両者を可換図式で結び、一中心の周回が Cartier 因子の直線束によるテンソル積に対応することを示す。
+$A_2$ の無限遠の周回は、完全写像類としても完全 wrapped 圏の自己同値としても
+位数 $\operatorname{lcm}(a,5)$ を持つ。全モノドロミー像は、内部の Dehn twist の正規閉包と
+この巡回群の半直積である。
+\end{abstract}
+\tableofcontents
+
+\section{問題と結果}\label{sec:pencil-intro}
+$M_{3,k}$ を三次元 $A_k$ 型 Milnor ファイバー（$k=1,2$）とする。
+二成分以上の因子を除く場合は \cite{AKclass} で分類した。
+既約な因子を一つ除く場合には、準 Albanese 写像の一般ファイバーがアフィンな log CY 曲面となり、
+新しい自由度が現れる。本稿はこの曲面の族を扱う。三次元の全空間の wrapped 圏は扱わない。
+
+主な結果は次の通りである。
+\begin{itemize}
+\item Euler 数 $-8$ の二つの例の、八つの消滅サイクルが生成するモノドロミー（定理\ref{th:three-mono}）。
+\item 二列の点で決まる無限族（定理\ref{th:one-infinite}）と合同条件（定理\ref{th:one-congruence}）。
+\item 境界の節点が一つだけ平滑化する特殊値での整数格子（定理\ref{th:one-specialization}）と、
+一つの余芯による局所化（定理\ref{th:one-handle-localization}）。
+\item 実際の特殊化の可換な HMS（定理\ref{th:one-real-relative-HMS}）と、
+周回と球面関手の比較（定理\ref{th:one-corner-monodromy}）。
+\item 無限遠の周回の位数（定理\ref{th:one-infty-exact}）と全モノドロミー像の構造（定理\ref{th:one-global-split}）。
+\end{itemize}
+第\ref{subsec:one-special-handle}節以後の、完全構造の相対比較を含む結果は独立の検証を要する。
+
+\paragraph{先行研究との関係}
+次数四の del Pezzo 曲面の五枚の被覆とその上の二枚の被覆は
+\cite[§1]{hkt3} に現れる。第\ref{subsec:three-d5}節で比較するのは、
+具体的なアファイン曲面族で根基への作用の拡大まで含めた像である。
+第\ref{subsec:one-infinite}節では三次元の境界上で余次元二の曲線をブローアップし、
+一成分の無限族を作る。曲面の二列の既知の HMS と整数電荷の自己同値に関しては
+\cite{var,hkauto} と比較し、全空間の HMS・相対圏とは区別する。第\ref{subsec:one-special}節では境界の節点だけが
+平滑化される明示的な族を構成する。既知の曲面 HMS と \cite[Lemma 6.9]{ghkpositive} は
+アフィン化の比較の入力であり、特殊化の整数像・充填因子の格子の比較は直接計算する。
+第\ref{subsec:one-special-handle}節ではトーリック境界の平滑化の既存の手術記述
+\cite{acug} と区別して、相対豊富束の計量を使い非トーリックなブローアップを含む族の
+Weinstein 付着を構成する。局所化そのものには \cite[Proposition 11.2]{gps} を使う。
+B 側は第\ref{subsec:one-handle-open}節で elementary transformation と開埋め込みを
+具体化し、\cite{ttloc} の局所化の核を決定する。
+第\ref{subsec:one-marked-opening}節では衝突しない中心を先に移し A 側にも開埋め込みを作る。
+第\ref{subsec:one-marked-ray}節では \cite[Corollary 4.8, Proposition 6.3]{hk} と
+\cite{gps} によって標準模型の局所化を同定する。
+第\ref{subsec:one-marked-corner}節では \cite[§2.3, Theorem 2.10]{var} の
+絶対比較を、保護された射線と角の germ の指定によって相対的にする。
+第\ref{subsec:one-corner-descent}節の降下は
+Pascaleff \cite[§5]{pascdescent} と Oh--Tanaka \cite{ohtan} に依存する。
+Hacking--Keating \cite[Lemmas 4.18--4.20]{hkauto} の全 wrapped $K_0$ の
+同定により一周の冪を決め、道の自然変換の比較を避ける。
+終点での制限の可換性は、Sylvan \cite[§2.6]{sylvanv} の制限の比較と
+Abouzaid--Seidel \cite[§§4,5a]{asv} のデータの共役によって示す。
+同比較の略証への依存および角の幾何的比較を含め、独立精査は必要である。
+第\ref{subsec:one-global-monodromy}節では二列の配置空間の比較により、
+無限遠の周回を有限群作用として実現する（既知の絶対 HMS や非コンパクト台の
+平行移動の比較を周回の同定そのものには使わない）。
+標識付きの閉対の比較には \cite{limak,mcops,var} を、
+B 側の球面関手の判定には \cite{anlog} を用いる。
+
+\input{sections/ak-pencil-examples}
+\input{sections/ak-pencil-families}
+\input{sections/ak-pencil-special}
+\input{sections/ak-pencil-handle}
+\input{sections/ak-pencil-marked}
+\input{sections/ak-pencil-corner}
+\input{sections/ak-pencil-global}
+
+\begin{thebibliography}{99}
+\bibitem{AKclass} \emph{$A_k$ 型 Milnor ファイバーの log Calabi--Yau 開部分}、\href{https://github.com/uedakazushi/toric4-mirror/blob/main/papers/ak-logcy.tex}{関連論文、研究草稿}。
+\bibitem{seidelpl} P. Seidel, \emph{Fukaya categories and Picard--Lefschetz theory}, Zurich Lectures in Advanced Mathematics, EMS, 2008, Part III, §16.
+\bibitem{sylvanv} Z. Sylvan, \emph{Orlov and Viterbo functors in partially wrapped Fukaya categories}, \href{https://arxiv.org/abs/1908.02317}{arXiv:1908.02317}, Theorem 1.8, §§2.4--2.6, Definition 3.2, Lemma 3.4.
+\bibitem{asv} M. Abouzaid, P. Seidel, \emph{An open string analogue of Viterbo functoriality}, Geom. Topol. 14 (2010), 627--718, \href{https://arxiv.org/abs/0712.3177}{arXiv:0712.3177}, §§4--5.
+\bibitem{pascdescent} J. Pascaleff, \emph{Examples of homological mirror symmetry via Zariski descent}, \href{https://arxiv.org/abs/2611.14310}{arXiv:2611.14310} (2026), Corollary 2.5, Theorem 5.1 and §§5.1--5.6.
+\bibitem{ohtan} Y.-G. Oh, H. L. Tanaka, \emph{Continuous and coherent actions on wrapped Fukaya categories}, \href{https://arxiv.org/abs/1911.00349}{arXiv:1911.00349}, Theorems 1.0.3, 1.0.12.
+\bibitem{lst} O. Lazarev, Z. Sylvan, H. L. Tanaka, \emph{The infinity-category of stabilized Liouville sectors}, \href{https://arxiv.org/abs/2110.11754}{arXiv:2110.11754}, Theorems 1.8, 1.23, Warning 1.4 and Remark 1.29.
+\bibitem{limak} T.-J. Li, C.-Y. Mak, \emph{Symplectic log Calabi--Yau surface classification}, \href{https://arxiv.org/abs/1510.06131}{arXiv:1510.06131}, Theorem 1.4.
+\bibitem{mcops} D. McDuff, E. Opshtein, \emph{Nongeneric J-holomorphic curves and singular inflation}, \href{https://arxiv.org/abs/1309.6425}{arXiv:1309.6425}, Definition 1.2.4, Theorem 1.2.7, Proposition 3.1.6, Lemma 3.2.1.
+\bibitem{anlog} R. Anno, T. Logvinenko, \emph{Spherical DG-functors}, \href{https://arxiv.org/abs/1309.5035}{arXiv:1309.5035}, Theorem 5.1.
+\bibitem{acug} B. Acu, O. Capovilla--Searle, A. Gadbled, A. Marinkovi\'c, E. Murphy, L. Starkston, A. Wu, \emph{Weinstein handlebodies for complements of smoothed toric divisors}, \href{https://arxiv.org/abs/2012.08666}{arXiv:2012.08666}, Theorem 4.2 and §4.5.
+\bibitem{ttloc} R. W. Thomason, T. Trobaugh, \emph{Higher algebraic K-theory of schemes and of derived categories}, The Grothendieck Festschrift III (1990), \href{https://www.preschema.com/teaching/2020-ss/kdescent/refs/Thomason-Trobaugh%20-%20Higher%20algebraic%20K-theory%20of%20schemes.pdf}{§5}.
+\bibitem{ghkpositive} M. Gross, P. Hacking, S. Keel, \emph{Mirror symmetry for log Calabi--Yau surfaces I}, \href{https://arxiv.org/abs/1106.4977}{arXiv:1106.4977}, Lemma 6.9 (\href{https://webspace.science.uu.nl/~looij101/GHK23.pdf}{PDF 版}).
+\bibitem{hkt3} B. Hassett, A. Kresch, Y. Tschinkel, \emph{On the moduli of degree 4 Del Pezzo surfaces}, \href{https://math.nyu.edu/~tschinke/papers/yuri/13noheighttwo/noheighttwo8.pdf}{§1, (1.1)--(1.2)}.
+\bibitem{fujino3} O. Fujino, \emph{On quasi-Albanese maps}, \href{https://arxiv.org/abs/2402.04595}{arXiv:2402.04595}, Theorems 1.2, 10.1.
+\bibitem{var} U. Varolg\"une\c{s}, \emph{Homological mirror symmetry for affine log Calabi--Yau surfaces}, \href{https://arxiv.org/abs/2608.13779}{arXiv:2608.13779} (2026), Thms. 1.1, 1.4, 1.12, 2.1.
+\bibitem{hk} P. Hacking, A. Keating, \emph{Homological mirror symmetry for log Calabi--Yau surfaces}, \href{https://arxiv.org/abs/2005.05010}{arXiv:2005.05010}.
+\bibitem{hkauto} P. Hacking, A. Keating, \emph{Symplectomorphisms of some Weinstein 4-manifolds}, Geom. Topol. 30 (2026), 645--699, \href{https://arxiv.org/abs/2112.06797}{arXiv:2112.06797}, Theorem 1.1 and §§4--5.
+\bibitem{gps} S. Ganatra, J. Pardon, V. Shende, \emph{Sectorial descent for wrapped Fukaya categories}, \href{https://arxiv.org/abs/1809.03427}{arXiv:1809.03427}, K\"unneth theorem and §11.1, Proposition 11.2.
+\end{thebibliography}
+\end{document}

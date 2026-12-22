@@ -1,4 +1,4 @@
-"""Finite checks for the one-divisor families of the log CY monograph.
+"""Finite checks for the one-divisor families in papers/ak-pencil.tex.
 
 Checks generic examples of discriminants, product of roots, the integral
 translation lattice and its Smith factors, and the two boundary charge blocks.

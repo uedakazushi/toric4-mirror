@@ -1,5 +1,5 @@
 """Finite checks for the interval/arc recognition in higher dimensional pants.
-The proof of the dg quotient and geometric comparison is in the monograph.
+The proof of the dg quotient and geometric comparison is in papers/ak-a2-hms.tex.
 """
 from itertools import combinations, permutations
 

@@ -1,0 +1,570 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\input{common/preamble}
+\title{三次元 log Calabi--Yau 多様体の正実切断と\\$K_0$ で見えない余芯}
+\author{}
+\date{2026年12月23日\quad v0.1\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+三次元 $A_1,A_2$ 型 Milnor ファイバー $M=\{xb=H(u,v)\}$ から
+$uv=S+\kappa x^a$ を除いた log Calabi--Yau 多様体 $X_{a,\kappa}$ を調べる。
+$\kappa\to0$ で指数三の Weinstein ハンドルが $a$ 個外れる。
+その余芯 $K_j$ を反正則対合の固定成分として具体的に書き、
+正実切断 $L_j$（$\arg x=2\pi j/a,\ u>0,\ uv>S+\kappa x^a$）との間に
+完全三角 $L_{j+1}\to L_j\to K_j\to$ があることを示す。
+特に $a=1$ の余芯は一つの切断の自己射の錐である。
+この余芯が零でないのに整数係数の $K_0$ で零になる理由はここにある。
+$x\ne0$ の開部分では、同じ余芯がミラーの座標平面の構造層に対応する。
+生成の問題は、余芯を持たない $a$ によらない空間に帰着する。
+\end{abstract}
+
+\section{結果}\label{sec:cc-intro}
+$k=1,2$、$c,d>1$ とし
+\[
+ H=\begin{cases}1-(u+d)(v+c)&(k=1),\\1-(u+d)^2-(v+c)^3&(k=2),\end{cases}
+\]
+\[
+ M=\{xb=H(u,v)\}\subset\C^4,\qquad E=\{H=0\}\subset\C^2_{u,v}
+\]
+とおく。$M$ は三次元 $A_k$ 型 Milnor ファイバーで、$k$ 個の三球面の bouquet と
+ホモトピー同値である。$E$ は滑らかで、$uv|_E$ は次数 $q$ の有限写像である
+（$k=1$ で $q=2$、$k=2$ で $q=5$）。
+$S>0$ を $uv|_E$ の正則値とし、$H_3(M)$ を生成する $k$ 個の
+matching sphere の上で $|uv|<S$ となるように大きく取る。$a\ge1$ と小さい $\kappa>0$ に対し
+\[
+ f=uv-S-\kappa x^a,\qquad X_{a,\kappa}=M\setminus\{f=0\},\qquad
+ X_{\lim}=M\setminus\{uv=S\}
+\]
+とする。次数付けは $\Omega_M/f$（$X_{\lim}$ では $\Omega_M/(uv-S)$）、係数体は $\C$ である。
+$\mathcal W$ は wrapped 深谷圏、$\operatorname{Perf}$ は捻り複体の圏の冪等完備化を表す。
+
+$\Z/a$ の元 $j$ に対して $X_{a,\kappa}$ の二種類の部分多様体を
+\begin{align*}
+ L_j&=\{\arg x=2\pi j/a,\ u>0,\ f>0\},\\
+ K_j&=\{\arg x=(2j+1)\pi/a,\ v=-\bar u,\ f>0\}
+\end{align*}
+と定める。前者では $v=(S+\kappa x^a+f)/u>0$ であり、
+後者では $\kappa x^a=-(S+|u|^2+f)$ である。
+どちらも $\mathbb R^3$ と微分同相で、$b=H/x$ により $M$ に埋め込まれる。
+
+\begin{theorem}\label{thm:cc-main}
+$\kappa>0$ が十分小さいとき、次が成り立つ。
+\begin{enumerate}
+\item $X_{a,\kappa}$ は $X_{\lim}$ のコンパクト核に指数三の Weinstein ハンドルを
+$a$ 個付けたもので、$K_j$ がその余芯である。
+$L_j$ は両方の空間で完全かつ円錐的であり、$X_{\lim}$ では互いに同型な対象を与える。
+\item $\operatorname{Perf}\mathcal W(X_{a,\kappa})$ に完全三角
+\begin{equation}\label{eq:cc-triangle}
+ L_{j+1}\xrightarrow{\ r_j\ }L_j\longrightarrow K_j\longrightarrow L_{j+1}[1]
+ \qquad(j\in\Z/a)
+\end{equation}
+がある。ここで $K_j$ の次数の持ち上げはこの式で決める。
+\item どの $K_j$ も零でない。$K_0(\operatorname{Tw}\mathcal W(X_{a,\kappa}))$ では
+$[K_j]=[L_j]-[L_{j+1}]$、従って $\sum_j[K_j]=0$ である。
+\end{enumerate}
+\end{theorem}
+$a=1$ では $K=\operatorname{Cone}(r:L\to L)$ は零でなく、$[K]=0$ となる。
+
+\begin{theorem}\label{thm:cc-reduction}
+$\operatorname{Perf}\mathcal W(X_{a,\kappa})/\thick(L_0,\ldots,L_{a-1})$ と
+$\operatorname{Perf}\mathcal W(X_{\lim})/\thick(L)$ は冪等完備化の後に同値である。
+特に前者は $a$ によらない。$M$ の $k$ 個の matching sphere は
+どちらの商にも、元の圏と同じ射空間を持つ零でない対象として残る。
+\end{theorem}
+従って正実切断だけでは $\mathcal W(X_{a,\kappa})$ は生成されない。
+欠けている対象を求める問題は $X_{\lim}$ の問題と同じである。
+
+最後に $U_{a,\kappa}=X_{a,\kappa}\setminus\{x=0\}$ とし
+\[
+ \mathcal R=\C[z_0,z_1,z_2,(z_0z_1z_2-1)^{-1}],\qquad
+ \zeta\cdot(z_0,z_1,z_2)=(\zeta z_0,z_1,\zeta^{-1}z_2)\quad(\zeta\in\mu_a)
+\]
+とおく。$\mu_a$ の恒等指標を $\chi$ と書く。
+
+\begin{theorem}\label{thm:cc-local}
+既知の同値
+$\operatorname{Perf}\mathcal W(U_{a,\kappa})\simeq
+\operatorname{Perf}[\operatorname{Spec}\mathcal R/\mu_a]$ の下で、座標の番号と
+指標の向きの選択を除いて
+\[
+ L_j\longmapsto \mathcal R\otimes\chi^{\,j},\qquad
+ K_j\longmapsto (\mathcal R/(z_0))\otimes\chi^{\,j}
+\]
+となる。ここで $K_j$ は $X_{a,\kappa}$ の余芯と同じ部分多様体である。
+従って $HW^*(K_i,K_j)$ は $\C[z_1,z_2]\otimes\Lambda(\eta)$ の一つの
+$\mu_a$ 指標部分であり、次数 $0,1$ に集中する。
+\end{theorem}
+
+\paragraph{方法}
+無限遠で $b$ を切り離したポテンシャルを使うと、逃げる臨界点は初等的に求まり、
+余芯は反正則対合の固定成分になる。大域の空間と $x\ne0$ の開部分で余芯が同じ
+部分多様体になるのもこのためである。
+付着球面を正実切断がちょうど一度だけ横切ることは、
+Liouville 流を具体的に書き、$\operatorname{Im}(\kappa x^a)$ と $\arg f$ の符号を追って示す。
+圏の側で使う一般論は Ganatra--Pardon--Shende の wrapping 三角 \cite[Theorem 1.10]{gps} と
+付着による局所化、および Pomerleano の標準模型 \cite{pom} である。
+$X_{a,\kappa}$ のほかの開集合の圏と、中心環の計算は \cite{AKhms} にある。
+以下の証明は独立の検証をまだ経ていない。
+
+\section{分離ポテンシャル}\label{sec:cc-potential}
+$w=(u,v)$、$W=1+|w|^2$ とし、$\nu=2$（$k=1$）、$\nu=3$（$k=2$）とする。
+$|H|^2\le C\,W^{\nu}$ である。
+$\psi$ を $|x|$ だけの狭義劣調和関数で、$|x|\le\frac12$ では $|x|^2$、
+$|x|\ge2$ では $|x|^{2a}$ となるものとする。
+$\log|x|$ の凸関数 $e^{2s},e^{2as}$ の正則化した最大値を取ればよい。
+$R\ge2$ に対し $\theta$ を $|x|$ の滑らかな関数で、$|x|\le R$ で $1$、
+$|x|\ge2R$ で $0$、$i$ 階微分が $O(R^{-i})$ となるものとする。
+$0<\delta<4S^3$ を固定して
+\begin{equation}\label{eq:cc-potential}
+ \Phi_\kappa=\psi(x)+4|w|^2+\theta T+\delta|f|^{-2},\qquad
+ T=\log\!\big(W^{\nu}+|b|^2\big)-\nu\log W
+\end{equation}
+とおく。$\Phi_0$ は $X_{\lim}$ 上の関数とする。
+
+\begin{lemma}\label{lem:cc-psh}
+$R$ が十分大きければ $\Phi_\kappa$ は狭義多重劣調和な固有関数である。
+$|x|\ge2R$ では $b$ を含まない。
+\end{lemma}
+\begin{proof}
+$W^{\nu}+|b|^2$ は正則関数の絶対値の二乗の和なので、その対数は多重劣調和である。
+$dd^c\log W\le dd^c|w|^2$ と $\nu<4$ から、$\theta=1$ の部分はよい。
+$|x|\ge R$ では $T=\log(1+|H|^2/(|x|^2W^{\nu}))$ で、
+$H,dH$ の増大度から $T,\partial T,\partial\bar\partial T$ は座標 $(x,w)$ で
+一様に $O(R^{-2})$ である。よって $dd^c(\theta T)=O(R^{-2})$ は残りの項の
+$dd^c$ に吸収される。$T\ge0$ である。
+$\Phi_\kappa$ が有界なら $x,w,1/f$ は有界で、$|x|\ge R$ では $b=H/x$ が、
+$|x|\le R$ では $T$ の有界性から $b$ が有界となる。
+\end{proof}
+同じ Stein 多様体上の二つの狭義多重劣調和な固有関数は Stein ホモトピーで結ばれ
+\cite[Proposition 11.22]{ce}、付随する Liouville 多様体は完全シンプレクティック同型である
+\cite[Proposition 11.8]{ce}。従って $\Phi_\kappa$ を使っても
+標準アファイン型は変わらない。
+
+以下 $X=x^a,\ Y=\kappa X,\ G=\delta/(f|f|^2)$ と書く。$\partial_f|f|^{-2}=-1/(f|f|^2)$ である。
+
+\begin{lemma}[外側の臨界点]\label{lem:cc-outer}
+$\kappa$ が十分小さいとき、$|x|\ge2R$ にある $\Phi_\kappa$ の臨界点は
+\begin{equation}\label{eq:cc-crit}
+ u=v=0,\qquad f=\rho,\qquad \kappa x^a=-(S+\rho),\qquad
+ \rho^3(S+\rho)=\delta\kappa^2,\ \rho>0
+\end{equation}
+を満たす $a$ 点 $p_j$（$\arg x=(2j+1)\pi/a$）だけである。
+いずれも非退化で指数は三である。$\kappa\to0$ で $|x(p_j)|\to\infty$ となる。
+\end{lemma}
+\begin{proof}
+$X$ を局所座標に使うと $\Phi_\kappa=|X|^2+4|w|^2+\delta|f|^{-2}$ なので臨界方程式は
+\[
+ \bar X+\kappa G=0,\qquad 4\bar u=Gv,\qquad 4\bar v=Gu .
+\]
+$w\ne0$ とする。$|G|=4$、$|u|=|v|$ であり、$|f|^3=\delta/4<S^3$。
+第二式から $Guv=4|u|^2>0$、第一式から $GY=-|X|^2<0$ なので、
+$f=|f|e^{\ii\phi}$ と書けば $uv=|uv|e^{\ii\phi}$、$Y=-|Y|e^{\ii\phi}$ である。
+$S=uv-Y-f=(|uv|+|Y|-|f|)e^{\ii\phi}$ と $|f|<S$ より $e^{\ii\phi}=1$。
+一方 $|X|^2=4|Y|=4\kappa|X|$ だから $|X|=4\kappa$ で、$|x|\ge2R$ に反する。
+
+$w=0$ なら $f=-S-Y$ で、同様に $Y=-|Y|e^{\ii\phi}$、$S=(|Y|-|f|)e^{\ii\phi}$ である。
+$e^{\ii\phi}=-1$ なら $|f|=S+|Y|$ となり、$|Y|(S+|Y|)^3=\delta\kappa^2$ から
+$|X|=|Y|/\kappa=O(\kappa)$ で除かれる。
+$e^{\ii\phi}=1$ なら $|Y|=S+|f|$ で、\eqref{eq:cc-crit}を得る。
+左辺は $\rho$ の狭義増加関数なので根は一つである。
+
+$(u,v,f)$ を座標に取り $X=(uv-S-f)/\kappa$ とする。$p_j$ での二次の項は、
+$(u,v)$ 方向で $4|w|^2-2\delta\rho^{-3}\operatorname{Re}(uv)$、
+$f$ の偏角方向で $-S\rho\,\kappa^{-2}\phi^2$、$|f|$ 方向で正である。
+交差項は $w\mapsto e^{\ii t}$ 倍の対称性と複素共役から消える。
+$\delta\rho^{-3}>4$ なので第一の形式の符号数は $(2,2)$ となり、指数は $2+1$ である。
+\end{proof}
+
+\begin{lemma}[内側の臨界点]\label{lem:cc-inner}
+$0\le\kappa\le\kappa_0$ のとき、$|x|\le2R$ にある $\Phi_\kappa$ の臨界点は
+$\kappa$ によらない一つのコンパクト集合に入る。ここで $|f|^{-1}$ も有界とする。
+$\kappa=0$ では臨界点は全て $|x|<R$ にある。
+\end{lemma}
+\begin{proof}
+$\kappa_n\to\kappa_\infty$ となる列に沿う臨界点の列が発散したとする。
+$\kappa_0$ は後で小さくできるので $\kappa_n\to0$ としてよく（$\kappa_n=0$ も許す）、
+このとき $Y\to0$ である。$N=|w|$ とする。
+
+\emph{$R\le|x|\le2R$ の場合。}$x$ 方向の方程式は
+$x\psi_x+O(R^{-2})=-aYG$ で、左辺は下に $cR^{2}$ で抑えられるから $|G|\to\infty$、$f\to0$。
+$w$ 方向は $4\bar w+O(R^{-2})=G(v,u)$ なので $w\to0$ となるが、
+$uv=S+Y+f\to S\ne0$ に反する。$\kappa=0$ ならこの範囲に臨界点はない。
+
+\emph{$|x|\le R$ の場合。}拘束条件 $xb=H$ の乗数を $\lambda$ とすると
+\begin{gather*}
+ \psi_x+a\kappa x^{a-1}G=\lambda b,\qquad
+ \frac{\bar b}{W^{\nu}+|b|^2}=\lambda x,\\
+ 4\bar w+O(1)-G(v,u)=-\lambda\,(H_u,H_v).
+\end{gather*}
+$O(1)$ は $\partial_wT$ で、一様に有界である。第二式に $b$ を掛けると
+$\lambda H=\sigma:=|b|^2/(W^{\nu}+|b|^2)\in[0,1)$ を得る。
+
+(i) $G$ が有界な場合。第一式から $|\lambda b|$ は有界である。
+$N$ が有界で $b\to\infty$ なら $x=H/b\to0$ で、第一式から $\lambda b\to0$、
+従って $\sigma=\lambda xb\to0$ となるが、$\sigma\to1$ に反する。
+$N\to\infty$ とする。$|b|\ge N^{\nu/2}$ なら $\lambda=O(N^{-\nu/2})$、
+$|dH|=O(N^{\nu-1})$ なので第三式は $4\bar w-G(v,u)=o(N)$ となる。
+$G$ は有界だから $|u|,|v|$ はともに $N$ の定数倍以上で、$f=uv-S-Y$ から $G\to0$ となり矛盾する。
+$|b|\le N^{\nu/2}$ なら $H=O(N^{\nu/2})$ である。
+$k=2$ では $H$ の式から $|v|=O(N^{2/3})$、従って $|u|\sim N$、$|v|\sim N^{2/3}$ で、
+$f\sim uv$ より $Gu,Gv\to0$。第三式の第一成分から $|\lambda|\to2$ となり、
+第二成分の右辺は $N^{4/3}$、左辺は $N^{2/3}$ の大きさで矛盾する。
+$k=1$ では $(u+d)(v+c)=O(N)$ なので、例えば $|u|\sim N$ なら $v=O(1)$ である。
+第二成分から $\lambda(u+d)=O(1)+Gu$、第一成分から $|\lambda(v+c)+Gv|\sim4N$ となる。
+$G\to0$ なら $\lambda=O(1/N)+o(1)$ で後者に反する。
+$G\not\to0$ なら $f$ は有界で $v=O(1/N)$、$H\sim-cu$ から $\lambda=\sigma/H=O(1/N)$ となり、やはり後者に反する。
+$|v|\sim N$ の場合も同じである。
+
+(ii) $|G|\to\infty$ の場合。$f\to0$ なので $uv\to S$ である。
+$N$ が有界なら第三式から $|\lambda|\ge c|G|\to\infty$、よって $H=\sigma/\lambda\to0$。
+$|G|$ で割った極限で $d(uv)$ は $dH$ に平行となり、極限点は $E\cap\{uv=S\}$ にある。
+$S$ が $uv|_E$ の正則値であることに反する。
+$N\to\infty$ なら $u,v$ の一方が $N$ の大きさで、他方は零に近づく。
+零に近づく変数に関する第三式の成分を見る。$|H|\ge cN$ と $\lambda=O(|H|^{-1})$ から、
+その右辺は $O(1)$ である（$k=1$ では $H$ の微分は $O(N)$、$k=2$ では $O(1)$）。
+左辺は $O(1)-Gz$、ただし $|z|\sim N$ なので、$G\to0$ となり矛盾する。
+\end{proof}
+
+\begin{proposition}\label{prop:cc-handles}
+$h_0$ を、補題\ref{lem:cc-inner}のコンパクト集合上の $\Phi_\kappa$ の値より大きい数とする。
+$\kappa$ が十分小さければ $V_\kappa=\{\Phi_\kappa\le h_0\}$ は
+$V_0$ の小さい Liouville 変形で、$X_{a,\kappa}$ は $V_\kappa$ に
+$p_0,\ldots,p_{a-1}$ の指数三のハンドルを付けたものの完備化である。
+$p_j$ の余芯は $K_j$ である。従って
+\begin{equation}\label{eq:cc-localization}
+ \big(\operatorname{Perf}\mathcal W(X_{a,\kappa})/\thick(K_0,\ldots,K_{a-1})\big)^{\pi}
+ \simeq\operatorname{Perf}\mathcal W(X_{\lim}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+$V_\kappa$ 上で $x$ は有界なので $\kappa x^a\to0$ となり、族は $\kappa=0$ まで滑らかに延びる。
+補題\ref{lem:cc-inner}より境界に臨界点はない。
+$V_\kappa$ の外の臨界点は補題\ref{lem:cc-outer}の $a$ 点だけである。
+$V_\kappa$ の内部だけを小さく Morse 摂動すれば Weinstein 構造を得る。
+$\Phi_\kappa(p_j)\to\infty$ に注意する。
+
+$|x|>2R$ では、反正則対合
+\[
+ (x,u,v)\longmapsto\big(e^{2\pi\ii(2j+1)/a}\bar x,\,-\bar v,\,-\bar u\big)
+\]
+が $f$ を $\bar f$ に移し、$\Phi_\kappa$ を保つ。
+$K_j$ は固定点集合の一つの連結成分であり、$|x|\ge(S/\kappa)^{1/a}>2R$ を満たす閉集合である。
+従って $K_j$ 上で原始形式 $\lambda_\kappa=-d^c\Phi_\kappa$ は零、Liouville 場は $K_j$ に接する。
+$\Phi_\kappa$ の制限は
+\[
+ (S+|u|^2+f)^2/\kappa^2+8|u|^2+\delta f^{-2}\qquad(u\in\C,\ f>0)
+\]
+で、臨界点は $p_j$ だけである。実際 $u=0$ となり、$f$ については狭義凸である。
+劣位集合は $K_j$ の中でコンパクトなので、負の Liouville 流で $K_j$ の全点は $p_j$ に収束する。
+$K_j$ は三次元の $p_j$ の不安定多様体に開かつ閉に含まれ、それに一致する。
+最後の式は \cite[Proposition 11.2]{gps} による。
+\end{proof}
+
+\section{Liouville 流と付着球面}\label{sec:cc-flow}
+正の Liouville 流で $\{|x|\ge2R\}$ に留まったまま $p_j$ に収束する点の全体を $C_j$ とする。
+$p_j$ から負の流れをたどり、$|x|=2R$ に達したら止めたもので、ハンドルの芯を含む。
+$|x|\ge2R$ では Liouville 場を具体的に書ける。
+
+\begin{lemma}\label{lem:cc-field}
+$|x|\ge2R$ で $(X,u,v)$ を局所座標とすると、$\Phi_\kappa$ の Liouville 流は
+\begin{equation}\label{eq:cc-field}
+ \dot X=X+\kappa e,\qquad \dot u=u-\tfrac14 e\bar v,\qquad \dot v=v-\tfrac14e\bar u,
+ \qquad e=\frac{2S+Y+3f}{P},
+\end{equation}
+$P=\delta^{-1}|f|^4+\frac14|w|^2+\kappa^2>0$ である。特に
+\begin{equation}\label{eq:cc-flow}
+ \dot Y=Y+\frac{\kappa^2}{P}(2S+Y+3f),\qquad
+ \dot f=-f+\frac{|f|^4}{\delta P}(2S+Y+3f).
+\end{equation}
+\end{lemma}
+\begin{proof}
+計量は $\partial\bar\partial\Phi_\kappa$ から $|dX|^2+4|dw|^2+\delta|f|^{-4}|df|^2$ である。
+流れのベクトルを $\zeta$ とし、$\zeta$ との内積が $\partial\Phi_\kappa$ に等しいという式を
+$e=\bar G+\delta|f|^{-4}df(\zeta)$ について解けばよい。
+$df=v\,du+u\,dv-\kappa\,dX$ と $uv=S+Y+f$ を使う。
+\end{proof}
+
+\begin{proposition}[実軌道だけが $f>0$ に達する]\label{prop:cc-sign}
+$C_j$ の点で $f>0$ となるのは、$\arg x=(2j+1)\pi/a$ かつ $v=\bar u$ の点に限る。
+$u>0$ も満たす点は一本の軌道をなす。
+\end{proposition}
+\begin{proof}
+\eqref{eq:cc-field}より $|u|^2-|v|^2$ は
+$\frac{d}{dt}(|u|^2-|v|^2)=2(|u|^2-|v|^2)$ を満たす。$C_j$ 上では零に収束するので恒等的に零である。
+$f=|f|e^{\ii\phi}$、$Y=Y_1+\ii Y_2$ とすると \eqref{eq:cc-flow}の虚部から
+\begin{align}
+ \dot Y_2&=\Big(1+\frac{\kappa^2}{P}\Big)Y_2+\frac{3\kappa^2}{P}|f|\sin\phi,\label{eq:cc-imY}\\
+ \dot\phi&=\frac{|f|^3}{\delta P}\big(Y_2\cos\phi-(2S+Y_1)\sin\phi\big).\label{eq:cc-phi}
+\end{align}
+ある時刻に $\phi=0$、$Y_2>0$ とする。このとき $\dot\phi>0$。
+以後 $\phi$ が $0$ に戻ろうとすれば $\dot\phi>0$、$\pi$ に達しようとすれば $\dot\phi<0$ なので、
+$Y_2>0$ である限り $0\le\phi<\pi$ が続く。その間 \eqref{eq:cc-imY}より $\dot Y_2>0$ だから
+$Y_2$ は正で増加し続け、$Y_2(p_j)=0$ に収束できない。
+$Y_2<0$ の場合も複素共役により同じである。
+従って $C_j$ 上で $\phi=0$ なら $Y_2=0$、$uv=S+Y+f$ は実数である。
+
+$\{Y,f,uv\in\mathbb R\}$ は流れで保たれるから、このような点の軌道は $p_j$ まで実である。
+$Y_1$ は $p_j$ の近くで負、$Y_1=0$ なら $\dot Y_1>0$ なので軌道に沿って $Y_1<0$ である
+（正になればその後も正のままである）。よって $\arg x$ は $p_j$ のものに等しい。
+$|u|=|v|$ と $uv$ が実であることから $v=\pm\bar u$。
+$p_j$ での Hessian を $\{v=-\bar u\}$、$\{v=\bar u\}$ に制限すると
+$|u|^2$ の係数はそれぞれ $8+2\delta\rho^{-3}>0$、$8-2\delta\rho^{-3}<0$ である。
+\eqref{eq:cc-field}より $v=\mp\bar u$ はともに流れで保たれ、
+$\{v=-\bar u,\,f>0\}$ の点は命題\ref{prop:cc-handles}の証明から $K_j$ に含まれる。
+$K_j\cap C_j=\{p_j\}$ なので残るのは $v=\bar u$ である。
+実の部分 $\{\arg x=(2j+1)\pi/a,\ u=v>0,\ f>0\}$ は二次元の不変集合で、
+そこでの $p_j$ の下降方向は一次元だから、軌道は一本である。
+\end{proof}
+
+\begin{lemma}[一様性]\label{lem:cc-uniform}
+$\kappa\to0$ で次が成り立つ。
+\begin{enumerate}
+\item $C_j\cap\{|x|=2R\}$ 上で $\Phi_\kappa\le h_1$ となる、$\kappa$ によらない $h_1$ がある。
+従って $h_0>h_1$ と取れば、付着球面 $\Lambda_j=C_j\cap\partial V_\kappa$ が定まり $\{|x|>2R\}$ に入る。
+\item $\partial V_\kappa$ の中で $\Lambda_j$ と $\{u>0,\ f>0\}$ は、
+一点で $\kappa$ について一様に横断的に交わる。それ以外の部分で両者の距離は下に一様に抑えられる。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) $C_j$ 上で $\Phi_\kappa\le\Phi_\kappa(p_j)$ であり、$\kappa^2\rho^{-2}\to0$ より $|Y|\le S+o(1)$、
+$|f|\ge c\kappa$ である。
+$|f|$ が大きいと $|w|^2=2|uv|\le2(|f|+2S+1)$ から $|f|^4/(\delta P)$ は一に近い。
+\eqref{eq:cc-flow}より $\frac{d}{dt}|f|\ge|f|-3S-1>0$ となって $p_j$ に戻れないから、
+$C_j$ 上で $|f|\le F_0$（$F_0$ は一様）。$w$ も一様に有界である。
+
+$|Y|\le S/2$ かつ $|f|\le S/4$ の範囲では $|uv|\ge S/4$ なので $P\ge S/8$ であり
+\[
+ \frac{d}{dt}\log|f|\le-1+C|f|^3,\qquad
+ \frac{d}{dt}\log|Y|=1+O(\kappa^2/|Y|)
+\]
+となる。$|x|\ge2R$ では $\kappa^2/|Y|=O(\kappa)$ だから、時間を逆にたどると $|Y|$ は単調に減る。
+$|Y|=S/2$ から $|Y|=\kappa(2R)^a$ までの間に $|f|$ は $c\kappa^{-1}$ 倍以上になるか、
+それ以前に一様な正の値に達する。後者の場合、その後も小さい $|f|$ は時間を逆にたどると増える。
+従って $|x|=2R$ では $|f|$ は下に一様に抑えられ、$\Phi_\kappa$ は一様に有界である。
+
+(2) $C_j$ には $(u,v)\mapsto(e^{\ii t}u,e^{-\ii t}v)$ が作用するので、
+$u$ の偏角の方向は $\{u>0\}$ に一様に横断する。残る一つの方向を
+実軌道に沿う \eqref{eq:cc-imY}--\eqref{eq:cc-phi}の線形化で調べる。
+$\alpha,\beta$ を $f_2=\operatorname{Im}f$ と $Y_2$ の一次変分とし、$c_f=f^4/(\delta P)$、
+$Q=2S+Y+3f>0$ とおくと
+\[
+ \dot\beta=(1+\kappa^2/P)\beta+3\kappa^2\alpha/P,\qquad \dot\alpha=(3c_f-1)\alpha+c_f\beta .
+\]
+命題\ref{prop:cc-sign}の議論から、$C_j$ に接する解では $\alpha>0$ なら $\beta\le0$ である。
+$s=-\beta/|Y|$ とすると
+\[
+ \dot s=\frac{\kappa^2}{P}\Big(1+\frac{Q}{|Y|}\Big)s-\frac{3\kappa^2}{P|Y|}\alpha .
+\]
+$|Y|\ge S/2$ の範囲で $A=6/S$ とする。$Q\ge S/2$ なので $s\ge A\alpha$ なら $\dot s\ge0$ である。
+$s=A\alpha$ では $3c_f\le Ac_f|Y|$ より $\dot\alpha<0$ なので、$\{s\ge A\alpha\}$ は正の時間で保たれる。
+そこから $p_j$ には収束しない。従って $s<A\alpha$ である。
+$|Y|\le S/2$ では $\kappa^2/(P|Y|)$ の時間積分が $O(\kappa)$ で、
+$\alpha/f$ は $\frac{d}{dt}(\alpha/f)=\frac{f^3}{\delta P}\big(\beta-(2S+Y)\alpha/f\big)\le0$ により
+時間を逆にたどると減らず、$f$ は (1) のように大きくなる。
+よって $\partial V_\kappa$ 上でも $s\le A'\alpha$ が一様に成り立つ。
+$\Lambda_j$ の接方向で $\arg x$ の変分は $s$ の定数倍だから、
+$f_2$ がこの方向の一様な座標となり、横断性は一様である。
+
+最後の主張を示す。$\Lambda_j$ の点の列で $\phi\to0$ とする。
+$\phi>0$ なら軌道に沿って $Y_2<0$ であり、\eqref{eq:cc-phi}より $\phi<\pi/2$ の範囲で
+$\phi$ は正の時間で減少する。従って軌道全体で $\phi$ は小さく、上の線形化の評価が使えるので
+その点は実軌道の $S^1$ 軌道に近づく。$u>0$ に近ければ上の交点に近い。
+\end{proof}
+図式的には、$C_j$ の $S^1$ 商は半円板で、$\phi\ne0$ の軌道は全て
+ファイバー $F=\{uv\ne S\}$ の極小点 $f=-S,\ w=0$ の側へ、実軌道だけが
+$F$ の鞍点円 $f=(\delta/4)^{1/3}$ の側へ落ちる。
+付着球面の $F$ への射影は、$f=-S$ から $f=0$ を一周して戻る道の上の
+はめ込まれた球面である。\texttt{scripts/check\_ak\_cocores.py} で
+\eqref{eq:cc-field}と上の符号を数値的に確認できる。
+
+\section{正実切断の回転}\label{sec:cc-rotation}
+\begin{lemma}\label{lem:cc-sections}
+$L_j$ は $X_{a,\kappa}$ と $X_{\lim}$ の閉部分多様体で、$\Phi_\kappa,\Phi_0$ の
+Liouville 場に接し、原始形式の制限は零である。どの $C_i$ とも交わらない。
+\end{lemma}
+\begin{proof}
+$L_j$ 上では $\kappa x^a>0$、$u,v>0$ なので、$H$ は $k=1$ では $1-cd<0$ 以下、
+$k=2$ では $1-d^2-c^3<0$ 以下である。
+従って $x\to0$ で $|b|\to\infty$ となり、$L_j$ は閉である。
+$H$ は実係数だから
+$(x,b,u,v)\mapsto(e^{4\pi\ii j/a}\bar x,e^{-4\pi\ii j/a}\bar b,\bar u,\bar v)$ は
+$\Phi_\kappa$ を保つ反正則対合で、$L_j$ はその固定点集合の連結成分である。
+命題\ref{prop:cc-sign}より $C_i\cap\{f>0\}$ では $\arg x=(2i+1)\pi/a$ なので、$L_j$ は $C_i$ と交わらない。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:cc-main}の証明]
+(1) は命題\ref{prop:cc-handles}と補題\ref{lem:cc-sections}による。
+$X_{\lim}$ には $(x,b)\mapsto(e^{\ii t}x,e^{-\ii t}b)$ が $\Phi_0$ を保って作用し、
+$L_j$ を互いに移す。従って $X_{\lim}$ で $L_j$ は全て同型である。
+
+(2) $h_0>h_1$ とする。$X_{\lim}$ を $V_0$ の完備化とし、停止集合を $\Lambda=\bigcup_i\Lambda_i$ とする。
+$V_0$ と $V_\kappa$ は補題\ref{lem:cc-uniform}の範囲で $C^\infty$ 級に近い写像で同一視する。
+$\Lambda_i$ に沿ってハンドルを付ける操作は関手
+$\mathcal W(X_{\lim},\Lambda)\to\mathcal W(X_{a,\kappa})$ を与え、
+$\Lambda_i$ の linking disk は余芯 $K_i$ に移る \cite[§1.10, §11]{gps}。
+$L_j\cap V_\kappa$ は $L_j$ に移る。$X_{\lim}$ の $L_j$ とこれは停止集合から一様に離れた所で
+$C^\infty$ 級に近いので、停止集合に触れない同位で移り合う。
+
+$X_{\lim}$ で $L_j$ を上の作用で回し、
+$L^{(\vartheta)}=\{\arg x=\vartheta,\ u>0,\ uv>S\}$ を $\vartheta=2\pi j/a$ から
+$2\pi(j+1)/a$ まで動かす。これは $L_j$ から $L_{j+1}$ への円錐的な完全同位である。
+補題\ref{lem:cc-uniform}と命題\ref{prop:cc-sign}により、その無限遠の境界は
+$\vartheta$ が $(2j+1)\pi/a$ に近い一つの時刻に、$\Lambda_j$ の一点を横断的に通過し、
+他の時刻と他の $\Lambda_i$ では停止集合に触れない。
+通過点では $|x|\ge2R$ なので、回転の接触 Hamiltonian は $x\partial_x\psi>0$ の正の倍数であり、
+通過は正の向きである（$x\to0,\ b\to\infty$ の端では負になるが、そこに停止集合はない）。
+停止集合に触れない同位は対象の同型を与えるから、
+\cite[Theorem 1.10]{gps} により $\mathcal W(X_{\lim},\Lambda)$ に
+$L_{j+1}\to L_j\to D_j\to$ という完全三角がある。$D_j$ は通過点での linking disk である。
+付着の関手で移せば \eqref{eq:cc-triangle}となる。
+
+(3) 三角から $K_0$ の等式が従う。$\mu_a$ の作用 $(x,b)\mapsto(\xi x,\xi^{-1}b)$ は
+$\Phi_\kappa$ と次数付けを保ち $K_j$ を推移的に置換するので、
+一つが零なら全てが零で、\eqref{eq:cc-localization}により二つの wrapped 圏が同値になる。
+両空間は厳密な log CY である。$X_{a,\kappa}$ では
+\cite[定理\xr{ak-pencil}{th:one-infinite}]{AKpencil} の二回のブローアップを使う。
+そこでの $A(x)=S+\kappa x^a$ への条件は、根が単純で零でないことと、$S$ が $uv|_E$ の正則値であることだけでよい。
+$X_{\lim}$ では $A=S$ が定数なので、$(x,y)=(\infty,\infty)$ での細分を省く以外は同じ構成である。
+従って周期巡回ホモロジーは偶奇を三ずらした
+$H^*(-;\C)$ を周期化したものになる \cite[Lemma 5.28]{pom}。
+次の補題で偶奇の次元が異なるから矛盾である。
+\end{proof}
+
+\begin{lemma}\label{lem:cc-betti}
+両空間の整数ホモロジーは自由で、Betti 数は
+\[
+ \begin{array}{c|cccc}
+ &b_0&b_1&b_2&b_3\\\hline
+ X_{\lim}&1&1&1&q+k\\
+ X_{a,\kappa}&1&1&0&a+q+k-1
+ \end{array}
+\]
+である。
+\end{lemma}
+\begin{proof}
+$D_0=\{uv=S\}\cap M$ は $u\ne0$ 上 $x\beta=P(u)$ と書ける。
+$\beta$ は $b$ に $u$ の冪を掛けたもの、$P$ は次数 $q$ の多項式で、
+$S$ が正則値だから根は単純で零でない。$x=0$ の $q$ 本の直線の補集合は二次元トーラスで、
+直線の法円は全て $x$ の周回だから $H_1(D_0)=\Z$、$H_2(D_0)=\Z^q$。
+$D_\kappa=\{f=0\}$ では $u=0$ の $a$ 本の直線が加わり、その法円が $u$ の周回を与えるので
+$H_1(D_\kappa)=0$、$H_2(D_\kappa)=\Z^{a+q-1}$。
+$M$ の matching sphere は $D_0$ を避けるから $H_3(M)\to H_1(D_0)$ は零である。
+$H_1(M)=H_2(M)=0$ と Thom 列から表を得る。
+\end{proof}
+三角から得た関係 $\sum_j[K_j]=0$ は、この表と
+$H^3(X_{a,\kappa},X_{\lim})=\Z^a\to H^3(X_{a,\kappa})$ の核の階数が
+$b_2(X_{\lim})-b_2(X_{a,\kappa})=1$ であることに合っている。
+
+\begin{proof}[定理\ref{thm:cc-reduction}の証明]
+\eqref{eq:cc-triangle}より $K_j\in\thick(L_0,\ldots,L_{a-1})$ なので、
+\eqref{eq:cc-localization}の両辺を切断の像で割ればよい。
+$X_{\lim}$ では $L_j$ は全て同型である。
+matching sphere $Q$ 上では $|uv|<S$、$L_j$ 上では $uv>S$ だから両者は交わらず、
+$HW^*(L_j,Q)=HW^*(Q,L_j)=0$ である。従って商での $Q$ への射、$Q$ からの射は元の圏のものに等しい。
+\end{proof}
+
+\section{一つの切断と一つの余芯}\label{sec:cc-one}
+$a=1$ とし $\mathcal A=HW^*(L,L)$ と書く。
+
+\begin{corollary}\label{cor:cc-koszul}
+$\mathcal A$ が次数零に集中する可換環であるとする。
+$r\in\mathcal A$ を\eqref{eq:cc-triangle}の射とする。$r$ は可逆でない。
+$r$ が零因子でなければ
+\[
+ HW^*(K,K)\simeq \mathcal A/(r)\ \oplus\ \mathcal A/(r)[-1].
+\]
+また $X_{\lim}$ での自己射は $HW^*(L,L)_{X_{\lim}}\simeq\mathcal A[r^{-1}]$ である。
+\end{corollary}
+\begin{proof}
+$K\ne0$ より $r$ は可逆でない。$\thick(L)\simeq\operatorname{Perf}(\mathcal A)$ の中で
+$K=\operatorname{Cone}(r)$ なので第一の式は Koszul 複体の計算である。
+$\operatorname{Cone}(r)$ による商での自由加群の自己射は、$r$ 倍による帰納極限である。
+\end{proof}
+一般の実係数で、$L$ は $\mathcal A\simeq SH^0(X_{1,\kappa})$ を満たす homological section になる
+\cite[定理\xr{ak-a2-hms}{th:one-homological-section}]{AKhms}（相対正規化の独立点検が残る）。
+その場合、上の仮定のうち次数と可換性は満たされる。
+
+\paragraph{円周作用との整合}
+$\kappa=0$ でだけ $X_{\lim}$ に円周作用 $(x,b)\mapsto(e^{\ii t}x,e^{-\ii t}b)$ が現れる。
+その Seidel 型の単元は $L$ を一周回す操作であり、\eqref{eq:cc-triangle}の構成から $r$ の像と同じものである。
+$X_{1,\kappa}$ でも $r$ は定義されるが可逆でなく、その障害がちょうど $K$ である。
+すなわち、円周作用が壊れる分だけ余芯が増える。
+
+\section{$x\ne0$ の開部分}\label{sec:cc-local}
+$U_{a,\kappa}$ では \eqref{eq:cc-potential}の $T$ を $|x|^{-2}$ に替えた
+\[
+ \Phi^U_\kappa=\psi+4|w|^2+\theta|x|^{-2}+\delta|f|^{-2}
+\]
+を使う。$|x|\ge2R$ では $\Phi_\kappa$ と一致する。
+
+\begin{proposition}\label{prop:cc-same}
+$K_j,L_j,C_j$ とその近傍の Liouville 構造は $|x|\ge2R$ で両空間に共通である。
+命題\ref{prop:cc-handles}と三角\eqref{eq:cc-triangle}は $U_{a,\kappa}$ と
+$U_{\lim}=X_{\lim}\setminus\{x=0\}$ でも、同じ部分多様体 $K_j,L_j$ について成り立つ。
+\end{proposition}
+\begin{proof}
+変わるのは補題\ref{lem:cc-inner}だけである。$|x|\le R$ での臨界方程式は
+$x\psi_x-|x|^{-2}=-aYG$、$4\bar w=G(v,u)$ となる。
+$G$ が有界なら第一式から $x$ は零に近づかない。$N\to\infty$ なら $|G|=4$、$|u|=|v|$ で、
+$f\sim uv\to\infty$ から $G\to0$ となり矛盾する。
+$|G|\to\infty$ なら第二式から $w=0$ で、$uv\to S$ に反する。
+$R\le|x|\le2R$ は前と同じである。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:cc-local}の証明]
+写像 $(x,u,v)\mapsto(x^a,u,v)$ は $U_{a,\kappa}\to U_{1,\kappa}$ のエタール $\mu_a$ 被覆である。
+$L_j,K_j$ は $a=1$ の $L,K$ の逆像の成分である。
+\cite[Proposition 5.30, Corollary 5.31]{pom} により、$a=1$ の正実切断 $L$ は $\mathcal R$ に、
+その持ち上げは $\mathcal R\otimes\chi^{\,j}$ に対応する。
+実際 $q_1=\kappa x/S,\ q_2=f/S$ とすれば $u(v/S)=1+q_1+q_2$ であり、
+$L$ は $q_1,q_2,u>0$ で与えられる。
+
+$a=1$ とする。$L$ は可縮なので Floer 複体は $H_1(U_{1,\kappa})=\Z^2$ で次数付けられ、
+$z_0,z_1,z_2$ の重みは和が零で、どの二つも格子の基底をなす。
+重み零の部分は $\C[t^{\pm1}]$、$t=z_0z_1z_2-1$ である。
+\eqref{eq:cc-triangle}を普遍アーベル被覆に持ち上げると、$L$ を一周回したものは
+$x$ の周回だけずれた持ち上げなので、$r$ は原始的な重み $\epsilon$ の斉次元である。
+
+$U_{\lim}\simeq\C^*_x\times\{uv\ne S\}$ で、$L$ は積の正実切断である。
+\cite{pom} と K\"unneth により
+\[
+ \mathcal R[r^{-1}]\simeq HW^*(L,L)_{U_{\lim}}\simeq
+ \C[\ell^{\pm1},p,q,(pq-1)^{-1}].
+\]
+第一の同型は系\ref{cor:cc-koszul}と同じ議論による。
+定数を除く単元群の階数は $\mathcal R$ で一、右辺で二だから、$r$ を割る素元は同伴を除いて一つである。
+$r=z^{m}g(t)$（$z^m$ は単項式、$g$ は Laurent 多項式）と書く。
+$c\ne0,-1$ の素元 $t-c$ が $r$ を割るなら、$z^m$ は単元、すなわち定数となり、重みが零でないことに反する。
+$t+1=z_0z_1z_2$ なので、残るのは $r=(\text{単元})\cdot z_i^n$ である。
+重み $n\operatorname{wt}(z_i)=\epsilon$ は原始的だから $n=1$。
+番号を付け替えて $i=0$ とすれば $K\simeq\mathcal R/(z_0)$ である。
+一般の $a$ では $\mu_a$ が $x$ の周回を $a$ で割った余りで作用するので、
+$z_0$ の指標は恒等指標またはその逆、$z_1,z_2$ の一方は自明な指標を持つ。
+$K_j$ は $\mathcal R\otimes\chi^{j+1}\to \mathcal R\otimes\chi^{j}$ の錐として主張の形になる。
+最後の主張は $\mathcal R/(z_0)=\C[z_1,z_2]$ と一次の正則列の計算である。
+\end{proof}
+
+\section{残る問題}\label{sec:cc-open}
+\begin{enumerate}
+\item $\mathcal W(X_{\lim})$ の生成元を求めること。定理\ref{thm:cc-reduction}により、
+$X_{a,\kappa}$ の全 HMS に必要な追加の対象は全てここから来る。
+$X_{\lim}$ は円周作用を持ち、$F=\{uv\ne S\}$ 上の円錐曲線束 $xb=H$ でもある。
+\item 環 $\mathcal A=HW^0(L,L)$ と元 $r$ の決定。
+$\mathcal A\simeq SH^0(X_{1,\kappa})$ ならば、$r$ は $x\to0,\ b\to\infty$ の端を一周する
+theta 元 $p_-$ に当たると予想する（\cite[定理\xr{ak-a2-hms}{th:one-zero-ring}]{AKhms} の記号）。
+\item $a>1$ での $HW^*(L_i,L_j)$ と、一般の鉛筆 $uv=S+B(x)$ への移送。
+本稿の $B(x)=\kappa x^a$ は $B'(0)=0$ なので、特殊値を含む鉛筆の議論
+\cite{AKpencil} にそのまま入るわけではない。
+\item 四次元への拡張。$H$ に非退化な二次形式を加えると同じポテンシャルが使える見込みであるが、
+内側の臨界点の評価は確認していない。
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\bibitem{AKpencil} \emph{Milnor ファイバーの既約因子の鉛筆：境界節点の平滑化とモノドロミー}、\href{https://github.com/uedakazushi/toric4-mirror/blob/main/papers/ak-pencil.tex}{関連論文、研究草稿}。
+\bibitem{AKhms} \emph{三次元 $A_2$ 型 Milnor ファイバーの開部分の wrapped 圏}、\href{https://github.com/uedakazushi/toric4-mirror/blob/main/papers/ak-a2-hms.tex}{関連論文、研究草稿}。
+\bibitem{pom} D. Pomerleano, \emph{Intrinsic mirror symmetry and categorical crepant resolutions}, \href{https://arxiv.org/abs/2103.01200}{arXiv:2103.01200}, Theorems 1.2, 2.1, 2.3, Definitions 4.3--4.4, Lemmas 4.5, 4.17, Remark 4.23, Propositions 1.7, 5.18, 5.23, Lemma 5.25, Cor. 5.19, §5.2.1, Lemmas 5.27--5.28, Proposition 5.30, Corollary 5.31, Example 5.1.
+\bibitem{gps} S. Ganatra, J. Pardon, V. Shende, \emph{Sectorial descent for wrapped Fukaya categories}, \href{https://arxiv.org/abs/1809.03427}{arXiv:1809.03427}, K\"unneth theorem and §11.1, Proposition 11.2.
+\bibitem{ce} K. Cieliebak, Y. Eliashberg, \emph{From Stein to Weinstein and Back: Symplectic Geometry of Affine Complex Manifolds}, AMS Colloquium Publications 59, 2012.
+\end{thebibliography}
+\end{document}

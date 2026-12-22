@@ -1,0 +1,63 @@
+% 全論文に共通の前文。論文ごとの原稿は \documentclass の直後に \input{common/preamble} する。
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[top=23mm,bottom=24mm,left=24mm,right=24mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\definecolor{navy}{HTML}{145276}
+\definecolor{inkblue}{HTML}{164C68}
+\definecolor{vermilion}{HTML}{AD4129}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\newtheorem{conjecture}[theorem]{予想}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{example}[theorem]{例}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+% \paragraph は番号なしの短い段落見出し。ltjsarticle の sectioning と
+% amsthm の trivlist を入れ子にしないため、自前で定義する。
+\renewcommand{\paragraph}[1]{%
+  \par\medskip\noindent\textbf{#1}\enspace\ignorespaces}
+
+\newcommand{\kk}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{(\mathbb C^*)}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Oo}{\mathcal O}
+\newcommand{\D}{\mathcal D}
+\newcommand{\dlog}{\mathrm d\log}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\radic}{\operatorname{rad}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Tw}{\operatorname{Tw}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\br}[1]{\left[#1\right]}
+\newcommand{\tpi}{(2\pi\ii)}
+\newcommand{\ord}{\operatorname{ord}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+
+% 他の論文の番号。\xr{論文のファイル名}{ラベル}
+% 値は common/xref-data.tex にあり、scripts/xref.py が各論文の aux から作る。
+\makeatletter
+\newcommand{\xr}[2]{\ifcsname xr@#1@#2\endcsname
+  \csname xr@#1@#2\endcsname
+  \else\textbf{??}\@latex@warning{Reference `#1:#2' undefined in xref-data}\fi}
+\makeatother
+\InputIfFileExists{common/xref-data}{}{}
