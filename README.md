@@ -33,6 +33,8 @@ wrapped 深谷圏のミラー対称性を、二つの方向から調べる研究
 - 短く読めるのは **ak-cocores**。
 - 四次元の小解消のコンパクトな対象に興味があれば toric4-spheres、次に toric4-points。
 
+論文にする前の予想は [ノート](01_research_notes.md) にあります。二枝の相対懸垂と特異値での同変深谷圏の比較は [こちら](notes/equivariant-suspension.md) です。
+
 ## 構成
 
 ```

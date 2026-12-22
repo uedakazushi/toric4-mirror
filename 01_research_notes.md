@@ -11,6 +11,7 @@
 | toric4-points | [Yoneda 判定・局所系・immersed 模型](notes/toric4-points.md) |
 | toric4-filling | [相対充填と曲率](notes/toric4-filling.md) |
 | cyclic-filling | [懸垂・全余芯の延長・閉弦入力](notes/cyclic-filling.md) |
+| 複数の論文にまたがる予想 | [相対懸垂と特異値での同変深谷圏、半球面的捻り](notes/equivariant-suspension.md) |
 | ak-logcy | [分類と既存結果](notes/ak-logcy.md) |
 | ak-pencil | [曲面族・特殊値・周回](notes/ak-pencil.md) |
 | ak-a2-hms | [局所チャートと充填核](notes/ak-a2-hms.md) |
