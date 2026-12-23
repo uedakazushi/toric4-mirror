@@ -3,7 +3,7 @@
 \input{common/preamble}
 \title{三次元 log Calabi--Yau 多様体の正実切断と\\$K_0$ で見えない余芯}
 \author{}
-\date{2026年12月23日\quad v0.2\quad 研究草稿}
+\date{2026年12月23日\quad v0.3\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -17,7 +17,7 @@ $\kappa\to0$ で指数三の Weinstein ハンドルが $a$ 個外れる。
 この余芯が零でないのに整数係数の $K_0$ で零になる理由はここにある。
 $x\ne0$ の開部分では、同じ余芯がミラーの座標平面の構造層に対応する。
 生成の問題は、余芯を持たない $a$ によらない空間に帰着する。
-さらに $a=1$ と極限の空間で、固有対象の数値的 Grothendieck 群を交叉形式として決定する。
+さらに固有対象の数値的 Grothendieck 群を交叉形式として決定する。
 $A_2$ 型では、滑らかな幾何的ミラーはちょうど一つのコンパクトな素因子 $D$ を持ち、
 $D$ と曲線の交点数の最大公約数は一でなければならない。
 \end{abstract}
@@ -107,7 +107,10 @@ $\mu_a$ 指標部分であり、次数 $0,1$ に集中する。
 $k=1$ で零、$k=2$ でユニモジュラな階数二の交代格子となる（定理\ref{thm:cc-proper}）。
 帰結として、$A_2$ 型の滑らかな幾何的ミラーにはコンパクトな素因子がちょうど一つあり、
 それは $\mathbb P^2$ や $\mathbb P^1\times\mathbb P^1$ ではない（系\ref{cor:cc-mirror}）。
-余芯 $K$ は零でないが、どの固有対象とも Euler 数が零である。
+$a=1$ の余芯 $K$ は零でないが、どの固有対象とも Euler 数が零である。
+これに対し $a\ge2$ では、除いた曲面の $x$ 方向の matching sphere の管 $T_j\cong S^2\times S^1$ が
+余芯を検出する（系\ref{cor:cc-detect}）。$x\ne0$ の開部分では、$T_j$ は $\mu_a$ の固定軸上の点層の
+指標成分、すなわち分数ブレーンに移る（命題\ref{prop:cc-fractional}、同変な管の構成を仮定）。
 
 \paragraph{方法}
 無限遠で $b$ を切り離したポテンシャルを使うと、逃げる臨界点は初等的に求まり、
@@ -612,8 +615,70 @@ $\varphi$ は加法的で、$\varphi_P\in\operatorname{rad}$ なら $\chi(P,-)$ 
 証明に使うのは Lazarev の二つの主張と、一方がコンパクトな対の Floer 双対性だけである。
 Calabi--Yau 構造や周期巡回ホモロジーの比較は使わない。
 
+$a\ge2$ では、$H_3(X_{a,\kappa})$ のうち $V_\kappa$ から来ない $a-1$ 個の類を、
+除いた曲面 $D_\kappa=M\cap\{f=0\}$ の $x$ 方向の matching sphere の管で実現する。
+$x_j$ を $S+\kappa x^a=0$ の根で $\arg x_j=(2j+1)\pi/a$ となるものとし（$j\in\Z/a$）、
+$\gamma_j$ を円 $|x|=(S/\kappa)^{1/a}$ 上の $x_j$ から $x_{j+1}$ への正の向きの弧とする。
+$L_i$ の $f\to+0$ での境界を $\ell_i=\{\arg x=2\pi i/a,\ u>0\}\cap D_\kappa$ と書く。
+$\overline L_i=L_i\cup\ell_i$ は $M$ の中の境界付き部分多様体である
+（$(|x|,u,f)$ を $f\ge0$ まで使った径数表示による）。
+
+\begin{lemma}\label{lem:cc-tubes}
+$a\ge2$、$\kappa>0$ は十分小とする。
+\begin{enumerate}
+\item $\Sigma_j=\{x\in\gamma_j,\ |u|=|v|\}\cap D_\kappa$ は、$D_\kappa$ の標準 Stein 型の代表に対する
+Lagrangian 球面である。
+\item $X_{a,\kappa}$ に閉じた完全 Lagrangian $T_j\cong S^2\times S^1$ があり、
+$\Omega_M/f$ で整数次数付き、spin で、$M$ の中で $\Sigma_j$ の法円板束の境界とホモローグである。
+\item 交叉数は、向きで決まる符号 $\epsilon_j=\pm1$ を用いて
+\[
+ T_j\cdot L_i=\epsilon_j\,\delta_{i,j+1},\qquad
+ T_j\cdot K_i=-\epsilon_j\,(\delta_{i,j}-\delta_{i,j+1}).
+\]
+\item $H_3(X_{a,\kappa};\Z)$ は $H_3(V_\kappa;\Z)$ の像と $[T_0],\dots,[T_{a-2}]$ で生成される。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) $|x|\ge2R$ では $D_\kappa$ 上のポテンシャル $\psi+4|w|^2$ は
+$(u,v)\mapsto(e^{\ii t}u,e^{-\ii t}v)$ で不変で、$D_\kappa\cap\{|x|\ge2R\}$ は
+$x$ を座標とする $\{uv=S+\kappa x^a\}$ である。運動量写像は $|u|^2-|v|^2$ の定数倍で、
+その零点集合の商は $x$ 平面である。$\gamma_j$ は $S+\kappa x^a$ の単根を結ぶ埋め込まれた弧なので、
+その上の円の掃引 $\Sigma_j$ は滑らかな Lagrangian 球面である（matching sphere）。
+$\kappa$ が小さいと $|x_j|>2R$ なので $\gamma_j$ はこの範囲にある。
+
+(2) $S$ が十分大きく $\kappa$ が十分小さければ、$M$ の exhaustion の臨界点を含む劣位集合は
+$D_\kappa$ と交わらない。従って \cite[命題\xr{ak-a2-hms}{prop:one-intermediate-removal}]{AKhms} と
+\cite[補題\xr{ak-a2-hms}{lem:one-normal-domain}]{AKhms} を $Y=M$、$D=D_\kappa$ に適用できる。
+$\Sigma_j$ を含む $D_\kappa$ のコンパクト Liouville 部分領域 $K_D$ を取り、
+積型部分領域 $K_D\times D^*S^1$ の中で $T_j=\Sigma_j\times(\text{零切断})$ とする。
+法円の Maslov 数は $\nu=1$ なので零である。得られた $M\setminus D_\kappa$ の Weinstein 型の代表は
+$\Phi_\kappa$ のものと Stein ホモトピーで結ばれ \cite[Proposition 11.22]{ce}、
+完備化の間の完全シンプレクティック同型 \cite[Proposition 11.8]{ce} は閉じた完全 Lagrangian を
+閉じた完全 Lagrangian に移し、ホモロジー類を保つ。
+
+(3) $N$ を $M$ の中の $\Sigma_j$ の小さい法円板束とすると $\partial N$ は $T_j$ とホモローグで、
+$N\cap D_\kappa=\Sigma_j$ である。$\partial\overline L_i=\ell_i$ なので
+$T_j\cdot L_i=\pm N\cdot\ell_i=\pm\Sigma_j\cdot_{D_\kappa}\ell_i$（符号は次元だけで決まる）。
+$\Sigma_j$ 上で $\arg x$ が $2\pi i/a$ になるのは $i=j+1$ の弧の中点だけで、
+そこでは $uv>0$、$|u|=|v|$、$u>0$ から $u=v$ の一点に限る。$\Sigma_j$ は弧の向きと
+円の向き、$\ell_{j+1}$ は $|x|$ と $|u|$ の向きに張られ、和は接空間全体なので横断的である。
+閉じた完全 $T_j$ との Euler 数は交叉数に等しく \cite[Example 1.7]{laz}、
+三角 \eqref{eq:cc-triangle} から $T_j\cdot K_i=T_j\cdot L_i-T_j\cdot L_{i+1}$ である。
+幾何的にも、$\Sigma_j$ は端の二つの節点でだけ $K_j,K_{j+1}$ の境界 $\{v=-\bar u\}$ と横断的に交わる。
+
+(4) $X=X_{a,\kappa}$、$V=V_\kappa$ とすると、補題\ref{lem:cc-betti}より $H_2(X)=0$ で
+\[
+ 0\to H_3(V)\to H_3(X)\to H_3(X,V)\simeq\Z^a\xrightarrow{\ \partial\ }H_2(V)\to0 .
+\]
+$H_3(X,V)$ の座標は余芯 $K_i$ との交叉数である。$\mu_a$ の作用 $(x,b)\mapsto(\xi x,\xi^{-1}b)$ は
+$\Phi_\kappa$ を保ち $\Lambda_i$ を巡回させる。$V_\kappa$ は $V_0$ の小さい変形で、
+$V_0$ では $\mu_a$ は連結な円周作用の部分群なので、ホモロジーに自明に作用する。
+従って $\partial e_i=[\Lambda_i]$ は $i$ によらず、全射性から $H_2(V)\simeq\Z$ の生成元である。
+$\ker\partial=\{\sum c_i=0\}$ は $e_j-e_{j+1}$ で生成され、(3) より $T_j$ の像は $\pm(e_j-e_{j+1})$ である。
+\end{proof}
+
 \begin{theorem}\label{thm:cc-proper}
-$X$ を $X_{\lim}$ または $X_{1,\kappa}$（$\kappa>0$ は十分小）とする。
+$X$ を $X_{\lim}$ または $X_{a,\kappa}$（$a\ge1$、$\kappa>0$ は十分小）とする。
 $H_3(X;\Z)$ は閉じた完全 Lagrangian で整数上張られ、
 固有対象の数値的 Grothendieck 群は
 \[
@@ -621,7 +686,7 @@ $H_3(X;\Z)$ は閉じた完全 Lagrangian で整数上張られ、
  \begin{cases}0&(k=1),\\ \big(\Z^2,\ \begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}\big)&(k=2)\end{cases}
 \]
 である。$k=2$ では $M$ の二つの三球面の類が基底をなす。
-特に余芯 $K$（$a=1$）は零でないが、全ての固有対象 $P$ について $\chi(P,K)=0$ である。
+特に $a=1$ の余芯 $K$ は零でないが、全ての固有対象 $P$ について $\chi(P,K)=0$ である。
 \end{theorem}
 \begin{proof}
 補題\ref{lem:cc-betti}の証明のように $D_0=X\cap\{uv=S\}$ は
@@ -636,17 +701,21 @@ $M$ の $k$ 個の matching sphere は $D_0$ と交わらない。$H_4(M)=0$ と
 $H_3(M)\to H_1(D_0)$ が零であることから
 $H_3(X_{\lim};\Z)=\operatorname{tube}H_2(D_0)\oplus H_3(M)$ となり、全体が実現される。
 
-管同士は法半径を変えると交わらず、管と $M$ の球面も交わらない。
-従って根基は管の像を含み、$H/\operatorname{rad}$ は $H_3(M)$ の交叉形式で決まる。
+$X_{a,\kappa}$ は、命題\ref{prop:cc-handles}の $V_\kappa$（$V_0$ の小さい変形）に
+三ハンドルを $a$ 個付けたものの完備化である。$V_0$ 内の閉じた完全 Lagrangian は Moser 変形で
+$V_\kappa$ に移り、$X_{a,\kappa}$ の中でも閉じた完全 Lagrangian である。
+$a=1$ では $H_3(X,V)\simeq\Z\to H_2(V)\simeq\Z$ が、補題\ref{lem:cc-betti}により $b_2$ が $1$ から $0$ に
+下がるので単射であり、$H_4(X,V)=0$ と合わせて $H_3(V;\Z)\to H_3(X_{1,\kappa};\Z)$ は同型である。
+$a\ge2$ では補題\ref{lem:cc-tubes}(4) により、$V_\kappa$ の閉じた完全 Lagrangian と $T_0,\dots,T_{a-2}$ で
+$H_3(X_{a,\kappa};\Z)$ が生成される。
+
+いずれの場合も、除いた曲面を $D$ とすると $H_3(X;\Z)=\operatorname{tube}H_2(D)\oplus H_3(M)$ である。
+管の類どうしは法半径を変えて交わらないように動かせ、$M$ の球面は $D$ の近傍と交わらない。
+従って根基は管の部分で、$H/\operatorname{rad}$ は $H_3(M)$ の交叉形式を持つ。
 $k=1$ では一つの三球面の自己交叉が零なので全体が根基、
 $k=2$ では二つの球面の交叉が $\pm1$ である \cite[定理\xr{ak-a2-hms}{th:one-a2-compact}]{AKhms}。
-
-$X_{1,\kappa}$ は、命題\ref{prop:cc-handles}の $V_\kappa$（$V_0$ の小さい変形）に
-三ハンドルを一つ付けたものの完備化である。$V_0$ 内の閉じた完全 Lagrangian は Moser 変形で
-$V_\kappa$ に移り、$X_{1,\kappa}$ の中でも閉じた完全 Lagrangian である。
-$H_3(X,V)\simeq\Z\to H_2(V)\simeq\Z$ は、補題\ref{lem:cc-betti}により $b_2$ が $1$ から $0$ に下がるので単射である。
-$H_4(X,V)=0$ と合わせて $H_3(V;\Z)\to H_3(X_{1,\kappa};\Z)$ は同型である。
-従って命題\ref{prop:cc-euler}が両方に適用できる。
+$M$ の球面自身が固有対象なので $\varphi$ の像は $H/\operatorname{rad}$ 全体であり、
+命題\ref{prop:cc-euler}から主張の格子を得る。
 最後の主張は $[K]=0$（定理\ref{thm:cc-main}）と $\chi(P,-)$ の加法性による。
 \end{proof}
 
@@ -664,6 +733,8 @@ $\C$ 線形な同値 $\operatorname{Perf}\mathcal W(X)\simeq\operatorname{Perf}(
 $\gcd\{D\cdot C\mid C\subset Y^\vee\text{ はコンパクトな曲線}\}=1$。
 特にコンパクトな曲線が全て $D$ に含まれるなら $\gcd\{K_D\cdot C\mid C\subset D\}=1$ であり、
 $D$ は $\mathbb P^2$、$\mathbb P^1\times\mathbb P^1$、$n$ が偶数の Hirzebruch 曲面 $\mathbb F_n$ ではない。
+\item $X=X_{a,\kappa}$ なら $Y^\vee$ の偶数次 Betti 数の和は $a+q+k$、奇数次の和は $1$ である。
+$X=X_{\lim}$ ならそれぞれ $q+k+1$ と $2$ である。
 \end{enumerate}
 \end{corollary}
 \begin{proof}
@@ -699,11 +770,109 @@ $r=0$ の類は $c_1=0$ なので $\operatorname{ch}_2=-c_2$ は整数係数の�
 $C\subset D$ なら随伴公式と $\omega|_D$ の自明性から $D\cdot C=K_D\cdot C$。
 $\mathbb P^2$ では値は $3$ の倍数、$\mathbb P^1\times\mathbb P^1$ と $\mathbb F_{2l}$ では $2$ の倍数である
 （$\mathbb F_n$ でファイバー $f$ と負の切断 $s$ について $K\cdot f=-2$、$K\cdot s=n-2$）。
+
+(3) 周期巡回ホモロジーは、$\mathcal W(X)$ では偶奇を三ずらした $H^*(X;\C)$
+\cite[Lemma 5.28]{pom}（定理\ref{thm:cc-main}の証明で用いた）、$\operatorname{Perf}(Y^\vee)$ では
+$H^*_{\rm dR}(Y^\vee)$ を周期化したものである。補題\ref{lem:cc-betti}の表から従う。
 \end{proof}
+
 例えば一点のブローアップを含む del Pezzo 曲面や $\mathbb F_{2l+1}$ は排除されない。
 $k=1$ の結論は、conifold の小解消をミラーとする基準例
 \cite[定理\xr{ak-a2-hms}{th:one-conifold}]{AKhms} と合っている。
 系はスタックや非可換解消には適用しない。
+
+\begin{example}\label{ex:cc-local-f1}
+系の条件を満たす局所模型を挙げる。$D=\mathbb F_1$ を $\mathbb P^2$ の一点ブローアップ、
+$h$ を直線の引き戻し、$E$ を例外曲線とし、$Y=\operatorname{Tot}(K_D)$ の零切断を $i:D\to Y$ とする。
+\[
+ S_1=i_*\mathcal O_E(-1),\qquad S_2=i_*\mathcal O_D(-h)
+\]
+とおく。零切断では $Li^*i_*A=A\oplus A\otimes K_D^{-1}[1]$ なので
+$\operatorname{Ext}^k_Y(i_*A,i_*B)=\operatorname{Ext}^k_D(A,B)\oplus\operatorname{Ext}^{k-1}_D(A\otimes K_D^{-1},B)$ である。
+これから $S_2$ の自己 Ext は $H^*(\mathcal O_D)\oplus H^{*-1}(K_D)=\C\oplus\C[-3]$ である。
+$E$ の法束は $\mathcal O(-1)^{\oplus2}$ なので $S_1$ も球面的である。
+また $h\cdot E=0$、$K_D\cdot E=-1$ から
+$\operatorname{Ext}^*(S_2,S_1)=H^*(\mathcal O_E(-1))\oplus H^{*-1}(\mathcal O_E(-2))=\C[-2]$、
+Serre 双対性から $\operatorname{Ext}^*(S_1,S_2)=\C[-1]$ である。
+従って $S_1,S_2$ の Ext は $M$ の二つの三球面の Floer 群と同じ次数の $A_2$ zigzag をなす。
+さらに $R\Gamma(S_1)=H^*(\mathcal O_{\mathbb P^1}(-1))=0$、$R\Gamma(S_2)=H^*(\mathcal O_{\mathbb P^2}(-1))=0$ である。
+これは、三球面が正実切断 $L$ と交わらず $HW^*(L,Q)=0$ であることに対応する
+（$L$ が構造層に移るように同値を正規化した場合）。
+一方、系の (3) により $Y^\vee$ は $\operatorname{Tot}(K_D)$ そのものではあり得ない。
+\end{example}
+
+\section{$a\ge2$：管による余芯の検出と分数ブレーン}\label{sec:cc-fractional}
+$a=1$ の余芯はどの固有対象とも Euler 数が零だった。$a\ge2$ では次のように変わる。
+
+\begin{corollary}\label{cor:cc-detect}
+$a\ge2$ とする。補題\ref{lem:cc-tubes}の管 $T_j$（$j\in\Z/a$）について
+\[
+ \chi(T_j,L_i)=\epsilon_j\,\delta_{i,j+1},\qquad
+ \chi(T_j,K_i)=-\epsilon_j\,(\delta_{i,j}-\delta_{i,j+1}).
+\]
+従って $[L_0],\dots,[L_{a-1}]$ は $K_0(\operatorname{Tw}\mathcal W(X_{a,\kappa}))\otimes\mathbb Q$ で一次独立であり、
+$[K_0],\dots,[K_{a-1}]$ は階数 $a-1$ の部分空間を張る。その間の関係は $\sum_j[K_j]=0$ だけである。
+$T_j$ は固有対象の間では数値的に零である（定理\ref{thm:cc-proper}の根基に入る）が、余芯を検出する。
+\end{corollary}
+\begin{proof}
+閉じた完全 Lagrangian との Euler 数は交叉数に等しい \cite[Example 1.7]{laz}。
+補題\ref{lem:cc-tubes}(3) は全ての $j\in\Z/a$ で成り立つ。行列 $(\chi(T_{i-1},L_i))_i$ は対角で
+成分は $\pm1$ なので、前半が従う。$(\chi(T_j,K_i))_{0\le j\le a-2}$ の階数は $a-1$ である。
+\end{proof}
+
+$U_{a,\kappa}$ では、管は $\mu_a$ の固定軸上の点層の指標成分、すなわち分数ブレーンに移る。
+$\sigma_i$ を $L_i$ を固定成分に持つ反正則対合（補題\ref{lem:cc-sections}の証明）とする。
+$\sigma_{j+1}$ は $\Sigma_j$ を保ち、$\Sigma_j$ 上の固定点は弧の中点の上の $u=v=\pm(S+\kappa|x|^a)^{1/2}$ の二点である。
+
+\begin{proposition}\label{prop:cc-fractional}
+$a\ge2$ とする。$\Sigma_j$ の小さい近傍に含まれ、$\sigma_{j+1}$ で不変な、$U_{a,\kappa}$ の閉じた完全 Lagrangian
+$T_j^U\cong S^2\times S^1$ で、$\Sigma_j$ の上の小さい法円束に同位なものがあると仮定する。
+このとき定理\ref{thm:cc-local}の同値で
+\[
+ T_j^U\longmapsto \mathcal O_{p_j}\otimes\chi^{\,j+1}[d_j]
+\]
+となる。ここで $p_j$ は $\mu_a$ の固定軸 $\{z_0=z_2=0\}\subset\operatorname{Spec}\mathcal R$ の閉点、$d_j\in\Z$ である。
+\end{proposition}
+\begin{proof}
+$i\ne j+1$ なら $\overline L_i\cap\Sigma_j=\emptyset$ なので、近傍を小さく取れば $T_j^U\cap L_i=\emptyset$。
+$T_j^U$ はコンパクトなので $HW^*(L_i,T_j^U)=0$ である。
+$i=j+1$ とする。$L_{j+1}$ は $\sigma_{j+1}$ の固定成分だから $L_{j+1}\cap T_j^U$ は
+$\sigma_{j+1}|_{T_j^U}$ の固定点に含まれる。法円束の模型では固定点は、$\Sigma_j$ の二つの固定点の上の、
+法円の $\arg f=0,\pi$ の点で、計四点である。$u>0$、$f>0$ を満たすのはそのうち一点だけである。
+固定点 $q$ では $T_qL_{j+1}=\operatorname{Fix}(d\sigma_q)$ で、$q$ は $\sigma|_{T_j^U}$ の孤立固定点なので
+$T_qT_j^U\cap T_qL_{j+1}=0$、すなわち横断的である。よって $HW^*(L_{j+1},T_j^U)\simeq\C[-d_j]$。
+
+$\bigoplus_iL_i$ は $\mathcal W(U_{a,\kappa})$ を生成し、$L_i\mapsto\mathcal R\otimes\chi^i$ である。
+$T_j^U$ の像を $F$ とすると、$\operatorname{RHom}(\mathcal R\otimes\chi^i,F)$ は $R\Gamma(F)$ の $\chi^i$ 成分なので、
+$R\Gamma(F)$ は指標 $\chi^{j+1}$ の一次元である。$\operatorname{Spec}\mathcal R$ はアファインなので
+$F\simeq N[-d_j]$、$N$ は一次元の $\mathcal R\rtimes\mu_a$ 加群である。
+$z_0,z_2$ は指標を $\pm1$ ずらし、$a\ge2$ ではそれは自明でないので、$N$ に零で作用する。
+従って $N=\mathcal O_p\otimes\chi^{j+1}$、$p\in\{z_0=z_2=0\}$ である。
+\end{proof}
+仮定は、\cite[補題\xr{ak-a2-hms}{lem:one-normal-domain}]{AKhms} の構成を
+$Y=\C^*_x\times\C^2_{u,v}$、$D=D_\kappa\cap\{x\ne0\}$ に対し、$\sigma_{j+1}$ で同変に行えば満たされるはずである
+（ポテンシャル $\Phi^U_\kappa$ は $\sigma_{j+1}$ で不変で、Moser の議論は有限群で平均できる）。
+同変性の細部は点検していない。
+
+\paragraph{整合性}
+固定軸上の点 $p$ での接空間の重みは $(1,0,-1)$ である。不変な外積は
+$1,\ e_1,\ e_0\wedge e_2,\ e_0\wedge e_1\wedge e_2$ で張られ、次数付き環として
+\[
+ \operatorname{Ext}^*(\mathcal O_p\otimes\chi^i,\mathcal O_p\otimes\chi^i)
+ =(\Lambda^*T_p)^{\mu_a}\simeq H^*(S^1)\otimes H^*(S^2)=H^*(S^2\times S^1)
+\]
+となり、$HF^*(T_j,T_j)$ と一致する。隣り合う指標の間では
+$\operatorname{Ext}^*(\mathcal O_p\otimes\chi^{i},\mathcal O_p\otimes\chi^{i+1})$ の次元は
+次数 $1,2$ に各一（$a\ge3$）、各二（$a=2$）である。
+A 側では $\Sigma_j$ と $\Sigma_{j+1}$ は一つの節点（$a=2$ では二つ）を共有し、
+零 action の管は節点の上の円で交わると期待される。この円からの Floer 群の総次元も同じ上界を持つ。
+特に $HF^*(T_j,T_{j+1})\ne0$ なら $p_j=p_{j+1}$ である。
+
+$\sum_j[\mathcal O_p\otimes\chi^j]$ は自由な軌道の点層の類である。A 側でこれに当たるのは、
+$D_\kappa$ の中の $x$ の円 $|x|=r$ と $(u,v)$ の円周軌道の積のトーラスの管、すなわち SYZ ファイバー型の $T^3$ である。
+これは各 $L_i$ と一点で交わる。$r$ を $|x_j|$ に近づけるとトーラスは $\Sigma_0,\dots,\Sigma_{a-1}$ の鎖に退化し、
+$T^3$ は $a$ 個の分数ブレーン $T_j$ に分かれる。固定軸 $\{z_0=z_2=0\}$ は
+$\operatorname{Spec}\mathcal R^{\mu_a}$ の $A_{a-1}$ 型特異点の軸であり、これは McKay 対応の分数ブレーンの描像と一致する。
 
 \section{残る問題}\label{sec:cc-open}
 \begin{enumerate}
@@ -716,14 +885,11 @@ theta 元 $p_-$ に当たると予想する（\cite[定理\xr{ak-a2-hms}{th:one-
 \item $a>1$ での $HW^*(L_i,L_j)$ と、一般の鉛筆 $uv=S+B(x)$ への移送。
 本稿の $B(x)=\kappa x^a$ は $B'(0)=0$ なので、特殊値を含む鉛筆の議論
 \cite{AKpencil} にそのまま入るわけではない。
-\item 定理\ref{thm:cc-proper}を一般の $a$ に延ばすこと。
-$H_3(X_{a,\kappa})$ には $H_3(V_\kappa)$ の外に $a-1$ 個の類が加わる。
-これを閉じた完全 Lagrangian で実現する必要がある。候補は $D_\kappa$ の $x$ 方向の
-matching sphere の管である。実現できれば同じ格子が得られる。
-\item 系\ref{cor:cc-mirror}を満たすミラーの構成。候補はコンパクトな曲面 $D$ と、
-$D\cdot C=\pm1$ となる曲線を持つ非アファインな三次元多様体である。
-二つの球面に対応する固有対象は、例えば $\mathcal O_D$ と $\mathcal O_C$ の捻りで、
-その Euler 数が $\pm1$ でなければならない。
+\item 命題\ref{prop:cc-fractional}の同変な管の構成の点検。点 $p_j$ の $z_1$ 座標と、
+$HF^*(T_j,T_{j+1})$ の計算（$p_j$ が全て一致するか）。
+\item 系\ref{cor:cc-mirror}を満たすミラーの構成。例\ref{ex:cc-local-f1}の対は局所的な条件を満たすが、
+Betti 数の条件（系の (3)）から、全体は $\operatorname{Tot}(K_D)$ より大きく、奇数次のコホモロジーを一つ持つ。
+$x\ne0$ の開部分のミラー $\C^3\setminus\{z_0z_1z_2=1\}$ との貼り合わせとして求めたい。
 \item 四次元への拡張。$H$ に非退化な二次形式を加えると同じポテンシャルが使える見込みであるが、
 内側の臨界点の評価は確認していない。
 \end{enumerate}

@@ -1,12 +1,12 @@
 # 研究方針
 
-2026年12月23日 / 研究一式 v0.22
+2026年12月23日 / 研究一式 v0.23
 
 ## 到達点
 
 **六射線の小解消。** [toric4-mirror](papers/toric4-mirror.tex) の定理1.1は、非退化な係数の全域で $\operatorname{Perf}\mathcal W(W_{A,B})\simeq\operatorname{Perf}(Y\setminus V(w-1))$ を与える。最も完成度が高く、公表の第一候補。
 
-**三次元の余芯。** [ak-cocores](papers/ak-cocores.tex) は $X_{a,\kappa}=\{xb=H\}\setminus\{uv=S+\kappa x^a\}$ の余芯を、正実切断の完全三角 $L_{j+1}\to L_j\to K_j$ として決定した。大域の余芯と $x\ne0$ の余芯は同じ部分多様体で、後者の像は座標平面の構造層である。余芯の寄与は切断だけで尽きるので、全圏の生成の問題は $a$ によらない空間 $X_{\lim}$ に移った。 さらに第7節で、固有対象の Euler 形式が $H_3$ の交叉形式に一致することを示し（Lazarev の $K_0$ と Floer 双対だけを使う）、$A_2$ 型の滑らかな幾何的ミラーの形を制限した。
+**三次元の余芯。** [ak-cocores](papers/ak-cocores.tex) は $X_{a,\kappa}=\{xb=H\}\setminus\{uv=S+\kappa x^a\}$ の余芯を、正実切断の完全三角 $L_{j+1}\to L_j\to K_j$ として決定した。大域の余芯と $x\ne0$ の余芯は同じ部分多様体で、後者の像は座標平面の構造層である。余芯の寄与は切断だけで尽きるので、全圏の生成の問題は $a$ によらない空間 $X_{\lim}$ に移った。 さらに第7節で、固有対象の Euler 形式が $H_3$ の交叉形式に一致することを示し（Lazarev の $K_0$ と Floer 双対だけを使う）、$A_2$ 型の滑らかな幾何的ミラーの形を制限した。第8節で、$a\ge2$ では管が余芯を検出し、$x\ne0$ で分数ブレーンに移ることを示した。
 
 **一因子の懸垂。** [標準対の論文](https://github.com/uedakazushi/relative-wrapped-suspension/blob/c2d210fe8e0ad874501203066b52f5412cae8dc5/papers/relative-wrapped-suspension.tex)の定理11.7は共通 brane の相対 wrapped 圏を多項式環上で扱う。一因子の構成の点検と二枝への一般化は [独立の研究方針](https://github.com/uedakazushi/relative-wrapped-suspension/blob/main/00_research_plan.md) に従う。
 
@@ -20,7 +20,7 @@
 | toric4-filling | toric4-mirror, points, spheres, relative-wrapped-suspension（外部） | 相対 wrapped 圏の存在（曲率の同定だけに使う） |
 | ak-logcy | relative-wrapped-suspension（比較のみ） | 三次元の実現定理の幾何 |
 | ak-pencil | ak-logcy | 角の相対比較、Sylvan の制限の比較 |
-| ak-cocores | ak-pencil, ak-a2-hms（log CY 性、系5.1の適用例、第7節の管と三球面） | 内側の臨界点の一様性（補題2.3）、付着球面との横断性（補題3.3）、管の完全性（第7節） |
+| ak-cocores | ak-pencil, ak-a2-hms（log CY 性、系5.1の適用例、第7節の管と三球面） | 内側の臨界点の一様性（補題2.3）、付着球面との横断性（補題3.3）、管の完全性（第7節）、同変な管（命題8.2） |
 | ak-a2-hms | ak-pencil, ak-logcy, relative-wrapped-suspension（外部） | 下記の三種の比較 |
 
 ak-a2-hms の対象の指定は、次の三つに繰り返し依存する。どれかが崩れると、充填核の節は連鎖して見直しになる。
@@ -40,7 +40,7 @@ ak-a2-hms の対象の指定は、次の三つに繰り返し依存する。ど�
 3. **$X_{\lim}$ の全圏。** $X_{\lim}=\{xb=H,\ uv\ne S\}$ の余芯は、曲面 $D_0=\{uv=S\}$ の臨界点に対応する。円周作用で $\mathbb C[\ell^{\pm1}]$ 上の圏と見て、特殊値での振る舞いを求める。ここで生成元が分かれば、全ての $a$ の生成元が揃う。全 HMS には、さらに切断の間の射 $HW^*(L_i,L_j)$ と、持ち上げた生成元との混合積が要る。
 4. **$r$ と theta 元の照合。** $SH^0(X_1)$ の $p_+p_-=F_x$ の定数項を求め、$\mathcal A/(r)$ を決める。
 5. **円周作用と二枝の比較。** [相対懸垂の予想](https://github.com/uedakazushi/relative-wrapped-suspension/blob/main/01_research_notes.md#相対懸垂と特異値での同変深谷圏) の特異値での定式化を $X_{\lim}$ の円周作用（3）で調べる。全圏の生成、固定点局所化、一次式の大域化は未証明。
-6. **ミラー候補の試験。** ak-cocores 第7節で、固有対象の数値格子は交叉形式に一致し、$A_2$ 型の滑らかな幾何的ミラーではコンパクトな素因子がちょうど一つで $\gcd\{D\cdot C\}=1$ と分かった（$a=1$ と $X_{\lim}$）。一般の $a$ では追加 $a-1$ 個の類の完全 Lagrangian による実現が残る。次は、$\mathcal O_D$ と曲線の層で $A_2$ の次数三の zigzag 環を再現するミラー候補を探す（[ノート](notes/ak-cocores.md#固有対象の-euler-形式第7節)）。
+6. **ミラー候補と分数ブレーン。** ak-cocores 第7節で固有対象の数値格子は交叉形式に一致し（全ての $a$）、$A_2$ 型の滑らかな幾何的ミラーはコンパクト素因子をちょうど一つ持ち、Betti 数は偶数部 $a+7$・奇数部 1。第8節で、$a\ge2$ の余芯は $x$ 方向の matching sphere の管 $T_j$ で検出され、$x\ne0$ では $T_j$ が $A_{a-1}$ 軸上の分数ブレーンに移る（同変な管の構成を仮定）。次は同変性の点検、$p_j$ と $HF^*(T_j,T_{j+1})$、$\C^3\setminus\{z_0z_1z_2=1\}$ との貼り合わせとしての大域ミラー（[ノート](notes/ak-cocores.md#固有対象の-euler-形式第7節)）。
 
 ak-a2-hms の二重交叉 $V$ の計算（充填核、六切断）は、3 で必要になるまで広げない。全空間に効くのは $X_{\lim}$ の余芯に関わる部分だけだからである。
 
