@@ -3,7 +3,7 @@
 \input{common/preamble}
 \title{三次元 log Calabi--Yau 多様体の正実切断と\\$K_0$ で見えない余芯}
 \author{}
-\date{2026年12月23日\quad v0.1\quad 研究草稿}
+\date{2026年12月23日\quad v0.2\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -17,6 +17,9 @@ $\kappa\to0$ で指数三の Weinstein ハンドルが $a$ 個外れる。
 この余芯が零でないのに整数係数の $K_0$ で零になる理由はここにある。
 $x\ne0$ の開部分では、同じ余芯がミラーの座標平面の構造層に対応する。
 生成の問題は、余芯を持たない $a$ によらない空間に帰着する。
+さらに $a=1$ と極限の空間で、固有対象の数値的 Grothendieck 群を交叉形式として決定する。
+$A_2$ 型では、滑らかな幾何的ミラーはちょうど一つのコンパクトな素因子 $D$ を持ち、
+$D$ と曲線の交点数の最大公約数は一でなければならない。
 \end{abstract}
 
 \section{結果}\label{sec:cc-intro}
@@ -95,6 +98,16 @@ $\operatorname{Perf}\mathcal W(U_{a,\kappa})\simeq
 従って $HW^*(K_i,K_j)$ は $\C[z_1,z_2]\otimes\Lambda(\eta)$ の一つの
 $\mu_a$ 指標部分であり、次数 $0,1$ に集中する。
 \end{theorem}
+
+\paragraph{固有対象}
+第\ref{sec:cc-proper}節では、閉じた完全 Lagrangian が中間次元のホモロジーを張れば、
+固有対象の Euler 形式は交叉形式に一致することを示す（命題\ref{prop:cc-euler}）。
+使うのは Lazarev の $K_0$ の定理と、一方がコンパクトな対の Floer 双対性だけである。
+これを $X_{\lim}$ と $X_{1,\kappa}$ に適用すると、固有対象の数値的格子は
+$k=1$ で零、$k=2$ でユニモジュラな階数二の交代格子となる（定理\ref{thm:cc-proper}）。
+帰結として、$A_2$ 型の滑らかな幾何的ミラーにはコンパクトな素因子がちょうど一つあり、
+それは $\mathbb P^2$ や $\mathbb P^1\times\mathbb P^1$ ではない（系\ref{cor:cc-mirror}）。
+余芯 $K$ は零でないが、どの固有対象とも Euler 数が零である。
 
 \paragraph{方法}
 無限遠で $b$ を切り離したポテンシャルを使うと、逃げる臨界点は初等的に求まり、
@@ -545,6 +558,153 @@ $K_j$ は $\mathcal R\otimes\chi^{j+1}\to \mathcal R\otimes\chi^{j}$ の錐と�
 最後の主張は $\mathcal R/(z_0)=\C[z_1,z_2]$ と一次の正則列の計算である。
 \end{proof}
 
+\section{固有対象の Euler 形式とミラーの制約}\label{sec:cc-proper}
+この節では $X$ を実次元 $2n$ の Weinstein 多様体とし、$\mathcal W=\mathcal W(X)$ とする。
+対象 $P$ が\emph{固有}であるとは、全ての対象 $Q$ について $\hom(P,Q)$ と $\hom(Q,P)$ の
+コホモロジーの総次元が有限であることとする。このとき
+$\chi(P,Q)=\sum_i(-1)^i\dim H^i\hom(P,Q)$ は $Q$ について
+$K_0(\operatorname{Tw}\mathcal W)$ 上の準同型であり、冪等因子にも延びる。
+
+$H=H_n(X;\Z)$ は自由である（$X$ は $n$ 次元 CW 複体とホモトピー同値）。
+$a\cdot b$ を交叉数、$\operatorname{rad}$ をその根基とし、
+$\iota:H\to H^n(X;\Z)$ を $\iota(a)(b)=b\cdot a$ で定める。
+Lazarev \cite[Theorem 1.4]{laz} の全射
+\[
+ \mathcal L:H^n(X;\Z)\longrightarrow K_0(\operatorname{Tw}\mathcal W)
+\]
+は完全 Lagrangian の Poincar\'e 双対類をその対象の類に送る。
+閉じた完全 Lagrangian $T$ については $\mathcal L(\iota[T])=[T]$ であり、
+$\chi(T,\mathcal L(c))=\langle c,[T]\rangle$ である \cite[Example 1.7]{laz}。
+向きの規約はこの二式が成り立つように選ぶ。
+固有対象 $P$ に対し $\varphi_P\in\operatorname{Hom}(H^n(X;\Z),\Z)=H$ を
+\[
+ \langle c,\varphi_P\rangle=\chi(P,\mathcal L(c))
+\]
+で定める。閉じた完全 Lagrangian では $\varphi_T=[T]$ である。
+
+\begin{proposition}\label{prop:cc-euler}
+向きと spin 構造と次数付けを持つ閉じた完全 Lagrangian $T_1,\dots,T_N$ の類が
+$H\otimes\mathbb Q$ を張るとする。固有対象 $P,Q$ について
+\[
+ [P]=\mathcal L(\iota\varphi_P)\quad(K_0\otimes\mathbb Q\text{ で}),\qquad
+ \chi(P,Q)=\varphi_P\cdot\varphi_Q .
+\]
+従って $P\mapsto\varphi_P$ は固有対象の数値的 Grothendieck 群から
+$(H/\operatorname{rad})\otimes\mathbb Q$ への同型を与え、固有対象の Euler 形式は交叉形式と一致する。
+$[T_i]$ が $H$ を整数上で張るなら、数値的 Grothendieck 群は $(H/\operatorname{rad},\cdot)$ そのものである。
+\end{proposition}
+\begin{proof}
+$K_0\otimes\mathbb Q$ で $[P]=\mathcal L(\lambda)$ となる $\lambda\in H^n(X;\mathbb Q)$ を取る。
+$T_i$ はコンパクトなので、円錐的な $K$ に対し
+$HF^j(T_i,K)\simeq HF^{n-j}(K,T_i)^\vee$ が wrapping なしに成り立つ。
+これは twisted complex と冪等因子にも延び、$\chi(T_i,P)=(-1)^n\chi(P,T_i)$ を与える。左辺は
+$\langle\lambda,[T_i]\rangle$、右辺は
+$(-1)^n\langle\iota[T_i],\varphi_P\rangle=(-1)^n\varphi_P\cdot[T_i]=[T_i]\cdot\varphi_P
+=\langle\iota\varphi_P,[T_i]\rangle$ である。
+$[T_i]$ は $H\otimes\mathbb Q$ を張り、$H^n(X;\mathbb Q)=\operatorname{Hom}(H,\mathbb Q)$ なので
+$\lambda=\iota\varphi_P$。よって
+$\chi(P,Q)=\langle\iota\varphi_Q,\varphi_P\rangle=\varphi_P\cdot\varphi_Q$。
+$\varphi$ は加法的で、$\varphi_P\in\operatorname{rad}$ なら $\chi(P,-)$ は固有対象上で零である。
+逆に $\varphi_{T_i}=[T_i]$ が $H\otimes\mathbb Q$ を張るので、
+数値的に零な $P$ は $\varphi_P\in\operatorname{rad}\otimes\mathbb Q$ を満たし、像は全体である。
+整数の主張も同じである。
+\end{proof}
+証明に使うのは Lazarev の二つの主張と、一方がコンパクトな対の Floer 双対性だけである。
+Calabi--Yau 構造や周期巡回ホモロジーの比較は使わない。
+
+\begin{theorem}\label{thm:cc-proper}
+$X$ を $X_{\lim}$ または $X_{1,\kappa}$（$\kappa>0$ は十分小）とする。
+$H_3(X;\Z)$ は閉じた完全 Lagrangian で整数上張られ、
+固有対象の数値的 Grothendieck 群は
+\[
+ N(\operatorname{Prop}\mathcal W(X))\simeq
+ \begin{cases}0&(k=1),\\ \big(\Z^2,\ \begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}\big)&(k=2)\end{cases}
+\]
+である。$k=2$ では $M$ の二つの三球面の類が基底をなす。
+特に余芯 $K$（$a=1$）は零でないが、全ての固有対象 $P$ について $\chi(P,K)=0$ である。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:cc-betti}の証明のように $D_0=X\cap\{uv=S\}$ は
+$S_q(P)=\{x\beta=P(u),\ u\ne0\}$ である。その $H_2$ の整数基底は、
+$q-1$ 個の matching sphere と、全ての根の内側にある一つの完全トーラスで実現される
+（\cite[第\xr{ak-a2-hms}{subsec:one-a2-normal}節]{AKhms} の (N6) の後の構成。$S_m(P)$ に追加の穿孔がない場合）。
+これらを法円の積型部分領域 \cite[補題\xr{ak-a2-hms}{lem:one-normal-domain}]{AKhms}
+の零 action の法円と掛ける。次数付けは $\Omega_M/f$ なので $\nu=1$ であり、
+法円の Maslov 数は零。従って整数次数付きの閉じた完全 Lagrangian
+（$S^2\times S^1$ と $T^3$）を得る。その類は Thom 写像 $H_2(D_0)\to H_3(X_{\lim})$ の像である。
+$M$ の $k$ 個の matching sphere は $D_0$ と交わらない。$H_4(M)=0$ と
+$H_3(M)\to H_1(D_0)$ が零であることから
+$H_3(X_{\lim};\Z)=\operatorname{tube}H_2(D_0)\oplus H_3(M)$ となり、全体が実現される。
+
+管同士は法半径を変えると交わらず、管と $M$ の球面も交わらない。
+従って根基は管の像を含み、$H/\operatorname{rad}$ は $H_3(M)$ の交叉形式で決まる。
+$k=1$ では一つの三球面の自己交叉が零なので全体が根基、
+$k=2$ では二つの球面の交叉が $\pm1$ である \cite[定理\xr{ak-a2-hms}{th:one-a2-compact}]{AKhms}。
+
+$X_{1,\kappa}$ は、命題\ref{prop:cc-handles}の $V_\kappa$（$V_0$ の小さい変形）に
+三ハンドルを一つ付けたものの完備化である。$V_0$ 内の閉じた完全 Lagrangian は Moser 変形で
+$V_\kappa$ に移り、$X_{1,\kappa}$ の中でも閉じた完全 Lagrangian である。
+$H_3(X,V)\simeq\Z\to H_2(V)\simeq\Z$ は、補題\ref{lem:cc-betti}により $b_2$ が $1$ から $0$ に下がるので単射である。
+$H_4(X,V)=0$ と合わせて $H_3(V;\Z)\to H_3(X_{1,\kappa};\Z)$ は同型である。
+従って命題\ref{prop:cc-euler}が両方に適用できる。
+最後の主張は $[K]=0$（定理\ref{thm:cc-main}）と $\chi(P,-)$ の加法性による。
+\end{proof}
+
+次は、ミラーが幾何的な場合にこの格子が課す条件である。
+\cite[系\xr{ak-a2-hms}{cor:one-a2-no-small}]{AKhms} はコンパクトな曲面が少なくとも一つ要ることを示した。
+ここでは上界と、その曲面への数値的な条件を与える。
+
+\begin{corollary}\label{cor:cc-mirror}
+$Y^\vee$ を滑らかな準射影三次元多様体、$\pi:Y^\vee\to Z$ をアファイン多様体への射影射とし、
+$\C$ 線形な同値 $\operatorname{Perf}\mathcal W(X)\simeq\operatorname{Perf}(Y^\vee)$ があるとする
+（$X$ は定理\ref{thm:cc-proper}のもの）。
+\begin{enumerate}
+\item $k=1$ なら、$Y^\vee$ のコンパクトな部分多様体は全て次元一以下である。
+\item $k=2$ なら、$Y^\vee$ のコンパクトな素因子はちょうど一つで、それを $D$ とすると
+$\gcd\{D\cdot C\mid C\subset Y^\vee\text{ はコンパクトな曲線}\}=1$。
+特にコンパクトな曲線が全て $D$ に含まれるなら $\gcd\{K_D\cdot C\mid C\subset D\}=1$ であり、
+$D$ は $\mathbb P^2$、$\mathbb P^1\times\mathbb P^1$、$n$ が偶数の Hirzebruch 曲面 $\mathbb F_n$ ではない。
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+固有対象は、\cite[系\xr{ak-a2-hms}{cor:one-a2-no-small}]{AKhms} の証明と同様に、
+コンパクトな台を持つ連接層の複体に対応する。
+固有対象上の Serre 関手は内在的で、$\mathcal W(X)$ 側では $[3]$ である。
+$Y^\vee$ 側では $-\otimes\omega_{Y^\vee}[3]$ なので、コンパクトな部分多様体 $W$ について
+$\mathcal O_W\otimes\omega\simeq\mathcal O_W$、すなわち $\omega|_W$ は自明である。
+
+$Y^\vee$ を滑らかな射影多様体にコンパクト化し、Hirzebruch--Riemann--Roch を使う。
+コンパクトな素因子を $D_1,\dots,D_m$ とし、コンパクトな台を持つ $F$ について
+$\operatorname{ch}_1(F)=\sum_ir_i(F)D_i$ と書く。
+$\operatorname{ch}_0=0$ と $c_1|_{D_i}=0$ から
+\[
+ \chi(F,G)=\sum_i\big(r_i(G)\,D_i\cdot\operatorname{ch}_2(F)-r_i(F)\,D_i\cdot\operatorname{ch}_2(G)\big).
+ \tag{$\ast$}
+\]
+$H$ を $Y^\vee$ の非常に豊富な因子、$S\in|H|$ を一般の元とし、$C_j=D_j\cap S$ とする。
+$D_j$ はコンパクトなので $\pi$ で点に移り、$C_j$ は $\pi|_S$ で縮約される。
+Mumford の負定値性により $(D_i\cdot C_j)=(C_i\cdot C_j)_S$ は負定値である。
+($\ast$) より $\chi(\mathcal O_{C_i},\mathcal O_{C_j})=0$、
+$\chi(\mathcal O_{D_i},\mathcal O_{C_j})=-D_i\cdot C_j$。
+従って $\mathcal O_{D_i},\mathcal O_{C_j}$ の Gram 行列の階数は $2m$ 以上であり、
+定理\ref{thm:cc-proper}から $2m\le0$（$k=1$）、$2m\le2$（$k=2$）。
+$m=0$ なら ($\ast$) は恒等的に零なので、$k=2$ では $m=1$ である。
+
+$k=2$、$m=1$ とする。$\nu(F)=(r(F),D\cdot\operatorname{ch}_2(F))$ と置くと
+$\chi(F,G)=r(G)\nu_2(F)-r(F)\nu_2(G)$ である。$r(\mathcal O_D)=1$ なので、
+この形式がユニモジュラであることは、$r=0$ の類の $\nu_2$ が $\Z$ を生成することと同値である。
+$r=0$ の類は $c_1=0$ なので $\operatorname{ch}_2=-c_2$ は整数係数のコンパクトな曲線の類であり、
+逆に各曲線は $\mathcal O_C$ で実現される。
+よって $\nu_2$ の値の群は $\gcd\{D\cdot C\}\Z$ であり、定理\ref{thm:cc-proper}よりこれは $\Z$ である。
+$C\subset D$ なら随伴公式と $\omega|_D$ の自明性から $D\cdot C=K_D\cdot C$。
+$\mathbb P^2$ では値は $3$ の倍数、$\mathbb P^1\times\mathbb P^1$ と $\mathbb F_{2l}$ では $2$ の倍数である
+（$\mathbb F_n$ でファイバー $f$ と負の切断 $s$ について $K\cdot f=-2$、$K\cdot s=n-2$）。
+\end{proof}
+例えば一点のブローアップを含む del Pezzo 曲面や $\mathbb F_{2l+1}$ は排除されない。
+$k=1$ の結論は、conifold の小解消をミラーとする基準例
+\cite[定理\xr{ak-a2-hms}{th:one-conifold}]{AKhms} と合っている。
+系はスタックや非可換解消には適用しない。
+
 \section{残る問題}\label{sec:cc-open}
 \begin{enumerate}
 \item $\mathcal W(X_{\lim})$ の生成元を求めること。定理\ref{thm:cc-reduction}により、
@@ -556,6 +716,14 @@ theta 元 $p_-$ に当たると予想する（\cite[定理\xr{ak-a2-hms}{th:one-
 \item $a>1$ での $HW^*(L_i,L_j)$ と、一般の鉛筆 $uv=S+B(x)$ への移送。
 本稿の $B(x)=\kappa x^a$ は $B'(0)=0$ なので、特殊値を含む鉛筆の議論
 \cite{AKpencil} にそのまま入るわけではない。
+\item 定理\ref{thm:cc-proper}を一般の $a$ に延ばすこと。
+$H_3(X_{a,\kappa})$ には $H_3(V_\kappa)$ の外に $a-1$ 個の類が加わる。
+これを閉じた完全 Lagrangian で実現する必要がある。候補は $D_\kappa$ の $x$ 方向の
+matching sphere の管である。実現できれば同じ格子が得られる。
+\item 系\ref{cor:cc-mirror}を満たすミラーの構成。候補はコンパクトな曲面 $D$ と、
+$D\cdot C=\pm1$ となる曲線を持つ非アファインな三次元多様体である。
+二つの球面に対応する固有対象は、例えば $\mathcal O_D$ と $\mathcal O_C$ の捻りで、
+その Euler 数が $\pm1$ でなければならない。
 \item 四次元への拡張。$H$ に非退化な二次形式を加えると同じポテンシャルが使える見込みであるが、
 内側の臨界点の評価は確認していない。
 \end{enumerate}
@@ -565,6 +733,7 @@ theta 元 $p_-$ に当たると予想する（\cite[定理\xr{ak-a2-hms}{th:one-
 \bibitem{AKhms} \emph{三次元 $A_2$ 型 Milnor ファイバーの開部分の wrapped 圏}、\href{https://github.com/uedakazushi/toric4-mirror/blob/main/papers/ak-a2-hms.tex}{関連論文、研究草稿}。
 \bibitem{pom} D. Pomerleano, \emph{Intrinsic mirror symmetry and categorical crepant resolutions}, \href{https://arxiv.org/abs/2103.01200}{arXiv:2103.01200}, Theorems 1.2, 2.1, 2.3, Definitions 4.3--4.4, Lemmas 4.5, 4.17, Remark 4.23, Propositions 1.7, 5.18, 5.23, Lemma 5.25, Cor. 5.19, §5.2.1, Lemmas 5.27--5.28, Proposition 5.30, Corollary 5.31, Example 5.1.
 \bibitem{gps} S. Ganatra, J. Pardon, V. Shende, \emph{Sectorial descent for wrapped Fukaya categories}, \href{https://arxiv.org/abs/1809.03427}{arXiv:1809.03427}, K\"unneth theorem and §11.1, Proposition 11.2.
+\bibitem{laz} O. Lazarev, \emph{Geometric and algebraic presentations of Weinstein domains}, \href{https://arxiv.org/abs/1910.01101}{arXiv:1910.01101}, Theorem 1.4, Example 1.7.
 \bibitem{ce} K. Cieliebak, Y. Eliashberg, \emph{From Stein to Weinstein and Back: Symplectic Geometry of Affine Complex Manifolds}, AMS Colloquium Publications 59, 2012.
 \end{thebibliography}
 \end{document}
